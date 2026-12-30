@@ -1,0 +1,11 @@
+{
+  "product": "DeepTelecom Studio",
+  "version": "0.5.1",
+  "sourceCommit": "6d05dd39f3bcabf8e4535ba804dd73ee520c56e3",
+  "source": "https://github.com/peagothedreamer/DeepTelecom/tree/6d05dd39f3bcabf8e4535ba804dd73ee520c56e3",
+  "release": "https://github.com/peagothedreamer/DeepTelecom/releases/tag/v0.5.1",
+  "browserSdk": "studio-sdk-70fa339341a20774.zip",
+  "execution": "local-browser",
+  "webNodeCount": 16,
+  "physicalValidation": "unvalidated"
+}

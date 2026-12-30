@@ -1,0 +1,1 @@
+{"runtime": "python-0.29.3", "packages": ["hashlib", "ssl", "numpy", "scipy", "pyyaml", "pydantic"], "sdk": "studio-sdk-70fa339341a20774.zip"}

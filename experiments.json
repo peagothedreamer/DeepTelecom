@@ -1,0 +1,3877 @@
+{
+  "example": {
+    "algorithms": [],
+    "datasets": [],
+    "experiments": [
+      {
+        "bindings": {},
+        "budget": {
+          "device": "cpu",
+          "disk_bytes": 1073741824,
+          "memory_bytes": 268435456,
+          "seconds": 120.0
+        },
+        "clocks": {
+          "channel": null,
+          "geometry": null,
+          "network": null,
+          "sample": null,
+          "sensor": null,
+          "symbol": null
+        },
+        "edges": [
+          {
+            "delay": 0,
+            "source": "bits.bits",
+            "target": "mapper.bits"
+          },
+          {
+            "delay": 0,
+            "source": "mapper.symbols",
+            "target": "grid.symbols"
+          },
+          {
+            "delay": 0,
+            "source": "grid.grid",
+            "target": "ifft.grid"
+          },
+          {
+            "delay": 0,
+            "source": "ifft.blocks",
+            "target": "prefix.blocks"
+          },
+          {
+            "delay": 0,
+            "source": "prefix.waveform",
+            "target": "noise.waveform"
+          },
+          {
+            "delay": 0,
+            "source": "noise.waveform",
+            "target": "fft.waveform"
+          },
+          {
+            "delay": 0,
+            "source": "fft.grid",
+            "target": "data.grid"
+          },
+          {
+            "delay": 0,
+            "source": "data.symbols",
+            "target": "decide.symbols"
+          },
+          {
+            "delay": 0,
+            "source": "decide.bits",
+            "target": "ber.estimate"
+          },
+          {
+            "delay": 0,
+            "source": "bits.bits",
+            "target": "ber.reference"
+          },
+          {
+            "delay": 0,
+            "source": "mapper.symbols",
+            "target": "evm.reference"
+          },
+          {
+            "delay": 0,
+            "source": "data.symbols",
+            "target": "evm.estimate"
+          }
+        ],
+        "id": "main",
+        "name": "OFDM · QPSK",
+        "nodes": [
+          {
+            "clock": null,
+            "group": null,
+            "id": "bits",
+            "kind": "bits.source",
+            "origins": {},
+            "params": {
+              "count": 1024
+            },
+            "position": [
+              36.0,
+              48.0
+            ],
+            "seed": null,
+            "version": 1
+          },
+          {
+            "clock": null,
+            "group": null,
+            "id": "mapper",
+            "kind": "mod.qam",
+            "origins": {},
+            "params": {
+              "order": 4
+            },
+            "position": [
+              272.0,
+              48.0
+            ],
+            "seed": null,
+            "version": 1
+          },
+          {
+            "clock": null,
+            "group": null,
+            "id": "grid",
+            "kind": "ofdm.grid",
+            "origins": {},
+            "params": {
+              "fc": 3500000000.0,
+              "fs": 960000.0,
+              "nfft": 64
+            },
+            "position": [
+              508.0,
+              48.0
+            ],
+            "seed": null,
+            "version": 1
+          },
+          {
+            "clock": null,
+            "group": null,
+            "id": "ifft",
+            "kind": "ofdm.modulate",
+            "origins": {},
+            "params": {},
+            "position": [
+              744.0,
+              48.0
+            ],
+            "seed": null,
+            "version": 1
+          },
+          {
+            "clock": null,
+            "group": null,
+            "id": "prefix",
+            "kind": "ofdm.prefix",
+            "origins": {},
+            "params": {
+              "cp": 16
+            },
+            "position": [
+              980.0,
+              48.0
+            ],
+            "seed": null,
+            "version": 1
+          },
+          {
+            "clock": null,
+            "group": null,
+            "id": "noise",
+            "kind": "noise.awgn",
+            "origins": {},
+            "params": {
+              "snr_db": 12.0
+            },
+            "position": [
+              36.0,
+              292.0
+            ],
+            "seed": null,
+            "version": 1
+          },
+          {
+            "clock": null,
+            "group": null,
+            "id": "fft",
+            "kind": "ofdm.demodulate",
+            "origins": {},
+            "params": {},
+            "position": [
+              272.0,
+              292.0
+            ],
+            "seed": null,
+            "version": 1
+          },
+          {
+            "clock": null,
+            "group": null,
+            "id": "data",
+            "kind": "ofdm.extract",
+            "origins": {},
+            "params": {},
+            "position": [
+              508.0,
+              292.0
+            ],
+            "seed": null,
+            "version": 1
+          },
+          {
+            "clock": null,
+            "group": null,
+            "id": "decide",
+            "kind": "mod.decision",
+            "origins": {},
+            "params": {
+              "order": 4
+            },
+            "position": [
+              744.0,
+              292.0
+            ],
+            "seed": null,
+            "version": 1
+          },
+          {
+            "clock": null,
+            "group": null,
+            "id": "ber",
+            "kind": "metrics.ber",
+            "origins": {},
+            "params": {},
+            "position": [
+              980.0,
+              292.0
+            ],
+            "seed": null,
+            "version": 1
+          },
+          {
+            "clock": null,
+            "group": null,
+            "id": "evm",
+            "kind": "metrics.evm",
+            "origins": {},
+            "params": {},
+            "position": [
+              744.0,
+              534.0
+            ],
+            "seed": null,
+            "version": 1
+          }
+        ],
+        "scene": null,
+        "schedule": {
+          "events": {},
+          "interval_s": 0.001,
+          "mode": "batch",
+          "steps": 1
+        },
+        "seed": 42,
+        "version": 1
+      }
+    ],
+    "groups": [],
+    "id": "main",
+    "models": [],
+    "name": "OFDM",
+    "scenes": [],
+    "version": 1
+  },
+  "nodes": [
+    {
+      "access": "declared inputs only",
+      "alignment": null,
+      "assumptions": [
+        "Independent Bernoulli(0.5) symbols."
+      ],
+      "available": true,
+      "cacheable": true,
+      "category": "Transmitter",
+      "causal": false,
+      "dependencies": [
+        "numpy"
+      ],
+      "device": "cpu",
+      "feedback": {},
+      "implementation": "builtin",
+      "inputs": {},
+      "kind": "bits.source",
+      "label": "Bit source",
+      "missing": [],
+      "modes": [
+        "batch"
+      ],
+      "outputs": {
+        "bits": {
+          "axes": [
+            "bit"
+          ],
+          "kind": "Bits",
+          "role": "observation",
+          "unit": "1"
+        }
+      },
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "count": {
+            "default": 1024,
+            "description": "Number of independent equiprobable bits",
+            "maximum": 268435456,
+            "minimum": 1,
+            "title": "Count",
+            "type": "integer"
+          }
+        },
+        "title": "Source",
+        "type": "object"
+      },
+      "purpose": "source",
+      "requires_preflight": false,
+      "scannable": [
+        "count"
+      ],
+      "seed": "node override or deterministic stream from experiment seed and node id",
+      "shape": "bound by validate() before allocation",
+      "stateful": false,
+      "time_reference": "project_start",
+      "unavailable": null,
+      "version": 1
+    },
+    {
+      "access": "declared inputs only",
+      "alignment": null,
+      "assumptions": [
+        "Gray-labelled square QAM, I first, most significant bit first per axis."
+      ],
+      "available": true,
+      "cacheable": true,
+      "category": "Transmitter",
+      "causal": false,
+      "dependencies": [
+        "numpy"
+      ],
+      "device": "cpu",
+      "feedback": {},
+      "implementation": "builtin",
+      "inputs": {
+        "bits": {
+          "axes": [
+            "bit"
+          ],
+          "kind": "Bits",
+          "role": "observation",
+          "unit": "1"
+        }
+      },
+      "kind": "mod.qam",
+      "label": "QPSK / QAM",
+      "missing": [],
+      "modes": [
+        "batch"
+      ],
+      "outputs": {
+        "symbols": {
+          "axes": [
+            "symbol"
+          ],
+          "kind": "Symbols",
+          "role": "observation",
+          "unit": "1"
+        }
+      },
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "order": {
+            "default": 4,
+            "description": "Square Gray QAM constellation size",
+            "enum": [
+              4,
+              16,
+              64,
+              256
+            ],
+            "title": "Order",
+            "type": "integer"
+          }
+        },
+        "title": "QAM",
+        "type": "object"
+      },
+      "purpose": "transform",
+      "requires_preflight": false,
+      "scannable": [
+        "order"
+      ],
+      "seed": "node override or deterministic stream from experiment seed and node id",
+      "shape": "bound by validate() before allocation",
+      "stateful": false,
+      "time_reference": "project_start",
+      "unavailable": null,
+      "version": 1
+    },
+    {
+      "access": "declared inputs only",
+      "alignment": null,
+      "assumptions": [
+        "Independent nearest-neighbour decisions without channel compensation."
+      ],
+      "available": true,
+      "cacheable": true,
+      "category": "Receiver",
+      "causal": false,
+      "dependencies": [
+        "numpy"
+      ],
+      "device": "cpu",
+      "feedback": {},
+      "implementation": "builtin",
+      "inputs": {
+        "symbols": {
+          "axes": [
+            "symbol"
+          ],
+          "kind": "Symbols",
+          "role": "observation",
+          "unit": "1"
+        }
+      },
+      "kind": "mod.decision",
+      "label": "QAM hard decision",
+      "missing": [],
+      "modes": [
+        "batch"
+      ],
+      "outputs": {
+        "bits": {
+          "axes": [
+            "bit"
+          ],
+          "kind": "Bits",
+          "role": "observation",
+          "unit": "1"
+        }
+      },
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "order": {
+            "default": 4,
+            "description": "Square Gray QAM constellation size",
+            "enum": [
+              4,
+              16,
+              64,
+              256
+            ],
+            "title": "Order",
+            "type": "integer"
+          }
+        },
+        "title": "QAM",
+        "type": "object"
+      },
+      "purpose": "detector",
+      "requires_preflight": false,
+      "scannable": [
+        "order"
+      ],
+      "seed": "node override or deterministic stream from experiment seed and node id",
+      "shape": "bound by validate() before allocation",
+      "stateful": false,
+      "time_reference": "project_start",
+      "unavailable": null,
+      "version": 1
+    },
+    {
+      "access": "declared inputs only",
+      "alignment": null,
+      "assumptions": [
+        "Circular Gaussian, measured mean input power over the whole record. Offline SNR control, no physical noise floor."
+      ],
+      "available": true,
+      "cacheable": true,
+      "category": "Channel",
+      "causal": false,
+      "dependencies": [
+        "numpy"
+      ],
+      "device": "cpu",
+      "feedback": {},
+      "implementation": "builtin",
+      "inputs": {
+        "waveform": {
+          "axes": [
+            "sample"
+          ],
+          "kind": "Waveform",
+          "role": "observation",
+          "unit": "1"
+        }
+      },
+      "kind": "noise.awgn",
+      "label": "AWGN at sample SNR",
+      "missing": [],
+      "modes": [
+        "batch"
+      ],
+      "outputs": {
+        "waveform": {
+          "axes": [
+            "sample"
+          ],
+          "kind": "Waveform",
+          "role": "observation",
+          "unit": "1"
+        }
+      },
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "snr_db": {
+            "default": 24.0,
+            "description": "Sample SNR, including any prefix or guard",
+            "maximum": 250,
+            "minimum": -200,
+            "title": "Snr Db",
+            "type": "number"
+          }
+        },
+        "title": "Noise",
+        "type": "object"
+      },
+      "purpose": "simulator",
+      "requires_preflight": false,
+      "scannable": [
+        "snr_db"
+      ],
+      "seed": "node override or deterministic stream from experiment seed and node id",
+      "shape": "bound by validate() before allocation",
+      "stateful": false,
+      "time_reference": "project_start",
+      "unavailable": null,
+      "version": 1
+    },
+    {
+      "access": "declared inputs only",
+      "alignment": null,
+      "assumptions": [
+        "Exact index alignment. No gain, delay or phase fit."
+      ],
+      "available": true,
+      "cacheable": true,
+      "category": "Metrics",
+      "causal": false,
+      "dependencies": [
+        "numpy"
+      ],
+      "device": "cpu",
+      "feedback": {},
+      "implementation": "builtin",
+      "inputs": {
+        "estimate": {
+          "axes": [
+            "bit"
+          ],
+          "kind": "Bits",
+          "role": "observation",
+          "unit": "1"
+        },
+        "reference": {
+          "axes": [
+            "bit"
+          ],
+          "kind": "Bits",
+          "role": "reference",
+          "unit": "1"
+        }
+      },
+      "kind": "metrics.ber",
+      "label": "Bit error rate",
+      "missing": [],
+      "modes": [
+        "batch"
+      ],
+      "outputs": {
+        "metrics": {
+          "axes": [
+            "metric"
+          ],
+          "kind": "Metrics",
+          "role": "observation",
+          "unit": "1"
+        }
+      },
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {},
+        "title": "Params",
+        "type": "object"
+      },
+      "purpose": "evaluator",
+      "requires_preflight": false,
+      "scannable": [],
+      "seed": "node override or deterministic stream from experiment seed and node id",
+      "shape": "bound by validate() before allocation",
+      "stateful": false,
+      "time_reference": "project_start",
+      "unavailable": null,
+      "version": 1
+    },
+    {
+      "access": "declared inputs only",
+      "alignment": null,
+      "assumptions": [
+        "Exact index alignment. No gain, delay or phase fit."
+      ],
+      "available": true,
+      "cacheable": true,
+      "category": "Metrics",
+      "causal": false,
+      "dependencies": [
+        "numpy"
+      ],
+      "device": "cpu",
+      "feedback": {},
+      "implementation": "builtin",
+      "inputs": {
+        "estimate": {
+          "axes": [
+            "symbol"
+          ],
+          "kind": "Symbols",
+          "role": "observation",
+          "unit": "1"
+        },
+        "reference": {
+          "axes": [
+            "symbol"
+          ],
+          "kind": "Symbols",
+          "role": "reference",
+          "unit": "1"
+        }
+      },
+      "kind": "metrics.evm",
+      "label": "RMS EVM",
+      "missing": [],
+      "modes": [
+        "batch"
+      ],
+      "outputs": {
+        "metrics": {
+          "axes": [
+            "metric"
+          ],
+          "kind": "Metrics",
+          "role": "observation",
+          "unit": "1"
+        }
+      },
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {},
+        "title": "Params",
+        "type": "object"
+      },
+      "purpose": "evaluator",
+      "requires_preflight": false,
+      "scannable": [],
+      "seed": "node override or deterministic stream from experiment seed and node id",
+      "shape": "bound by validate() before allocation",
+      "stateful": false,
+      "time_reference": "project_start",
+      "unavailable": null,
+      "version": 1
+    },
+    {
+      "access": "declared inputs only",
+      "alignment": null,
+      "assumptions": [
+        "Centred bins, data in row order; unused last positions are zero."
+      ],
+      "available": true,
+      "cacheable": true,
+      "category": "OFDM",
+      "causal": false,
+      "dependencies": [
+        "numpy"
+      ],
+      "device": "cpu",
+      "feedback": {},
+      "implementation": "builtin",
+      "inputs": {
+        "symbols": {
+          "axes": [
+            "symbol"
+          ],
+          "kind": "Symbols",
+          "role": "observation",
+          "unit": "1"
+        }
+      },
+      "kind": "ofdm.grid",
+      "label": "Resource grid",
+      "missing": [],
+      "modes": [
+        "batch"
+      ],
+      "outputs": {
+        "grid": {
+          "axes": [
+            "ofdm_symbol",
+            "subcarrier"
+          ],
+          "kind": "ResourceGrid",
+          "role": "observation",
+          "unit": "1"
+        }
+      },
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "fc": {
+            "default": 3500000000.0,
+            "description": "Passband carrier (Hz)",
+            "exclusiveMinimum": 0,
+            "maximum": 1000000000000.0,
+            "title": "Fc",
+            "type": "number"
+          },
+          "fs": {
+            "default": 960000.0,
+            "description": "Complex sample clock (Hz)",
+            "exclusiveMinimum": 0,
+            "maximum": 2000000000.0,
+            "title": "Fs",
+            "type": "number"
+          },
+          "guard": {
+            "default": 0,
+            "description": "Unused subcarriers on each edge",
+            "minimum": 0,
+            "title": "Guard",
+            "type": "integer"
+          },
+          "nfft": {
+            "default": 64,
+            "description": "Number of subcarriers including nulls",
+            "maximum": 262144,
+            "minimum": 2,
+            "title": "Nfft",
+            "type": "integer"
+          },
+          "null_dc": {
+            "default": false,
+            "description": "Reserve a null at zero frequency",
+            "title": "Null Dc",
+            "type": "boolean"
+          }
+        },
+        "title": "Grid",
+        "type": "object"
+      },
+      "purpose": "transform",
+      "requires_preflight": false,
+      "scannable": [
+        "nfft",
+        "fs",
+        "fc",
+        "guard",
+        "null_dc"
+      ],
+      "seed": "node override or deterministic stream from experiment seed and node id",
+      "shape": "bound by validate() before allocation",
+      "stateful": false,
+      "time_reference": "project_start",
+      "unavailable": null,
+      "version": 1
+    },
+    {
+      "access": "declared inputs only",
+      "alignment": null,
+      "assumptions": [
+        "Complex baseband, FFT normalized by 1/sqrt(N)."
+      ],
+      "available": true,
+      "cacheable": true,
+      "category": "OFDM",
+      "causal": false,
+      "dependencies": [
+        "numpy"
+      ],
+      "device": "cpu",
+      "feedback": {},
+      "implementation": "builtin",
+      "inputs": {
+        "grid": {
+          "axes": [
+            "ofdm_symbol",
+            "subcarrier"
+          ],
+          "kind": "ResourceGrid",
+          "role": "observation",
+          "unit": "1"
+        }
+      },
+      "kind": "ofdm.modulate",
+      "label": "OFDM modulator",
+      "missing": [],
+      "modes": [
+        "batch"
+      ],
+      "outputs": {
+        "blocks": {
+          "axes": [
+            "ofdm_symbol",
+            "sample"
+          ],
+          "kind": "Waveform",
+          "role": "observation",
+          "unit": "1"
+        }
+      },
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {},
+        "title": "Params",
+        "type": "object"
+      },
+      "purpose": "transform",
+      "requires_preflight": false,
+      "scannable": [],
+      "seed": "node override or deterministic stream from experiment seed and node id",
+      "shape": "bound by validate() before allocation",
+      "stateful": false,
+      "time_reference": "project_start",
+      "unavailable": null,
+      "version": 1
+    },
+    {
+      "access": "declared inputs only",
+      "alignment": null,
+      "assumptions": [
+        "Uniform CP, no windowing or inter-symbol reset."
+      ],
+      "available": true,
+      "cacheable": true,
+      "category": "OFDM",
+      "causal": false,
+      "dependencies": [
+        "numpy"
+      ],
+      "device": "cpu",
+      "feedback": {},
+      "implementation": "builtin",
+      "inputs": {
+        "blocks": {
+          "axes": [
+            "ofdm_symbol",
+            "sample"
+          ],
+          "kind": "Waveform",
+          "role": "observation",
+          "unit": "1"
+        }
+      },
+      "kind": "ofdm.prefix",
+      "label": "Cyclic prefix and serialization",
+      "missing": [],
+      "modes": [
+        "batch"
+      ],
+      "outputs": {
+        "waveform": {
+          "axes": [
+            "sample"
+          ],
+          "kind": "Waveform",
+          "role": "observation",
+          "unit": "1"
+        }
+      },
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "cp": {
+            "default": 16,
+            "description": "Cyclic prefix samples per OFDM symbol",
+            "minimum": 0,
+            "title": "Cp",
+            "type": "integer"
+          }
+        },
+        "title": "Prefix",
+        "type": "object"
+      },
+      "purpose": "transform",
+      "requires_preflight": false,
+      "scannable": [
+        "cp"
+      ],
+      "seed": "node override or deterministic stream from experiment seed and node id",
+      "shape": "bound by validate() before allocation",
+      "stateful": false,
+      "time_reference": "project_start",
+      "unavailable": null,
+      "version": 1
+    },
+    {
+      "access": "declared inputs only",
+      "alignment": null,
+      "assumptions": [
+        "Explicit start index, no implicit timing, phase or CFO correction."
+      ],
+      "available": true,
+      "cacheable": true,
+      "category": "OFDM",
+      "causal": false,
+      "dependencies": [
+        "numpy"
+      ],
+      "device": "cpu",
+      "feedback": {},
+      "implementation": "builtin",
+      "inputs": {
+        "waveform": {
+          "axes": [
+            "sample"
+          ],
+          "kind": "Waveform",
+          "role": "observation",
+          "unit": "1"
+        }
+      },
+      "kind": "ofdm.demodulate",
+      "label": "OFDM demodulator",
+      "missing": [],
+      "modes": [
+        "batch"
+      ],
+      "outputs": {
+        "grid": {
+          "axes": [
+            "ofdm_symbol",
+            "subcarrier"
+          ],
+          "kind": "ResourceGrid",
+          "role": "observation",
+          "unit": "1"
+        }
+      },
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "start": {
+            "default": 0,
+            "description": "First prefix sample index in the observed stream",
+            "minimum": 0,
+            "title": "Start",
+            "type": "integer"
+          }
+        },
+        "title": "Window",
+        "type": "object"
+      },
+      "purpose": "transform",
+      "requires_preflight": false,
+      "scannable": [
+        "start"
+      ],
+      "seed": "node override or deterministic stream from experiment seed and node id",
+      "shape": "bound by validate() before allocation",
+      "stateful": false,
+      "time_reference": "project_start",
+      "unavailable": null,
+      "version": 1
+    },
+    {
+      "access": "declared inputs only",
+      "alignment": null,
+      "assumptions": [
+        "Remove leading pilots, guard bins and zero padding using the declared allocation."
+      ],
+      "available": true,
+      "cacheable": true,
+      "category": "OFDM",
+      "causal": false,
+      "dependencies": [
+        "numpy"
+      ],
+      "device": "cpu",
+      "feedback": {},
+      "implementation": "builtin",
+      "inputs": {
+        "grid": {
+          "axes": [
+            "ofdm_symbol",
+            "subcarrier"
+          ],
+          "kind": "ResourceGrid",
+          "role": "observation",
+          "unit": "1"
+        }
+      },
+      "kind": "ofdm.extract",
+      "label": "Extract data symbols",
+      "missing": [],
+      "modes": [
+        "batch"
+      ],
+      "outputs": {
+        "symbols": {
+          "axes": [
+            "symbol"
+          ],
+          "kind": "Symbols",
+          "role": "observation",
+          "unit": "1"
+        }
+      },
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {},
+        "title": "Params",
+        "type": "object"
+      },
+      "purpose": "transform",
+      "requires_preflight": false,
+      "scannable": [],
+      "seed": "node override or deterministic stream from experiment seed and node id",
+      "shape": "bound by validate() before allocation",
+      "stateful": false,
+      "time_reference": "project_start",
+      "unavailable": null,
+      "version": 1
+    },
+    {
+      "access": "declared inputs only",
+      "alignment": null,
+      "assumptions": [
+        "Full linear convolution across symbols. Fixed delays, per-path receive-time phase rotation. Zeros before/after TX. Capture length is TX length plus tail_samples."
+      ],
+      "available": true,
+      "cacheable": true,
+      "category": "Channel",
+      "causal": false,
+      "dependencies": [
+        "numpy",
+        "scipy"
+      ],
+      "device": "cpu",
+      "feedback": {},
+      "implementation": "builtin",
+      "inputs": {
+        "cir": {
+          "axes": [
+            "path",
+            "lag"
+          ],
+          "kind": "CIR",
+          "role": "ground_truth",
+          "unit": "1"
+        },
+        "waveform": {
+          "axes": [
+            "sample"
+          ],
+          "kind": "Waveform",
+          "role": "observation",
+          "unit": "1"
+        }
+      },
+      "kind": "channel.apply",
+      "label": "Time-varying channel",
+      "missing": [],
+      "modes": [
+        "batch"
+      ],
+      "outputs": {
+        "waveform": {
+          "axes": [
+            "sample"
+          ],
+          "kind": "Waveform",
+          "role": "observation",
+          "unit": "1"
+        }
+      },
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "tail_samples": {
+            "default": 0,
+            "description": "Extra clocked output samples after TX stops",
+            "minimum": 0,
+            "title": "Tail Samples",
+            "type": "integer"
+          }
+        },
+        "title": "Capture",
+        "type": "object"
+      },
+      "purpose": "simulator",
+      "requires_preflight": false,
+      "scannable": [
+        "tail_samples"
+      ],
+      "seed": "node override or deterministic stream from experiment seed and node id",
+      "shape": "bound by validate() before allocation",
+      "stateful": false,
+      "time_reference": "project_start",
+      "unavailable": null,
+      "version": 1
+    },
+    {
+      "access": "declared inputs only",
+      "alignment": null,
+      "assumptions": [
+        "Independent circular complex Gaussian noise. No signal power measurement."
+      ],
+      "available": true,
+      "cacheable": true,
+      "category": "Channel",
+      "causal": false,
+      "dependencies": [
+        "numpy"
+      ],
+      "device": "cpu",
+      "feedback": {},
+      "implementation": "builtin",
+      "inputs": {
+        "waveform": {
+          "axes": [
+            "sample"
+          ],
+          "kind": "Waveform",
+          "role": "observation",
+          "unit": "1"
+        }
+      },
+      "kind": "noise.power",
+      "label": "Fixed-power AWGN",
+      "missing": [],
+      "modes": [
+        "batch"
+      ],
+      "outputs": {
+        "waveform": {
+          "axes": [
+            "sample"
+          ],
+          "kind": "Waveform",
+          "role": "observation",
+          "unit": "1"
+        }
+      },
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "variance": {
+            "default": 0.001,
+            "description": "Per-sample circular noise power E|N|²",
+            "maximum": 1000000000.0,
+            "minimum": 0,
+            "title": "Variance",
+            "type": "number"
+          }
+        },
+        "title": "NoisePower",
+        "type": "object"
+      },
+      "purpose": "simulator",
+      "requires_preflight": false,
+      "scannable": [
+        "variance"
+      ],
+      "seed": "node override or deterministic stream from experiment seed and node id",
+      "shape": "bound by validate() before allocation",
+      "stateful": false,
+      "time_reference": "project_start",
+      "unavailable": null,
+      "version": 1
+    },
+    {
+      "access": "declared inputs only",
+      "alignment": null,
+      "assumptions": [
+        "Procedural ENU CPU. Friis, through-path loss min(42,12+6n) dB for n>0 crossings.",
+        "Optional first reflection uses TE Fresnel or field coefficient -0.5. Carrier phase and weather applied once.",
+        "One RIS focus at the active receiver for every cochannel link. Thermal noise at 290 K. SINR floor -300 dB.",
+        "Geometric blockage is updated at the geometry clock. Doppler uses terminal motion, static reflectors only.",
+        "Co-polar narrowband far-field beams use unit excitation power at the carrier, fixed steering, no beam squint."
+      ],
+      "available": true,
+      "cacheable": true,
+      "category": "Propagation",
+      "causal": false,
+      "dependencies": [
+        "numpy"
+      ],
+      "device": "cpu",
+      "feedback": {},
+      "implementation": "b43a95f98adaca76732fe62de1491fbe2af731f4c5050001aa3b365a0125738c",
+      "inputs": {},
+      "kind": "scene.channel",
+      "label": "Scene links",
+      "missing": [],
+      "modes": [
+        "batch"
+      ],
+      "outputs": {
+        "cfr": {
+          "axes": [
+            "frame",
+            "receiver",
+            "station",
+            "frequency"
+          ],
+          "kind": "CFR",
+          "role": "ground_truth",
+          "unit": "1"
+        },
+        "paths": {
+          "axes": [
+            "frame",
+            "receiver",
+            "station",
+            "path",
+            "field"
+          ],
+          "kind": "RayPaths",
+          "role": "ground_truth",
+          "unit": "mixed"
+        },
+        "sinr": {
+          "axes": [
+            "frame",
+            "receiver",
+            "station"
+          ],
+          "kind": "Metrics",
+          "role": "observation",
+          "unit": "dB"
+        },
+        "trajectory": {
+          "axes": [
+            "frame",
+            "receiver",
+            "enu"
+          ],
+          "kind": "Trajectory",
+          "role": "ground_truth",
+          "unit": "m"
+        }
+      },
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "bandwidth_mhz": {
+            "anyOf": [
+              {
+                "maximum": 1000,
+                "minimum": 0.001,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Bandwidth Mhz"
+          },
+          "carrier_ghz": {
+            "anyOf": [
+              {
+                "maximum": 100,
+                "minimum": 1,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Carrier Ghz"
+          },
+          "chunk": {
+            "default": 64,
+            "description": "Frames per kernel batch",
+            "maximum": 256,
+            "minimum": 1,
+            "title": "Chunk",
+            "type": "integer"
+          },
+          "frames": {
+            "default": 101,
+            "description": "Channel snapshots including both endpoints",
+            "maximum": 1000001,
+            "minimum": 2,
+            "title": "Frames",
+            "type": "integer"
+          },
+          "noise_figure_db": {
+            "anyOf": [
+              {
+                "maximum": 100,
+                "minimum": 0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Noise Figure Db"
+          },
+          "path_slots": {
+            "default": 16,
+            "description": "Capacity per link. Overflow stops the run.",
+            "maximum": 4096,
+            "minimum": 1,
+            "title": "Path Slots",
+            "type": "integer"
+          },
+          "tones": {
+            "default": 65,
+            "description": "Equally spaced frequencies over the passband",
+            "maximum": 1048576,
+            "minimum": 1,
+            "title": "Tones",
+            "type": "integer"
+          }
+        },
+        "title": "Sweep",
+        "type": "object"
+      },
+      "purpose": "simulator",
+      "requires_preflight": false,
+      "scannable": [
+        "frames",
+        "tones",
+        "path_slots",
+        "chunk"
+      ],
+      "seed": "node override or deterministic stream from experiment seed and node id",
+      "shape": "bound by validate() before allocation",
+      "stateful": false,
+      "time_reference": "project_start",
+      "unavailable": null,
+      "version": 1
+    },
+    {
+      "access": "declared inputs only",
+      "alignment": "Sample latest nonfuture geometry at sensor ticks independently of the channel.",
+      "assumptions": [
+        "Nearest geometric range in radius with Gaussian noise. No optical occlusion or radar cross-section threshold."
+      ],
+      "available": true,
+      "cacheable": true,
+      "category": "Sensing",
+      "causal": false,
+      "dependencies": [
+        "numpy"
+      ],
+      "device": "cpu",
+      "feedback": {},
+      "implementation": "b43a95f98adaca76732fe62de1491fbe2af731f4c5050001aa3b365a0125738c",
+      "inputs": {},
+      "kind": "scene.sensors",
+      "label": "Synchronized ranges",
+      "missing": [],
+      "modes": [
+        "batch"
+      ],
+      "outputs": {
+        "observations": {
+          "axes": [
+            "sensor_frame",
+            "sensor",
+            "field"
+          ],
+          "kind": "Observation",
+          "role": "observation",
+          "unit": "mixed"
+        },
+        "truth": {
+          "axes": [
+            "frame",
+            "object",
+            "field"
+          ],
+          "kind": "Trajectory",
+          "role": "ground_truth",
+          "unit": "mixed"
+        }
+      },
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "frames": {
+            "default": 101,
+            "maximum": 1000001,
+            "minimum": 2,
+            "title": "Frames",
+            "type": "integer"
+          }
+        },
+        "title": "Measurements",
+        "type": "object"
+      },
+      "purpose": "simulator",
+      "requires_preflight": false,
+      "scannable": [
+        "frames"
+      ],
+      "seed": "node override or deterministic stream from experiment seed and node id",
+      "shape": "bound by validate() before allocation",
+      "stateful": false,
+      "time_reference": "project_start",
+      "unavailable": null,
+      "version": 1
+    },
+    {
+      "access": "declared inputs only",
+      "alignment": "One selected snapshot at local time zero. Fixed taps, no Doppler extrapolation.",
+      "assumptions": [
+        "Explicit fractional delay FIR. No extra phase or loss."
+      ],
+      "available": true,
+      "cacheable": true,
+      "category": "Propagation",
+      "causal": false,
+      "dependencies": [
+        "numpy"
+      ],
+      "device": "cpu",
+      "feedback": {},
+      "implementation": "builtin",
+      "inputs": {
+        "paths": {
+          "axes": [
+            "frame",
+            "receiver",
+            "station",
+            "path",
+            "field"
+          ],
+          "kind": "RayPaths",
+          "role": "ground_truth",
+          "unit": "mixed"
+        }
+      },
+      "kind": "scene.taps",
+      "label": "Freeze a link",
+      "missing": [],
+      "modes": [
+        "batch"
+      ],
+      "outputs": {
+        "cir": {
+          "axes": [
+            "path",
+            "lag"
+          ],
+          "kind": "CIR",
+          "role": "ground_truth",
+          "unit": "1"
+        }
+      },
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "frame": {
+            "default": 0,
+            "minimum": 0,
+            "title": "Frame",
+            "type": "integer"
+          },
+          "fs": {
+            "default": 960000,
+            "exclusiveMinimum": 0,
+            "maximum": 2000000000.0,
+            "title": "Fs",
+            "type": "number"
+          },
+          "half_width": {
+            "default": 12,
+            "description": "Kaiser half width (samples) for sinc",
+            "maximum": 48,
+            "minimum": 2,
+            "title": "Half Width",
+            "type": "integer"
+          },
+          "kernel": {
+            "default": "linear",
+            "enum": [
+              "linear",
+              "sinc"
+            ],
+            "title": "Kernel",
+            "type": "string"
+          },
+          "lags": {
+            "default": 64,
+            "maximum": 1048576,
+            "minimum": 1,
+            "title": "Lags",
+            "type": "integer"
+          },
+          "receiver": {
+            "anyOf": [
+              {
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Zero-based row. Defaults to 0 without an ID.",
+            "title": "Receiver"
+          },
+          "receiver_id": {
+            "anyOf": [
+              {
+                "maxLength": 80,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Receiver object ID in the connected scene",
+            "title": "Receiver Id"
+          },
+          "station": {
+            "anyOf": [
+              {
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Zero-based column. Defaults to 0 without an ID.",
+            "title": "Station"
+          },
+          "station_id": {
+            "anyOf": [
+              {
+                "maxLength": 80,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Transmitter object ID in the connected scene",
+            "title": "Station Id"
+          }
+        },
+        "title": "Freeze",
+        "type": "object"
+      },
+      "purpose": "simulator",
+      "requires_preflight": false,
+      "scannable": [
+        "kernel",
+        "half_width",
+        "frame",
+        "receiver",
+        "station",
+        "fs",
+        "lags"
+      ],
+      "seed": "node override or deterministic stream from experiment seed and node id",
+      "shape": "bound by validate() before allocation",
+      "stateful": false,
+      "time_reference": "project_start",
+      "unavailable": null,
+      "version": 1
+    }
+  ],
+  "project_schema": {
+    "$defs": {
+      "Asset": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,47}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "origin": {
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Origin",
+            "type": "string"
+          },
+          "role": {
+            "default": "observation",
+            "enum": [
+              "observation",
+              "prediction",
+              "prior",
+              "train_label",
+              "test_label",
+              "evaluation_label",
+              "ground_truth",
+              "future_state"
+            ],
+            "title": "Role",
+            "type": "string"
+          },
+          "sha256": {
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Sha256",
+            "type": "string"
+          },
+          "version": {
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "sha256",
+          "version",
+          "origin"
+        ],
+        "title": "Asset",
+        "type": "object"
+      },
+      "Budget": {
+        "additionalProperties": false,
+        "properties": {
+          "device": {
+            "default": "cpu",
+            "enum": [
+              "cpu",
+              "gpu"
+            ],
+            "title": "Device",
+            "type": "string"
+          },
+          "disk_bytes": {
+            "default": 1073741824,
+            "maximum": 17179869184,
+            "minimum": 1,
+            "title": "Disk Bytes",
+            "type": "integer"
+          },
+          "memory_bytes": {
+            "default": 268435456,
+            "maximum": 2147483648,
+            "minimum": 1,
+            "title": "Memory Bytes",
+            "type": "integer"
+          },
+          "seconds": {
+            "default": 120,
+            "exclusiveMinimum": 0,
+            "maximum": 3600,
+            "title": "Seconds",
+            "type": "number"
+          }
+        },
+        "title": "Budget",
+        "type": "object"
+      },
+      "Clocks": {
+        "additionalProperties": false,
+        "description": "Seconds. None means the attached algorithm supplies its own time grid.",
+        "properties": {
+          "channel": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Channel"
+          },
+          "geometry": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Geometry"
+          },
+          "network": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Network"
+          },
+          "sample": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Sample"
+          },
+          "sensor": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Sensor"
+          },
+          "symbol": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Symbol"
+          }
+        },
+        "title": "Clocks",
+        "type": "object"
+      },
+      "Edge": {
+        "additionalProperties": false,
+        "properties": {
+          "delay": {
+            "default": 0,
+            "maximum": 4096,
+            "minimum": 0,
+            "title": "Delay",
+            "type": "integer"
+          },
+          "source": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,47}\\.[A-Za-z][A-Za-z0-9_]{0,47}$",
+            "title": "Source",
+            "type": "string"
+          },
+          "target": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,47}\\.[A-Za-z][A-Za-z0-9_]{0,47}$",
+            "title": "Target",
+            "type": "string"
+          }
+        },
+        "required": [
+          "source",
+          "target"
+        ],
+        "title": "Edge",
+        "type": "object"
+      },
+      "Experiment": {
+        "additionalProperties": false,
+        "properties": {
+          "bindings": {
+            "patternProperties": {
+              "^[A-Za-z][A-Za-z0-9_-]{0,47}\\.[A-Za-z][A-Za-z0-9_]{0,47}$": {
+                "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,47}\\.[A-Za-z][A-Za-z0-9_]{0,47}$",
+                "type": "string"
+              }
+            },
+            "title": "Bindings",
+            "type": "object"
+          },
+          "budget": {
+            "$ref": "#/$defs/Budget"
+          },
+          "clocks": {
+            "$ref": "#/$defs/Clocks"
+          },
+          "edges": {
+            "items": {
+              "$ref": "#/$defs/Edge"
+            },
+            "maxItems": 1024,
+            "title": "Edges",
+            "type": "array"
+          },
+          "id": {
+            "default": "main",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,47}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "default": "Experiment",
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "nodes": {
+            "items": {
+              "$ref": "#/$defs/Node"
+            },
+            "maxItems": 256,
+            "title": "Nodes",
+            "type": "array"
+          },
+          "scene": {
+            "anyOf": [
+              {
+                "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,47}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Scene"
+          },
+          "schedule": {
+            "$ref": "#/$defs/Schedule"
+          },
+          "seed": {
+            "default": 42,
+            "maximum": 4294967295,
+            "minimum": 0,
+            "title": "Seed",
+            "type": "integer"
+          },
+          "version": {
+            "const": 1,
+            "default": 1,
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "title": "Experiment",
+        "type": "object"
+      },
+      "JsonValue": {},
+      "Node": {
+        "additionalProperties": false,
+        "properties": {
+          "clock": {
+            "anyOf": [
+              {
+                "enum": [
+                  "geometry",
+                  "channel",
+                  "symbol",
+                  "sample",
+                  "network",
+                  "sensor"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Clock"
+          },
+          "group": {
+            "anyOf": [
+              {
+                "maxLength": 120,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Group"
+          },
+          "id": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,47}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "kind": {
+            "pattern": "^[a-z][a-z0-9_.-]{0,79}$",
+            "title": "Kind",
+            "type": "string"
+          },
+          "origins": {
+            "additionalProperties": {
+              "enum": [
+                "paper",
+                "derived",
+                "assumption",
+                "unknown"
+              ],
+              "type": "string"
+            },
+            "title": "Origins",
+            "type": "object"
+          },
+          "params": {
+            "additionalProperties": {
+              "$ref": "#/$defs/JsonValue"
+            },
+            "title": "Params",
+            "type": "object"
+          },
+          "position": {
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "title": "Position",
+            "type": "array"
+          },
+          "seed": {
+            "anyOf": [
+              {
+                "maximum": 4294967295,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Seed"
+          },
+          "version": {
+            "default": 1,
+            "minimum": 1,
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "kind"
+        ],
+        "title": "Node",
+        "type": "object"
+      },
+      "Scene": {
+        "additionalProperties": false,
+        "properties": {
+          "data": {
+            "additionalProperties": {
+              "$ref": "#/$defs/JsonValue"
+            },
+            "title": "Data",
+            "type": "object"
+          },
+          "format": {
+            "enum": [
+              "studio-0.4",
+              "components-v1",
+              "sdk-config-v1"
+            ],
+            "title": "Format",
+            "type": "string"
+          },
+          "id": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,47}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "format",
+          "data"
+        ],
+        "title": "Scene",
+        "type": "object"
+      },
+      "Schedule": {
+        "additionalProperties": false,
+        "properties": {
+          "events": {
+            "patternProperties": {
+              "^[A-Za-z][A-Za-z0-9_-]{0,47}$": {
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              }
+            },
+            "title": "Events",
+            "type": "object"
+          },
+          "interval_s": {
+            "default": 0.001,
+            "maximum": 86400,
+            "minimum": 1e-12,
+            "title": "Interval S",
+            "type": "number"
+          },
+          "mode": {
+            "default": "batch",
+            "enum": [
+              "batch",
+              "stream",
+              "event"
+            ],
+            "title": "Mode",
+            "type": "string"
+          },
+          "steps": {
+            "default": 1,
+            "maximum": 1000000,
+            "minimum": 1,
+            "title": "Steps",
+            "type": "integer"
+          }
+        },
+        "title": "Schedule",
+        "type": "object"
+      },
+      "Study": {
+        "additionalProperties": false,
+        "properties": {
+          "axis_order": {
+            "anyOf": [
+              {
+                "items": {
+                  "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,47}\\.[A-Za-z][A-Za-z0-9_]{0,47}$",
+                  "type": "string"
+                },
+                "maxItems": 12,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Axis Order"
+          },
+          "budget": {
+            "default": 32,
+            "maximum": 1024,
+            "minimum": 1,
+            "title": "Budget",
+            "type": "integer"
+          },
+          "constraints": {
+            "patternProperties": {
+              "^[A-Za-z][A-Za-z0-9_-]{0,47}\\.[A-Za-z][A-Za-z0-9_]{0,47}$": {
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              }
+            },
+            "title": "Constraints",
+            "type": "object"
+          },
+          "experimentId": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,47}$",
+            "title": "Experimentid",
+            "type": "string"
+          },
+          "goal": {
+            "default": "min",
+            "enum": [
+              "min",
+              "max"
+            ],
+            "title": "Goal",
+            "type": "string"
+          },
+          "id": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,47}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "index": {
+            "default": 0,
+            "minimum": 0,
+            "title": "Index",
+            "type": "integer"
+          },
+          "initial": {
+            "patternProperties": {
+              "^[A-Za-z][A-Za-z0-9_-]{0,47}\\.[A-Za-z][A-Za-z0-9_]{0,47}$": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "boolean"
+                  }
+                ]
+              }
+            },
+            "title": "Initial",
+            "type": "object"
+          },
+          "max_disk_bytes": {
+            "default": 2147483648,
+            "maximum": 34359738368,
+            "minimum": 1,
+            "title": "Max Disk Bytes",
+            "type": "integer"
+          },
+          "method": {
+            "default": "grid",
+            "enum": [
+              "grid",
+              "random",
+              "monte_carlo",
+              "ablation",
+              "sensitivity",
+              "bayesian",
+              "gradient",
+              "pareto"
+            ],
+            "title": "Method",
+            "type": "string"
+          },
+          "metric": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,47}\\.[A-Za-z][A-Za-z0-9_]{0,47}$",
+            "title": "Metric",
+            "type": "string"
+          },
+          "name": {
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "reduction": {
+            "default": "mean",
+            "enum": [
+              "min",
+              "max",
+              "mean"
+            ],
+            "title": "Reduction",
+            "type": "string"
+          },
+          "region": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "integer"
+                },
+                "maxItems": 2,
+                "minItems": 2,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Region"
+          },
+          "repeats": {
+            "default": 1,
+            "maximum": 1024,
+            "minimum": 1,
+            "title": "Repeats",
+            "type": "integer"
+          },
+          "secondary": {
+            "anyOf": [
+              {
+                "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,47}\\.[A-Za-z][A-Za-z0-9_]{0,47}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Secondary"
+          },
+          "secondary_goal": {
+            "default": "min",
+            "enum": [
+              "min",
+              "max"
+            ],
+            "title": "Secondary Goal",
+            "type": "string"
+          },
+          "secondary_index": {
+            "default": 0,
+            "minimum": 0,
+            "title": "Secondary Index",
+            "type": "integer"
+          },
+          "seed": {
+            "default": 1,
+            "maximum": 4294967295,
+            "minimum": 0,
+            "title": "Seed",
+            "type": "integer"
+          },
+          "timeout_s": {
+            "default": 600,
+            "exclusiveMinimum": 0,
+            "maximum": 7200,
+            "title": "Timeout S",
+            "type": "number"
+          },
+          "tolerance": {
+            "default": 1e-06,
+            "exclusiveMinimum": 0,
+            "title": "Tolerance",
+            "type": "number"
+          },
+          "validation_repeats": {
+            "default": 0,
+            "maximum": 64,
+            "minimum": 0,
+            "title": "Validation Repeats",
+            "type": "integer"
+          },
+          "variables": {
+            "maxProperties": 12,
+            "patternProperties": {
+              "^[A-Za-z][A-Za-z0-9_-]{0,47}\\.[A-Za-z][A-Za-z0-9_]{0,47}$": {
+                "items": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "boolean"
+                    }
+                  ]
+                },
+                "type": "array"
+              }
+            },
+            "title": "Variables",
+            "type": "object"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "experimentId",
+          "metric"
+        ],
+        "title": "Study",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "algorithms": {
+        "items": {
+          "$ref": "#/$defs/Asset"
+        },
+        "maxItems": 128,
+        "title": "Algorithms",
+        "type": "array"
+      },
+      "datasets": {
+        "items": {
+          "$ref": "#/$defs/Asset"
+        },
+        "maxItems": 256,
+        "title": "Datasets",
+        "type": "array"
+      },
+      "experiments": {
+        "items": {
+          "$ref": "#/$defs/Experiment"
+        },
+        "maxItems": 128,
+        "title": "Experiments",
+        "type": "array"
+      },
+      "groups": {
+        "items": {
+          "$ref": "#/$defs/Study"
+        },
+        "maxItems": 128,
+        "title": "Groups",
+        "type": "array"
+      },
+      "id": {
+        "default": "main",
+        "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,47}$",
+        "title": "Id",
+        "type": "string"
+      },
+      "models": {
+        "items": {
+          "$ref": "#/$defs/Asset"
+        },
+        "maxItems": 128,
+        "title": "Models",
+        "type": "array"
+      },
+      "name": {
+        "default": "Project",
+        "maxLength": 120,
+        "minLength": 1,
+        "title": "Name",
+        "type": "string"
+      },
+      "scenes": {
+        "items": {
+          "$ref": "#/$defs/Scene"
+        },
+        "maxItems": 64,
+        "title": "Scenes",
+        "type": "array"
+      },
+      "version": {
+        "const": 1,
+        "default": 1,
+        "title": "Version",
+        "type": "integer"
+      }
+    },
+    "title": "Project",
+    "type": "object"
+  },
+  "scene_schema": {
+    "$defs": {
+      "Antenna": {
+        "additionalProperties": false,
+        "properties": {
+          "array": {
+            "$ref": "#/$defs/AntennaArray"
+          },
+          "orientation_rad": {
+            "default": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "items": {
+              "maximum": 100000,
+              "minimum": -100000,
+              "type": "number"
+            },
+            "maxItems": 3,
+            "minItems": 3,
+            "title": "Orientation Rad",
+            "type": "array"
+          },
+          "steering": {
+            "$ref": "#/$defs/Steering",
+            "default": {
+              "azimuth_deg": 0.0,
+              "elevation_deg": 0.0,
+              "phase_bits": 0
+            }
+          }
+        },
+        "required": [
+          "array"
+        ],
+        "title": "Antenna",
+        "type": "object"
+      },
+      "AntennaArray": {
+        "additionalProperties": false,
+        "properties": {
+          "columns": {
+            "default": 1,
+            "maximum": 16,
+            "minimum": 1,
+            "title": "Columns",
+            "type": "integer"
+          },
+          "horizontal_spacing_lambda": {
+            "default": 0.5,
+            "exclusiveMinimum": 0,
+            "maximum": 4,
+            "title": "Horizontal Spacing Lambda",
+            "type": "number"
+          },
+          "pattern": {
+            "default": "iso",
+            "enum": [
+              "iso",
+              "dipole",
+              "hw_dipole",
+              "tr38901"
+            ],
+            "title": "Pattern",
+            "type": "string"
+          },
+          "polarization": {
+            "default": "V",
+            "enum": [
+              "V",
+              "H"
+            ],
+            "title": "Polarization",
+            "type": "string"
+          },
+          "rows": {
+            "default": 1,
+            "maximum": 16,
+            "minimum": 1,
+            "title": "Rows",
+            "type": "integer"
+          },
+          "synthetic_array": {
+            "default": true,
+            "title": "Synthetic Array",
+            "type": "boolean"
+          },
+          "vertical_spacing_lambda": {
+            "default": 0.5,
+            "exclusiveMinimum": 0,
+            "maximum": 4,
+            "title": "Vertical Spacing Lambda",
+            "type": "number"
+          }
+        },
+        "title": "AntennaArray",
+        "type": "object"
+      },
+      "Binding": {
+        "additionalProperties": false,
+        "properties": {
+          "material": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+            "title": "Material",
+            "type": "string"
+          },
+          "surface": {
+            "maxLength": 512,
+            "minLength": 1,
+            "title": "Surface",
+            "type": "string"
+          }
+        },
+        "required": [
+          "surface",
+          "material"
+        ],
+        "title": "Binding",
+        "type": "object"
+      },
+      "FitRecord": {
+        "additionalProperties": false,
+        "description": "Metadata from the Studio result. A citation never certifies a measurement.",
+        "properties": {
+          "gradientResolved": {
+            "title": "Gradientresolved",
+            "type": "boolean"
+          },
+          "heldoutMaeDb": {
+            "minimum": 0,
+            "title": "Heldoutmaedb",
+            "type": "number"
+          },
+          "runId": {
+            "pattern": "^[a-zA-Z0-9_-]{1,96}$",
+            "title": "Runid",
+            "type": "string"
+          },
+          "targetMode": {
+            "enum": [
+              "anchors",
+              "synthetic"
+            ],
+            "title": "Targetmode",
+            "type": "string"
+          },
+          "thicknessM": {
+            "exclusiveMinimum": 0,
+            "maximum": 10,
+            "title": "Thicknessm",
+            "type": "number"
+          }
+        },
+        "required": [
+          "runId",
+          "targetMode",
+          "heldoutMaeDb",
+          "gradientResolved",
+          "thicknessM"
+        ],
+        "title": "FitRecord",
+        "type": "object"
+      },
+      "Geometry": {
+        "additionalProperties": false,
+        "properties": {
+          "offset": {
+            "default": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "items": {
+              "maximum": 100000,
+              "minimum": -100000,
+              "type": "number"
+            },
+            "maxItems": 3,
+            "minItems": 3,
+            "title": "Offset",
+            "type": "array"
+          },
+          "rf": {
+            "default": true,
+            "title": "Rf",
+            "type": "boolean"
+          },
+          "size": {
+            "items": {
+              "maximum": 100000,
+              "minimum": -100000,
+              "type": "number"
+            },
+            "maxItems": 3,
+            "minItems": 3,
+            "title": "Size",
+            "type": "array"
+          }
+        },
+        "required": [
+          "size"
+        ],
+        "title": "Geometry",
+        "type": "object"
+      },
+      "Material": {
+        "additionalProperties": false,
+        "properties": {
+          "assumption": {
+            "maxLength": 512,
+            "minLength": 1,
+            "title": "Assumption",
+            "type": "string"
+          },
+          "baseline": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/_Curve"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "calibrate": {
+            "default": false,
+            "title": "Calibrate",
+            "type": "boolean"
+          },
+          "id": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "ituType": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Itutype"
+          },
+          "kind": {
+            "default": "manual",
+            "enum": [
+              "manual",
+              "reference",
+              "calibrated"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "name": {
+            "maxLength": 96,
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Name",
+            "type": "string"
+          },
+          "points": {
+            "items": {
+              "$ref": "#/$defs/Point"
+            },
+            "maxItems": 128,
+            "title": "Points",
+            "type": "array"
+          },
+          "roughnessMm": {
+            "anyOf": [
+              {
+                "maximum": 1000,
+                "minimum": 0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Roughnessmm"
+          },
+          "source": {
+            "maxLength": 512,
+            "minLength": 1,
+            "title": "Source",
+            "type": "string"
+          },
+          "thicknessM": {
+            "exclusiveMinimum": 0,
+            "maximum": 10,
+            "title": "Thicknessm",
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "source",
+          "assumption",
+          "thicknessM",
+          "points"
+        ],
+        "title": "Material",
+        "type": "object"
+      },
+      "Materials": {
+        "additionalProperties": false,
+        "properties": {
+          "bindings": {
+            "items": {
+              "$ref": "#/$defs/Binding"
+            },
+            "maxItems": 16384,
+            "title": "Bindings",
+            "type": "array"
+          },
+          "library": {
+            "items": {
+              "$ref": "#/$defs/Material"
+            },
+            "maxItems": 128,
+            "title": "Library",
+            "type": "array"
+          }
+        },
+        "required": [
+          "library",
+          "bindings"
+        ],
+        "title": "Materials",
+        "type": "object"
+      },
+      "Motion": {
+        "additionalProperties": false,
+        "properties": {
+          "waypoints": {
+            "items": {
+              "items": {
+                "maximum": 100000,
+                "minimum": -100000,
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            "maxItems": 4096,
+            "minItems": 1,
+            "title": "Waypoints",
+            "type": "array"
+          }
+        },
+        "required": [
+          "waypoints"
+        ],
+        "title": "Motion",
+        "type": "object"
+      },
+      "Object": {
+        "additionalProperties": false,
+        "properties": {
+          "antenna": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/Antenna"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "geometry": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/Geometry"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "id": {
+            "maxLength": 80,
+            "minLength": 1,
+            "title": "Id",
+            "type": "string"
+          },
+          "motion": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/Motion"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "radar": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/Scatterer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "receiver": {
+            "default": false,
+            "title": "Receiver",
+            "type": "boolean"
+          },
+          "ris": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/PanelSpec"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "sensor": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/Sensor"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "transform": {
+            "$ref": "#/$defs/Transform"
+          },
+          "transmitter": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/Transmitter"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "visual": {
+            "anyOf": [
+              {
+                "enum": [
+                  "generic",
+                  "bs",
+                  "ue",
+                  "uav",
+                  "vehicle",
+                  "pedestrian",
+                  "robot",
+                  "building"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Visual"
+          }
+        },
+        "required": [
+          "id",
+          "transform"
+        ],
+        "title": "Object",
+        "type": "object"
+      },
+      "PanelSpec": {
+        "additionalProperties": false,
+        "properties": {
+          "bits": {
+            "maximum": 8,
+            "minimum": 0,
+            "title": "Bits",
+            "type": "integer"
+          },
+          "columns": {
+            "maximum": 64,
+            "minimum": 1,
+            "title": "Columns",
+            "type": "integer"
+          },
+          "enabled": {
+            "title": "Enabled",
+            "type": "boolean"
+          },
+          "phaseDeg": {
+            "default": 0.0,
+            "maximum": 360,
+            "minimum": -360,
+            "title": "Phasedeg",
+            "type": "number"
+          },
+          "rows": {
+            "maximum": 64,
+            "minimum": 1,
+            "title": "Rows",
+            "type": "integer"
+          },
+          "yaw": {
+            "maximum": 3600,
+            "minimum": -3600,
+            "title": "Yaw",
+            "type": "number"
+          }
+        },
+        "required": [
+          "yaw",
+          "rows",
+          "columns",
+          "bits",
+          "enabled"
+        ],
+        "title": "PanelSpec",
+        "type": "object"
+      },
+      "Point": {
+        "additionalProperties": false,
+        "properties": {
+          "conductivitySm": {
+            "maximum": 100,
+            "minimum": 0,
+            "title": "Conductivitysm",
+            "type": "number"
+          },
+          "epsilonR": {
+            "maximum": 100,
+            "minimum": 1,
+            "title": "Epsilonr",
+            "type": "number"
+          },
+          "fit": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/FitRecord"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "frequencyGHz": {
+            "maximum": 1000,
+            "minimum": 0.001,
+            "title": "Frequencyghz",
+            "type": "number"
+          },
+          "roughnessMm": {
+            "maximum": 1000,
+            "minimum": 0,
+            "title": "Roughnessmm",
+            "type": "number"
+          }
+        },
+        "required": [
+          "frequencyGHz",
+          "epsilonR",
+          "conductivitySm",
+          "roughnessMm"
+        ],
+        "title": "Point",
+        "type": "object"
+      },
+      "Scatterer": {
+        "additionalProperties": false,
+        "properties": {
+          "rcs_m2": {
+            "exclusiveMinimum": 0,
+            "maximum": 1000000.0,
+            "title": "Rcs M2",
+            "type": "number"
+          }
+        },
+        "required": [
+          "rcs_m2"
+        ],
+        "title": "Scatterer",
+        "type": "object"
+      },
+      "Sensor": {
+        "additionalProperties": false,
+        "properties": {
+          "noise_m": {
+            "default": 0,
+            "maximum": 1000,
+            "minimum": 0,
+            "title": "Noise M",
+            "type": "number"
+          },
+          "range_m": {
+            "exclusiveMinimum": 0,
+            "maximum": 100000,
+            "title": "Range M",
+            "type": "number"
+          }
+        },
+        "required": [
+          "range_m"
+        ],
+        "title": "Sensor",
+        "type": "object"
+      },
+      "Steering": {
+        "additionalProperties": false,
+        "properties": {
+          "azimuth_deg": {
+            "default": 0.0,
+            "maximum": 360.0,
+            "minimum": -360.0,
+            "title": "Azimuth Deg",
+            "type": "number"
+          },
+          "elevation_deg": {
+            "default": 0.0,
+            "maximum": 90.0,
+            "minimum": -90.0,
+            "title": "Elevation Deg",
+            "type": "number"
+          },
+          "phase_bits": {
+            "default": 0,
+            "description": "Zero uses ideal continuous phase",
+            "maximum": 24,
+            "minimum": 0,
+            "title": "Phase Bits",
+            "type": "integer"
+          }
+        },
+        "title": "Steering",
+        "type": "object"
+      },
+      "Transform": {
+        "additionalProperties": false,
+        "properties": {
+          "position": {
+            "items": {
+              "maximum": 100000,
+              "minimum": -100000,
+              "type": "number"
+            },
+            "maxItems": 3,
+            "minItems": 3,
+            "title": "Position",
+            "type": "array"
+          }
+        },
+        "required": [
+          "position"
+        ],
+        "title": "Transform",
+        "type": "object"
+      },
+      "Transmitter": {
+        "additionalProperties": false,
+        "properties": {
+          "powerDbm": {
+            "default": 30.0,
+            "maximum": 70,
+            "minimum": -100,
+            "title": "Powerdbm",
+            "type": "number"
+          }
+        },
+        "title": "Transmitter",
+        "type": "object"
+      },
+      "WeatherConfig": {
+        "additionalProperties": false,
+        "properties": {
+          "elevation_deg": {
+            "default": 0.0,
+            "maximum": 90,
+            "minimum": -90,
+            "title": "Elevation Deg",
+            "type": "number"
+          },
+          "elevation_mode": {
+            "default": "fixed",
+            "enum": [
+              "auto",
+              "fixed"
+            ],
+            "title": "Elevation Mode",
+            "type": "string"
+          },
+          "enabled": {
+            "default": false,
+            "title": "Enabled",
+            "type": "boolean"
+          },
+          "exposure_fraction": {
+            "default": 1.0,
+            "description": "Fraction of path in the specified medium",
+            "maximum": 1,
+            "minimum": 0,
+            "title": "Exposure Fraction",
+            "type": "number"
+          },
+          "fog_enabled": {
+            "default": true,
+            "title": "Fog Enabled",
+            "type": "boolean"
+          },
+          "gas_enabled": {
+            "default": true,
+            "title": "Gas Enabled",
+            "type": "boolean"
+          },
+          "liquid_water_density_g_m3": {
+            "default": 0.0,
+            "maximum": 10,
+            "minimum": 0,
+            "title": "Liquid Water Density G M3",
+            "type": "number"
+          },
+          "liquid_water_temperature_k": {
+            "default": 288.15,
+            "maximum": 333.15,
+            "minimum": 233.15,
+            "title": "Liquid Water Temperature K",
+            "type": "number"
+          },
+          "model": {
+            "const": "itu",
+            "default": "itu",
+            "title": "Model",
+            "type": "string"
+          },
+          "polarization_tilt_deg": {
+            "default": 0.0,
+            "description": "H=0, V=90, circular=45",
+            "maximum": 90,
+            "minimum": -90,
+            "title": "Polarization Tilt Deg",
+            "type": "number"
+          },
+          "pressure_hpa": {
+            "default": 1013.25,
+            "description": "Total air pressure",
+            "exclusiveMinimum": 0,
+            "maximum": 1200,
+            "title": "Pressure Hpa",
+            "type": "number"
+          },
+          "rain_enabled": {
+            "default": true,
+            "title": "Rain Enabled",
+            "type": "boolean"
+          },
+          "rain_rate_mm_h": {
+            "default": 0.0,
+            "maximum": 1000,
+            "minimum": 0,
+            "title": "Rain Rate Mm H",
+            "type": "number"
+          },
+          "spatial_mode": {
+            "const": "uniform",
+            "default": "uniform",
+            "title": "Spatial Mode",
+            "type": "string"
+          },
+          "temperature_k": {
+            "default": 288.15,
+            "maximum": 350,
+            "minimum": 180,
+            "title": "Temperature K",
+            "type": "number"
+          },
+          "water_vapor_density_g_m3": {
+            "default": 7.5,
+            "maximum": 100,
+            "minimum": 0,
+            "title": "Water Vapor Density G M3",
+            "type": "number"
+          }
+        },
+        "title": "WeatherConfig",
+        "type": "object"
+      },
+      "_Curve": {
+        "additionalProperties": false,
+        "properties": {
+          "assumption": {
+            "maxLength": 512,
+            "minLength": 1,
+            "title": "Assumption",
+            "type": "string"
+          },
+          "calibrate": {
+            "default": false,
+            "title": "Calibrate",
+            "type": "boolean"
+          },
+          "id": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "ituType": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Itutype"
+          },
+          "kind": {
+            "default": "manual",
+            "enum": [
+              "manual",
+              "reference",
+              "calibrated"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "name": {
+            "maxLength": 96,
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Name",
+            "type": "string"
+          },
+          "points": {
+            "items": {
+              "$ref": "#/$defs/Point"
+            },
+            "maxItems": 128,
+            "title": "Points",
+            "type": "array"
+          },
+          "roughnessMm": {
+            "anyOf": [
+              {
+                "maximum": 1000,
+                "minimum": 0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Roughnessmm"
+          },
+          "source": {
+            "maxLength": 512,
+            "minLength": 1,
+            "title": "Source",
+            "type": "string"
+          },
+          "thicknessM": {
+            "exclusiveMinimum": 0,
+            "maximum": 10,
+            "title": "Thicknessm",
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "source",
+          "assumption",
+          "thicknessM",
+          "points"
+        ],
+        "title": "_Curve",
+        "type": "object"
+      },
+      "_Panel": {
+        "additionalProperties": false,
+        "description": "Studio 0.4 panel with its own id and position.",
+        "properties": {
+          "bits": {
+            "maximum": 8,
+            "minimum": 0,
+            "title": "Bits",
+            "type": "integer"
+          },
+          "columns": {
+            "maximum": 64,
+            "minimum": 1,
+            "title": "Columns",
+            "type": "integer"
+          },
+          "enabled": {
+            "title": "Enabled",
+            "type": "boolean"
+          },
+          "id": {
+            "maxLength": 80,
+            "minLength": 1,
+            "title": "Id",
+            "type": "string"
+          },
+          "phaseDeg": {
+            "default": 0.0,
+            "maximum": 360,
+            "minimum": -360,
+            "title": "Phasedeg",
+            "type": "number"
+          },
+          "position": {
+            "items": {
+              "maximum": 100000,
+              "minimum": -100000,
+              "type": "number"
+            },
+            "maxItems": 3,
+            "minItems": 3,
+            "title": "Position",
+            "type": "array"
+          },
+          "rows": {
+            "maximum": 64,
+            "minimum": 1,
+            "title": "Rows",
+            "type": "integer"
+          },
+          "yaw": {
+            "maximum": 3600,
+            "minimum": -3600,
+            "title": "Yaw",
+            "type": "number"
+          }
+        },
+        "required": [
+          "yaw",
+          "rows",
+          "columns",
+          "bits",
+          "enabled",
+          "id",
+          "position"
+        ],
+        "title": "_Panel",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "bandwidthMHz": {
+        "default": 20.0,
+        "maximum": 1000,
+        "minimum": 0.001,
+        "title": "Bandwidthmhz",
+        "type": "number"
+      },
+      "duration": {
+        "default": 1.0,
+        "exclusiveMinimum": 0,
+        "maximum": 86400,
+        "title": "Duration",
+        "type": "number"
+      },
+      "frequencyGHz": {
+        "default": 3.5,
+        "maximum": 100,
+        "minimum": 1,
+        "title": "Frequencyghz",
+        "type": "number"
+      },
+      "materials": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Materials"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null
+      },
+      "noiseFigureDb": {
+        "default": 7.0,
+        "maximum": 100,
+        "minimum": 0,
+        "title": "Noisefiguredb",
+        "type": "number"
+      },
+      "objects": {
+        "items": {
+          "$ref": "#/$defs/Object"
+        },
+        "maxItems": 512,
+        "minItems": 1,
+        "title": "Objects",
+        "type": "array"
+      },
+      "panels": {
+        "items": {
+          "$ref": "#/$defs/_Panel"
+        },
+        "maxItems": 8,
+        "title": "Panels",
+        "type": "array"
+      },
+      "receiver": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Receiver"
+      },
+      "reflectionOrder": {
+        "default": 0,
+        "maximum": 1,
+        "minimum": 0,
+        "title": "Reflectionorder",
+        "type": "integer"
+      },
+      "serving": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Serving"
+      },
+      "weather": {
+        "$ref": "#/$defs/WeatherConfig",
+        "default": {
+          "elevation_deg": 0.0,
+          "elevation_mode": "fixed",
+          "enabled": false,
+          "exposure_fraction": 1.0,
+          "fog_enabled": true,
+          "gas_enabled": true,
+          "liquid_water_density_g_m3": 0.0,
+          "liquid_water_temperature_k": 288.15,
+          "model": "itu",
+          "polarization_tilt_deg": 0.0,
+          "pressure_hpa": 1013.25,
+          "rain_enabled": true,
+          "rain_rate_mm_h": 0.0,
+          "spatial_mode": "uniform",
+          "temperature_k": 288.15,
+          "water_vapor_density_g_m3": 7.5
+        }
+      }
+    },
+    "required": [
+      "objects"
+    ],
+    "title": "World",
+    "type": "object"
+  },
+  "templates": [
+    {
+      "algorithms": [],
+      "datasets": [],
+      "experiments": [
+        {
+          "bindings": {},
+          "budget": {
+            "device": "cpu",
+            "disk_bytes": 1073741824,
+            "memory_bytes": 268435456,
+            "seconds": 120.0
+          },
+          "clocks": {
+            "channel": 0.01,
+            "geometry": 0.02,
+            "network": null,
+            "sample": null,
+            "sensor": 0.05,
+            "symbol": null
+          },
+          "edges": [
+            {
+              "delay": 0,
+              "source": "link.paths",
+              "target": "snapshot.paths"
+            }
+          ],
+          "id": "main",
+          "name": "Multi-link crossing",
+          "nodes": [
+            {
+              "clock": null,
+              "group": null,
+              "id": "link",
+              "kind": "scene.channel",
+              "origins": {},
+              "params": {
+                "frames": 321,
+                "path_slots": 1,
+                "tones": 129
+              },
+              "position": [
+                20.0,
+                30.0
+              ],
+              "seed": null,
+              "version": 1
+            },
+            {
+              "clock": null,
+              "group": null,
+              "id": "radar",
+              "kind": "scene.sensors",
+              "origins": {},
+              "params": {
+                "frames": 321
+              },
+              "position": [
+                20.0,
+                290.0
+              ],
+              "seed": null,
+              "version": 1
+            },
+            {
+              "clock": null,
+              "group": null,
+              "id": "snapshot",
+              "kind": "scene.taps",
+              "origins": {},
+              "params": {
+                "frame": 160,
+                "fs": 1920000,
+                "receiver": 0,
+                "station": 0
+              },
+              "position": [
+                330.0,
+                30.0
+              ],
+              "seed": null,
+              "version": 1
+            }
+          ],
+          "scene": "crossing",
+          "schedule": {
+            "events": {},
+            "interval_s": 0.001,
+            "mode": "batch",
+            "steps": 1
+          },
+          "seed": 19,
+          "version": 1
+        }
+      ],
+      "groups": [],
+      "id": "traffic",
+      "models": [],
+      "name": "Traffic crossing · synchronized links and range",
+      "scenes": [
+        {
+          "data": {
+            "bandwidthMHz": 20.0,
+            "duration": 3.2,
+            "frequencyGHz": 3.5,
+            "objects": [
+              {
+                "id": "base",
+                "sensor": {
+                  "range_m": 30
+                },
+                "transform": {
+                  "position": [
+                    -20,
+                    0,
+                    1.8
+                  ]
+                },
+                "transmitter": {
+                  "powerDbm": 20
+                },
+                "visual": "bs"
+              },
+              {
+                "id": "other",
+                "transform": {
+                  "position": [
+                    25,
+                    20,
+                    5
+                  ]
+                },
+                "transmitter": {
+                  "powerDbm": 14
+                },
+                "visual": "bs"
+              },
+              {
+                "id": "fixed",
+                "receiver": true,
+                "transform": {
+                  "position": [
+                    20,
+                    0,
+                    1.8
+                  ]
+                },
+                "visual": "ue"
+              },
+              {
+                "geometry": {
+                  "offset": [
+                    0,
+                    0,
+                    -1.8
+                  ],
+                  "rf": true,
+                  "size": [
+                    2.0,
+                    4.0,
+                    2.4
+                  ]
+                },
+                "id": "vehicle",
+                "motion": {
+                  "waypoints": [
+                    [
+                      0,
+                      16,
+                      1.8
+                    ]
+                  ]
+                },
+                "radar": {
+                  "rcs_m2": 5.0
+                },
+                "receiver": true,
+                "transform": {
+                  "position": [
+                    0,
+                    -16,
+                    1.8
+                  ]
+                },
+                "visual": "vehicle"
+              }
+            ]
+          },
+          "format": "components-v1",
+          "id": "crossing",
+          "name": "Crossing"
+        }
+      ],
+      "version": 1
+    },
+    {
+      "algorithms": [],
+      "datasets": [],
+      "experiments": [
+        {
+          "bindings": {},
+          "budget": {
+            "device": "cpu",
+            "disk_bytes": 1073741824,
+            "memory_bytes": 268435456,
+            "seconds": 120.0
+          },
+          "clocks": {
+            "channel": 0.05,
+            "geometry": null,
+            "network": null,
+            "sample": null,
+            "sensor": null,
+            "symbol": null
+          },
+          "edges": [
+            {
+              "delay": 0,
+              "source": "link.paths",
+              "target": "cir.paths"
+            }
+          ],
+          "id": "main",
+          "name": "Quantized panel and moving UAV",
+          "nodes": [
+            {
+              "clock": null,
+              "group": null,
+              "id": "link",
+              "kind": "scene.channel",
+              "origins": {},
+              "params": {
+                "frames": 81,
+                "path_slots": 2,
+                "tones": 97
+              },
+              "position": [
+                28.0,
+                64.0
+              ],
+              "seed": null,
+              "version": 1
+            },
+            {
+              "clock": null,
+              "group": null,
+              "id": "cir",
+              "kind": "scene.taps",
+              "origins": {},
+              "params": {
+                "frame": 40,
+                "fs": 1920000
+              },
+              "position": [
+                332.0,
+                64.0
+              ],
+              "seed": null,
+              "version": 1
+            }
+          ],
+          "scene": "flight",
+          "schedule": {
+            "events": {},
+            "interval_s": 0.001,
+            "mode": "batch",
+            "steps": 1
+          },
+          "seed": 7,
+          "version": 1
+        }
+      ],
+      "groups": [],
+      "id": "uavris",
+      "models": [],
+      "name": "UAV and RIS",
+      "scenes": [
+        {
+          "data": {
+            "bandwidthMHz": 20.0,
+            "duration": 4.0,
+            "frequencyGHz": 3.5,
+            "objects": [
+              {
+                "id": "station",
+                "transform": {
+                  "position": [
+                    14,
+                    -22,
+                    6
+                  ]
+                },
+                "transmitter": {
+                  "powerDbm": 24
+                },
+                "visual": "bs"
+              },
+              {
+                "id": "drone",
+                "motion": {
+                  "waypoints": [
+                    [
+                      10,
+                      24,
+                      18
+                    ],
+                    [
+                      24,
+                      32,
+                      14
+                    ]
+                  ]
+                },
+                "receiver": true,
+                "transform": {
+                  "position": [
+                    20,
+                    12,
+                    12
+                  ]
+                },
+                "visual": "uav"
+              },
+              {
+                "id": "panel",
+                "ris": {
+                  "bits": 2,
+                  "columns": 8,
+                  "enabled": true,
+                  "rows": 8,
+                  "yaw": 0.0
+                },
+                "transform": {
+                  "position": [
+                    0,
+                    0,
+                    7
+                  ]
+                },
+                "visual": "generic"
+              }
+            ]
+          },
+          "format": "components-v1",
+          "id": "flight",
+          "name": "UAV route"
+        }
+      ],
+      "version": 1
+    }
+  ],
+  "types": [
+    "Action",
+    "ArrayResponse",
+    "Bits",
+    "Blocks",
+    "CFR",
+    "CIR",
+    "Channel",
+    "Dataset",
+    "DetectionSet",
+    "Features",
+    "Geometry",
+    "Labels",
+    "Material",
+    "Metrics",
+    "Model",
+    "Observation",
+    "Pilots",
+    "RadarCube",
+    "RadioMap",
+    "RayPaths",
+    "ResourceGrid",
+    "Scene",
+    "State",
+    "Symbols",
+    "Targets",
+    "Time",
+    "Trajectory",
+    "Waveform"
+  ],
+  "version": 1,
+  "web_kinds": [
+    "bits.source",
+    "channel.apply",
+    "metrics.ber",
+    "metrics.evm",
+    "mod.decision",
+    "mod.qam",
+    "noise.awgn",
+    "noise.power",
+    "ofdm.demodulate",
+    "ofdm.extract",
+    "ofdm.grid",
+    "ofdm.modulate",
+    "ofdm.prefix",
+    "scene.channel",
+    "scene.sensors",
+    "scene.taps"
+  ]
+}
