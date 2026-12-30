@@ -1,0 +1,78 @@
+name: Studio
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  cpu:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: studio/package-lock.json
+      - run: python -m pip install -c requirements.txt -e ".[dataset,dev]"
+      - run: python -m scripts.check_repository
+      - run: python -m ruff check . && python -m ruff format --check .
+      - run: python -m tools.schemas && git diff --exit-code -- schemas
+      - run: python -m tools.experiment_catalog --check
+      - run: python -m scripts.verify_claims --out outputs/claims.json
+      - run: python -m pytest -q -m "not rt and not gpu"
+      - run: npm --prefix studio ci --no-audit --no-fund
+      - run: npm --prefix studio run format:check
+      - run: npm --prefix studio run build:core && npm --prefix studio run build
+      - run: python -m studio.verify_core --out outputs/core.json
+      - run: python -m build --wheel
+  windows:
+    runs-on: windows-2025
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: studio/package-lock.json
+      - run: python -m pip install -r requirements.txt -r requirements-mcp.txt pytest
+      - run: npm --prefix studio ci --no-audit --no-fund
+      - run: npm --prefix studio run build:core
+      - run: npm --prefix studio run build
+      - run: python -m pytest -q tests/test_client_setup.py tests/test_new_workflow.py tests/test_workflow_contract.py
+      - run: python -m studio.verify_core --desktop --out outputs/stdio.json
+      - run: python -m studio.verify_experiments --out outputs/graph
+  static-preview:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install -e ".[dataset,dev]"
+      - run: npm --prefix studio ci --no-audit --no-fund
+      - run: npm --prefix studio run build:pages
+      - run: python -m playwright install --with-deps chromium
+      - run: python -m studio.verify_pages
+      - run: python -m scripts.verify_claims --pages-root studio/pages-dist --out outputs/pages-claims.json
+      - run: python -m studio.verify_experiment_ui --pages --out outputs/pages-graph

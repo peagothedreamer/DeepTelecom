@@ -1,0 +1,216 @@
+{
+  "id": "iqstream",
+  "name": "Fractional echo across OFDM symbols",
+  "experiments": [
+    {
+      "name": "ISI and Doppler",
+      "nodes": [
+        {
+          "id": "bits",
+          "kind": "bits.source",
+          "params": {
+            "count": 128
+          },
+          "position": [
+            36.0,
+            48.0
+          ]
+        },
+        {
+          "id": "mapper",
+          "kind": "mod.qam",
+          "params": {
+            "order": 4
+          },
+          "position": [
+            272.0,
+            48.0
+          ]
+        },
+        {
+          "id": "grid",
+          "kind": "ofdm.grid",
+          "params": {
+            "nfft": 64,
+            "fs": 1000000.0,
+            "fc": 3500000000.0
+          },
+          "position": [
+            508.0,
+            48.0
+          ]
+        },
+        {
+          "id": "ifft",
+          "kind": "ofdm.modulate",
+          "position": [
+            744.0,
+            48.0
+          ]
+        },
+        {
+          "id": "prefix",
+          "kind": "ofdm.prefix",
+          "params": {
+            "cp": 8
+          },
+          "position": [
+            980.0,
+            48.0
+          ]
+        },
+        {
+          "id": "noise",
+          "kind": "noise.power",
+          "params": {
+            "variance": 0.0001
+          },
+          "position": [
+            568.0,
+            304.0
+          ]
+        },
+        {
+          "id": "fft",
+          "kind": "ofdm.demodulate",
+          "position": [
+            804.0,
+            304.0
+          ]
+        },
+        {
+          "id": "data",
+          "kind": "ofdm.extract",
+          "position": [
+            1040.0,
+            304.0
+          ]
+        },
+        {
+          "id": "decide",
+          "kind": "mod.decision",
+          "params": {
+            "order": 4
+          },
+          "position": [
+            568.0,
+            565.0
+          ]
+        },
+        {
+          "id": "ber",
+          "kind": "metrics.ber",
+          "position": [
+            804.0,
+            565.0
+          ]
+        },
+        {
+          "id": "evm",
+          "kind": "metrics.evm",
+          "position": [
+            1040.0,
+            565.0
+          ]
+        },
+        {
+          "id": "rays",
+          "kind": "channel.taps",
+          "params": {
+            "fs": 1000000.0,
+            "paths": [
+              {
+                "gain_real": 1.0
+              },
+              {
+                "delay_s": 0.00008025,
+                "gain_real": 0.34,
+                "gain_imag": 0.12,
+                "doppler_hz": 540.0
+              }
+            ]
+          },
+          "position": [
+            82.0,
+            304.0
+          ]
+        },
+        {
+          "id": "prop",
+          "kind": "channel.apply",
+          "position": [
+            325.0,
+            304.0
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "source": "bits.bits",
+          "target": "mapper.bits"
+        },
+        {
+          "source": "mapper.symbols",
+          "target": "grid.symbols"
+        },
+        {
+          "source": "grid.grid",
+          "target": "ifft.grid"
+        },
+        {
+          "source": "ifft.blocks",
+          "target": "prefix.blocks"
+        },
+        {
+          "source": "noise.waveform",
+          "target": "fft.waveform"
+        },
+        {
+          "source": "fft.grid",
+          "target": "data.grid"
+        },
+        {
+          "source": "data.symbols",
+          "target": "decide.symbols"
+        },
+        {
+          "source": "decide.bits",
+          "target": "ber.estimate"
+        },
+        {
+          "source": "bits.bits",
+          "target": "ber.reference"
+        },
+        {
+          "source": "mapper.symbols",
+          "target": "evm.reference"
+        },
+        {
+          "source": "data.symbols",
+          "target": "evm.estimate"
+        },
+        {
+          "source": "prefix.waveform",
+          "target": "prop.waveform"
+        },
+        {
+          "source": "rays.cir",
+          "target": "prop.cir"
+        },
+        {
+          "source": "prop.waveform",
+          "target": "noise.waveform"
+        }
+      ],
+      "clocks": {
+        "symbol": 0.000072,
+        "sample": 1e-6
+      },
+      "schedule": {
+        "mode": "stream",
+        "steps": 64,
+        "interval_s": 0.000072
+      }
+    }
+  ]
+}

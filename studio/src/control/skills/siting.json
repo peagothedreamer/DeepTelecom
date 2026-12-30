@@ -1,0 +1,27 @@
+{
+  "id": "siting",
+  "version": 1,
+  "label": "Candidate placement",
+  "when": "Rank a bounded list of explicit BS positions.",
+  "inputs": "Serving station or specified station and distinct ENU triples in metres.",
+  "constraints": "Keep the baseline and all other station inputs fixed. Require full trajectory detection for the minimum SINR objective.",
+  "verification": "Verify geometric admissibility and the candidate manifest. Rank only feasible candidates, reporting baseline separately.",
+  "recovery": "Skip an invalid site only when explicitly requested and revalidate the reduced list before solving.",
+  "limitations": "A best evaluated candidate may be worse than baseline. There is no global optimality guarantee.",
+  "operators": [
+    "experiment_optimize",
+    "experiment_verify",
+    "analysis_compare_runs",
+    "experiment_diff",
+    "experiment_report"
+  ],
+  "zh": {
+    "label": "候选站位",
+    "when": "给定候选站位的有限搜索",
+    "inputs": "服务站或指定基站 ID 和互异的 ENU 米制坐标",
+    "constraints": "其他设备和链路固定，全程检出后才能评价最低 SINR。",
+    "verification": "核验几何和输入，基线单列，在可行候选中排序。",
+    "recovery": "明确许可后才能跳过无效位置，重新核验缩减的列表。",
+    "limitations": "已评估的最佳候选可能弱于基线，不代表全局最优。"
+  }
+}

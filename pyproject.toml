@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "deeptelecom"
+version = "0.5.1"
+license-files = ["LICENSE","THIRD_PARTY.md","deeptelecom/weather/LICENSE.Apache-2.0.txt"]
+description = "Traceable radio channel, UAV echo and passive panel simulation"
+requires-python = ">=3.12"
+dependencies = ["numpy>=2,<3", "pydantic>=2.11,<3", "pyyaml>=6,<7","scipy>=1.14,<2"]
+
+[project.optional-dependencies]
+studio-mcp = ["mcp>=1.26,<2"]
+rt = ["sionna-rt==2.2.1","drjit==1.5.0","mitsuba==3.9.1"]
+dataset = ["h5py>=3.12,<4"]
+dev = ["pytest>=8", "ruff", "build", "playwright", "Pillow", "jsonschema", "mcp>=1.26,<2"]
+
+[project.scripts]
+deeptelecom = "deeptelecom.cli:main"
+deeptelecom-studio-mcp = "deeptelecom.studio_mcp:main"
+
+[tool.setuptools.packages.find]
+include = ["deeptelecom*", "signal_channel*"]
+
+[tool.setuptools.data-files]
+"share/deeptelecom/examples" = ["examples/*.json"]
+
+[tool.setuptools.package-data]
+"deeptelecom.experiments.radio" = ["*.m","*.ps1"]
+deeptelecom = ["studio_legacy.json", "weather/*.txt", "weather/*.csv", "presets/*.yaml","presets/motion/*.yaml","datasets/*.json","datasets/*.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "studio/backend"]
+markers = ["gpu: real CUDA integration", "rt: Sionna RT integration"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B", "UP"]

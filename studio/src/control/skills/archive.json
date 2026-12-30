@@ -1,0 +1,36 @@
+{
+  "id": "archive",
+  "version": 1,
+  "label": "Reproducible evidence",
+  "when": "Read, reproduce, branch, compare or export archived results.",
+  "inputs": "Explicit run IDs or a resolvable current result and a comparable predecessor.",
+  "constraints": "Use verified immutable snapshots, retaining the current editable draft and all prior evidence.",
+  "verification": "Check manifests and input differences. Quote run IDs, backend, assumptions, units and provenance.",
+  "recovery": "Reject corrupted, incomplete or mismatched runs. Require explicit provenance for stale historical results.",
+  "limitations": "Differences involving multiple changed inputs do not establish causality.",
+  "operators": [
+    "experiment_inspect",
+    "experiment_list",
+    "experiment_verify",
+    "experiment_diff",
+    "experiment_reproduce",
+    "experiment_fork",
+    "experiment_export",
+    "experiment_report",
+    "analysis_export",
+    "analysis_compare_runs",
+    "analysis_get_summary",
+    "workspace_open_result",
+    "research_replay",
+    "research_get_result"
+  ],
+  "zh": {
+    "label": "可复现实验与报告",
+    "when": "已归档结果的读取、复现、分支与导出",
+    "inputs": "实验编号或可解析的当前结果与同类前次实验",
+    "constraints": "使用已核验快照，保留草稿和全部原始记录。",
+    "verification": "核验清单与输入差异，注明编号、求解器、假设、单位和来源。",
+    "recovery": "拒绝损坏或不完整的来源。过期数据需明确引用。",
+    "limitations": "多因素同时变化时无法凭两次对照断言单一原因。"
+  }
+}

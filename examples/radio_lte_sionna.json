@@ -1,0 +1,140 @@
+{
+  "version": 1,
+  "id": "main",
+  "name": "MATLAB LTE over a 2 × 2 Sionna RT channel",
+  "experiments": [
+    {
+      "id": "main",
+      "name": "MATLAB LTE over a 2 × 2 Sionna RT channel",
+      "seed": 392,
+      "nodes": [
+        {
+          "id": "lte",
+          "kind": "matlab.lte",
+          "position": [40, 40],
+          "seed": 392
+        },
+        {
+          "id": "tx",
+          "kind": "signal.spread",
+          "position": [290, 40]
+        },
+        {
+          "id": "rt",
+          "kind": "channel.sionna",
+          "position": [290, 285],
+          "params": {
+            "kernel": "sinc",
+            "half_width": 6,
+            "delay_limit": 16
+          }
+        },
+        {
+          "id": "mimo",
+          "kind": "signal.mix",
+          "position": [540, 285]
+        },
+        {
+          "id": "rx1",
+          "kind": "noise.power",
+          "position": [790, 40],
+          "params": {
+            "variance": 1e-14
+          }
+        },
+        {
+          "id": "sep1",
+          "kind": "signal.recover",
+          "position": [1040, 40]
+        },
+        {
+          "id": "pusch1",
+          "kind": "lte.pusch",
+          "position": [1290, 40]
+        },
+        {
+          "id": "evm1",
+          "kind": "metrics.evm",
+          "position": [1540, 40]
+        },
+        {
+          "id": "nmse11",
+          "kind": "metrics.nmse",
+          "position": [1290, 285]
+        },
+        {
+          "id": "nmse12",
+          "kind": "metrics.nmse",
+          "position": [1540, 285]
+        },
+        {
+          "id": "rx2",
+          "kind": "noise.power",
+          "position": [790, 530],
+          "params": {
+            "variance": 1e-14
+          }
+        },
+        {
+          "id": "sep2",
+          "kind": "signal.recover",
+          "position": [1040, 530]
+        },
+        {
+          "id": "pusch2",
+          "kind": "lte.pusch",
+          "position": [1290, 530]
+        },
+        {
+          "id": "evm2",
+          "kind": "metrics.evm",
+          "position": [1540, 530]
+        },
+        {
+          "id": "nmse21",
+          "kind": "metrics.nmse",
+          "position": [1290, 775]
+        },
+        {
+          "id": "nmse22",
+          "kind": "metrics.nmse",
+          "position": [1540, 775]
+        }
+      ],
+      "edges": [
+        { "source": "rt.matrix", "target": "mimo.matrix" },
+        { "source": "lte.waveform1", "target": "tx.waveform1" },
+        { "source": "tx.waveform1", "target": "mimo.waveform1" },
+        { "source": "mimo.waveform1", "target": "rx1.waveform" },
+        { "source": "rx1.waveform", "target": "sep1.waveform" },
+        { "source": "tx.pilots", "target": "sep1.pilots" },
+        { "source": "sep1.waveform1", "target": "pusch1.waveform" },
+        { "source": "pusch1.symbols", "target": "evm1.estimate" },
+        { "source": "lte.reference1", "target": "evm1.reference" },
+        { "source": "lte.waveform1", "target": "nmse11.reference" },
+        { "source": "sep1.waveform1", "target": "nmse11.estimate" },
+        { "source": "lte.waveform2", "target": "nmse12.reference" },
+        { "source": "sep1.waveform2", "target": "nmse12.estimate" },
+        { "source": "lte.waveform2", "target": "tx.waveform2" },
+        { "source": "tx.waveform2", "target": "mimo.waveform2" },
+        { "source": "mimo.waveform2", "target": "rx2.waveform" },
+        { "source": "rx2.waveform", "target": "sep2.waveform" },
+        { "source": "tx.pilots", "target": "sep2.pilots" },
+        { "source": "sep2.waveform2", "target": "pusch2.waveform" },
+        { "source": "pusch2.symbols", "target": "evm2.estimate" },
+        { "source": "lte.reference2", "target": "evm2.reference" },
+        { "source": "lte.waveform1", "target": "nmse21.reference" },
+        { "source": "sep2.waveform1", "target": "nmse21.estimate" },
+        { "source": "lte.waveform2", "target": "nmse22.reference" },
+        { "source": "sep2.waveform2", "target": "nmse22.estimate" }
+      ],
+      "bindings": {},
+      "clocks": {
+        "sample": 5.208333333333334e-7
+      },
+      "budget": {
+        "seconds": 300
+      }
+    }
+  ]
+}

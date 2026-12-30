@@ -1,0 +1,38 @@
+{
+  "actions": {
+    "analysis": "columns compare_runs export find_extrema get_cfr get_cir get_coverage get_delay get_doppler get_paths get_power get_sinr get_summary inspect_frame plot",
+    "experiment": "apply_candidate complete_coverage diff evaluate_power export fork inspect list optimize report reproduce ris_study sweep verify",
+    "history": "apply_transaction begin_transaction commit_transaction redo rollback_transaction undo",
+    "map": "get_bounds get_surface_height inspect list load set_coverage_area set_ground_height set_material",
+    "project": "export_config get_capabilities get_schema get_state import_config new rename restore_draft",
+    "research": "get_parameters get_result list_modules replay run set_parameters",
+    "scene": "add_building add_receiver add_ris add_station add_uav describe duplicate_object get_bounds get_object list_objects list_surfaces move_object remove_object select_object set_active_link set_material set_property validate",
+    "simulation": "cancel force_recompute get_config plan preflight preflight_gpu run set_config status",
+    "skill": "execute inspect match query",
+    "timeline": "pause play set_frame set_speed set_time",
+    "trajectory": "add_waypoint get move_waypoint remove_waypoint set translate validate",
+    "viewport": "focus highlight_objects highlight_region set_overlay set_projection set_view",
+    "workspace": "hide_panel open_result show_panel switch"
+  },
+  "renamed": {
+    "project.open": "project_import_config",
+    "research.compare": "analysis_compare_runs",
+    "viewport.frame_all": "viewport_set_view",
+    "skill.list": "skill_search",
+    "skills.load": "skill_inspect",
+    "skills.search": "skill_search",
+    "tools.describe": "tool_describe",
+    "tools.search": "tool_search"
+  },
+  "config": {
+    "simulation.set_backend": "backend",
+    "simulation.set_device": "device",
+    "simulation.set_quality": "quality",
+    "trajectory.set_duration": "duration",
+    "trajectory.set_frames": "frames"
+  },
+  "layers": {
+    "viewport.show_coverage": "coverage",
+    "viewport.show_paths": "paths"
+  }
+}

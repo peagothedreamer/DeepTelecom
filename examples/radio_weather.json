@@ -1,0 +1,97 @@
+{
+  "version": 1,
+  "id": "main",
+  "name": "28 GHz atmospheric loss and a dielectric ground",
+  "experiments": [
+    {
+      "id": "main",
+      "name": "28 GHz atmospheric loss and a dielectric ground",
+      "seed": 42,
+      "nodes": [
+        {
+          "id": "los",
+          "kind": "channel.friis",
+          "position": [40, 40],
+          "params": {
+            "distance_m": 1000,
+            "fc": 28000000000
+          }
+        },
+        {
+          "id": "dry",
+          "kind": "metrics.link",
+          "position": [290, 40]
+        },
+        {
+          "id": "weather",
+          "kind": "channel.weather",
+          "position": [290, 285],
+          "params": {
+            "polarization_tilt_deg": 90,
+            "rain_rate_mm_h": 25,
+            "liquid_water_density_g_m3": 0.2
+          }
+        },
+        {
+          "id": "wet",
+          "kind": "metrics.link",
+          "position": [540, 285]
+        },
+        {
+          "id": "ground",
+          "kind": "channel.two_ray",
+          "position": [40, 530],
+          "params": {
+            "surface": {
+              "id": "dielectric",
+              "name": "Synthetic ground",
+              "source": "Assumed half-space properties",
+              "assumption": "Frequency independent at 28 GHz. No measurement.",
+              "thicknessM": 0.2,
+              "points": [
+                {
+                  "frequencyGHz": 28,
+                  "epsilonR": 4,
+                  "conductivitySm": 0.1,
+                  "roughnessMm": 2
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "ground_dry",
+          "kind": "metrics.link",
+          "position": [290, 530]
+        },
+        {
+          "id": "horizontal",
+          "kind": "channel.weather",
+          "position": [290, 775],
+          "params": {
+            "polarization_tilt_deg": 0
+          }
+        },
+        {
+          "id": "ground_wet",
+          "kind": "metrics.link",
+          "position": [540, 775]
+        }
+      ],
+      "edges": [
+        { "source": "los.cir", "target": "dry.cir" },
+        { "source": "los.cir", "target": "weather.cir" },
+        { "source": "weather.cir", "target": "wet.cir" },
+        { "source": "ground.cir", "target": "ground_dry.cir" },
+        { "source": "ground.cir", "target": "horizontal.cir" },
+        { "source": "horizontal.cir", "target": "ground_wet.cir" }
+      ],
+      "bindings": {
+        "ground.distance_m": "los.distance_m",
+        "ground.fc": "los.fc",
+        "horizontal.rain_rate_mm_h": "weather.rain_rate_mm_h",
+        "horizontal.liquid_water_density_g_m3": "weather.liquid_water_density_g_m3"
+      }
+    }
+  ]
+}

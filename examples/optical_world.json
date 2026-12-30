@@ -1,0 +1,180 @@
+{
+  "version": 1,
+  "id": "main",
+  "name": "Crossing · optical occlusion and radio shadowing",
+  "experiments": [
+    {
+      "id": "main",
+      "name": "Crossing · optical occlusion and radio shadowing",
+      "seed": 1953,
+      "nodes": [
+        {
+          "id": "channel",
+          "kind": "scene.channel",
+          "position": [40, 40],
+          "params": {
+            "frames": 41,
+            "tones": 33,
+            "path_slots": 1
+          }
+        },
+        {
+          "id": "range",
+          "kind": "scene.sensors",
+          "position": [40, 285],
+          "params": {
+            "frames": 41
+          }
+        },
+        {
+          "id": "camera",
+          "kind": "scene.camera",
+          "position": [290, 40],
+          "params": {
+            "mount": "base",
+            "frames": 41,
+            "width": 91,
+            "height": 61,
+            "horizontal_fov_deg": 90,
+            "azimuth_deg": 0,
+            "elevation_deg": 0,
+            "offset_s": 0.025,
+            "radiance": {
+              "car": 0.8,
+              "wall": 0.2,
+              "sign": 0.5
+            }
+          }
+        },
+        {
+          "id": "moments",
+          "kind": "camera.features",
+          "position": [540, 40],
+          "params": {
+            "threshold_dn": 160,
+            "cohort": "crossing"
+          }
+        }
+      ],
+      "edges": [
+        { "source": "camera.pixels", "target": "moments.pixels" }
+      ],
+      "bindings": {
+        "camera.frames": "channel.frames",
+        "range.frames": "channel.frames"
+      },
+      "clocks": {
+        "geometry": 0.05,
+        "channel": 0.025,
+        "sensor": 0.1
+      },
+      "scene": "crossing"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "crossing",
+      "name": "Opaque blocker and moving vehicle",
+      "format": "components-v1",
+      "data": {
+        "duration": 1,
+        "frequencyGHz": 3.5,
+        "bandwidthMHz": 20,
+        "objects": [
+          {
+            "id": "base",
+            "visual": "bs",
+            "transform": {
+              "position": [
+                0,
+                0,
+                1.5
+              ]
+            },
+            "sensor": {
+              "range_m": 25
+            },
+            "transmitter": {
+              "powerDbm": 20
+            }
+          },
+          {
+            "id": "car",
+            "visual": "vehicle",
+            "transform": {
+              "position": [
+                10,
+                -4,
+                1.5
+              ]
+            },
+            "motion": {
+              "waypoints": [
+                [
+                  10,
+                  4,
+                  1.5
+                ]
+              ]
+            },
+            "geometry": {
+              "offset": [
+                0,
+                0,
+                -1
+              ],
+              "size": [
+                2,
+                2,
+                2
+              ],
+              "rf": true
+            },
+            "receiver": true,
+            "radar": {
+              "rcs_m2": 3
+            }
+          },
+          {
+            "id": "wall",
+            "visual": "building",
+            "transform": {
+              "position": [
+                5,
+                0,
+                0
+              ]
+            },
+            "geometry": {
+              "size": [
+                1,
+                1.5,
+                3
+              ],
+              "rf": true
+            }
+          },
+          {
+            "id": "sign",
+            "visual": "generic",
+            "transform": {
+              "position": [
+                5,
+                3,
+                0.5
+              ]
+            },
+            "geometry": {
+              "size": [
+                0.6,
+                0.6,
+                2
+              ],
+              "rf": false
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "name": "deeptelecom-studio",
+  "private": true,
+  "version": "0.5.1",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build:core": "node build_core.mjs",
+    "build": "tsc --noEmit && vite build",
+    "build:pages": "tsc --noEmit && vite build --mode pages --base ./ --outDir pages-dist && python build_pages.py",
+    "check": "tsc --noEmit",
+    "preview": "vite preview --host 127.0.0.1",
+    "format:check": "prettier --check src",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.2.5",
+    "@fontsource-variable/jetbrains-mono": "^5.2.5",
+    "@fontsource/noto-sans-sc": "^5.2.5",
+    "echarts": "^6.1.0",
+    "fflate": "^0.8.4",
+    "lucide-react": "^0.577.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "three": "~0.180.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@types/three": "~0.180.0",
+    "@vitejs/plugin-react": "^5.1.0",
+    "esbuild": "0.28.2",
+    "prettier": "^3.6.0",
+    "react-reconciler": "0.34.0",
+    "typescript": "~5.9.3",
+    "vite": "^7.2.0"
+  }
+}

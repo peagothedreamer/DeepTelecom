@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "Please cite this software and identify the exact commit and simulation run used."
+title: DeepTelecom Studio
+type: software
+version: 0.5.1
+authors:
+  - name: DeepTelecom contributors
+license: MIT

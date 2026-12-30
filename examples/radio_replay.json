@@ -1,0 +1,170 @@
+{
+  "version": 1,
+  "id": "main",
+  "name": "Learned and observed channel replay",
+  "experiments": [
+    {
+      "id": "main",
+      "name": "Learned and observed channel replay",
+      "seed": 289462,
+      "nodes": [
+        {
+          "id": "tdl",
+          "kind": "channel.tdl",
+          "position": [40, 40],
+          "params": {
+            "profile": "TDL-C",
+            "delay_spread_ns": 800,
+            "speed_m_s": 14
+          },
+          "group": "Sounding"
+        },
+        {
+          "id": "probe",
+          "kind": "channel.sounding",
+          "position": [290, 40],
+          "params": {
+            "snapshots": 1104,
+            "interval_samples": 80,
+            "window_samples": 16,
+            "noise_variance": 0.005
+          },
+          "group": "Sounding"
+        },
+        {
+          "id": "split",
+          "kind": "learning.split",
+          "position": [540, 40],
+          "params": {
+            "test_rows": 64,
+            "gap_rows": 16,
+            "group_rows": 16
+          },
+          "group": "Holdout"
+        },
+        {
+          "id": "ridge",
+          "kind": "learning.ridge",
+          "position": [790, 40],
+          "params": {
+            "penalty": 0.002
+          },
+          "group": "Holdout"
+        },
+        {
+          "id": "predict",
+          "kind": "learning.predict",
+          "position": [1040, 40],
+          "group": "Holdout"
+        },
+        {
+          "id": "score",
+          "kind": "learning.score",
+          "position": [1290, 40],
+          "group": "Holdout"
+        },
+        {
+          "id": "bits",
+          "kind": "bits.source",
+          "position": [40, 285],
+          "params": {
+            "count": 8192
+          },
+          "group": "OFDM"
+        },
+        {
+          "id": "map",
+          "kind": "mod.qam",
+          "position": [290, 285],
+          "params": {
+            "order": 4
+          },
+          "group": "OFDM"
+        },
+        {
+          "id": "grid",
+          "kind": "ofdm.grid",
+          "position": [540, 285],
+          "params": {
+            "nfft": 64,
+            "fs": 960000,
+            "fc": 3500000000
+          },
+          "group": "OFDM"
+        },
+        {
+          "id": "ifft",
+          "kind": "ofdm.modulate",
+          "position": [790, 285],
+          "group": "OFDM"
+        },
+        {
+          "id": "prefix",
+          "kind": "ofdm.prefix",
+          "position": [1040, 285],
+          "params": {
+            "cp": 16
+          },
+          "group": "OFDM"
+        },
+        {
+          "id": "recorded",
+          "kind": "channel.recorded",
+          "position": [790, 530],
+          "group": "Playback"
+        },
+        {
+          "id": "learned",
+          "kind": "channel.learned",
+          "position": [790, 775],
+          "group": "Playback"
+        },
+        {
+          "id": "raw_rx",
+          "kind": "channel.replay",
+          "position": [1040, 530],
+          "group": "Playback"
+        },
+        {
+          "id": "model_rx",
+          "kind": "channel.replay",
+          "position": [1040, 775],
+          "group": "Playback"
+        },
+        {
+          "id": "residual",
+          "kind": "metrics.nmse",
+          "position": [1290, 530],
+          "group": "Playback"
+        }
+      ],
+      "edges": [
+        { "source": "tdl.cir", "target": "probe.cir" },
+        { "source": "probe.features", "target": "split.features" },
+        { "source": "probe.targets", "target": "split.truth" },
+        { "source": "split.train_x", "target": "ridge.features" },
+        { "source": "split.train_y", "target": "ridge.labels" },
+        { "source": "ridge.model", "target": "predict.model" },
+        { "source": "split.test_x", "target": "predict.features" },
+        { "source": "predict.prediction", "target": "score.prediction" },
+        { "source": "split.test_y", "target": "score.labels" },
+        { "source": "bits.bits", "target": "map.bits" },
+        { "source": "map.symbols", "target": "grid.symbols" },
+        { "source": "grid.grid", "target": "ifft.grid" },
+        { "source": "ifft.blocks", "target": "prefix.blocks" },
+        { "source": "split.test_x", "target": "recorded.rows" },
+        { "source": "predict.prediction", "target": "learned.rows" },
+        { "source": "prefix.waveform", "target": "raw_rx.waveform" },
+        { "source": "prefix.waveform", "target": "model_rx.waveform" },
+        { "source": "recorded.cir", "target": "raw_rx.cir" },
+        { "source": "learned.cir", "target": "model_rx.cir" },
+        { "source": "raw_rx.waveform", "target": "residual.reference" },
+        { "source": "model_rx.waveform", "target": "residual.estimate" }
+      ],
+      "bindings": {
+        "tdl.fs": "grid.fs",
+        "tdl.fc": "grid.fc"
+      }
+    }
+  ]
+}

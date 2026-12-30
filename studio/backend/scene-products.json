@@ -1,0 +1,53 @@
+{
+  "schema": "studio-products-v1",
+  "defaults": {
+    "device": "cpu",
+    "quality": "standard",
+    "coverageMode": "direct"
+  },
+  "channel": [
+    "buildings",
+    "asset",
+    "materials",
+    "stations",
+    "receiver",
+    "panels",
+    "focus",
+    "frequencyGHz",
+    "bandwidthMHz",
+    "duration",
+    "frames",
+    "backend",
+    "device",
+    "quality",
+    "rainRate",
+    "reflectionOrder"
+  ],
+  "power": [
+    "channel",
+    "serving",
+    "powers"
+  ],
+  "sinr": [
+    "power",
+    "noiseFigureDb"
+  ],
+  "coverage": [
+    "buildings",
+    "asset",
+    "area",
+    "service",
+    "gridSize",
+    "frequencyGHz",
+    "coverageMode",
+    "rainRate",
+    "device",
+    "quality"
+  ],
+  "rtCoverage": [
+    "materials",
+    "bandwidthMHz",
+    "reflectionOrder",
+    "backend"
+  ]
+}

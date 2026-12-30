@@ -1,0 +1,29 @@
+{
+  "id": "adaptive",
+  "version": 1,
+  "label": "Threshold control",
+  "when": "Increase serving power only if the verified minimum SINR is below a supplied target.",
+  "inputs": "Explicit target SINR in dB and maximum allowed serving power in dBm.",
+  "constraints": "Keep the active link, path solver, other transmitters and noise fixed. One proposed adjustment at most.",
+  "verification": "Read the actual minimum and missing count. Stop if satisfied. Otherwise bound the increase by the deficit and cap, solve again and verify the outcome.",
+  "recovery": "Stop if no usable baseline, exhausted budget or invalid parent. Do not change the selected backend.",
+  "limitations": "A predicted dB improvement is a hypothesis until measured in the second simulation.",
+  "operators": [
+    "simulation_run",
+    "analysis_find_extrema",
+    "analysis_inspect_frame",
+    "experiment_verify",
+    "experiment_evaluate_power",
+    "analysis_compare_runs",
+    "experiment_report"
+  ],
+  "zh": {
+    "label": "SINR 门限控制",
+    "when": "根据最低 SINR 门限决定是否提高服务站功率",
+    "inputs": "目标 SINR 和发射功率上限，单位分别为 dB、dBm",
+    "constraints": "固定链路、后端、其他站及噪声。至多调整一次。",
+    "verification": "读取最低值和未检出数。达标就停止，否则按缺口及上限提出候选，再次仿真。",
+    "recovery": "基线不完整、预算耗尽或父实验无效时停止。",
+    "limitations": "预测增益只能由第二次真实计算验证。"
+  }
+}

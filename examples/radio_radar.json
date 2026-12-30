@@ -1,0 +1,176 @@
+{
+  "version": 1,
+  "id": "main",
+  "name": "OFDM radar with moving point scatterers and blind CA-CFAR",
+  "experiments": [
+    {
+      "id": "main",
+      "name": "OFDM radar with moving point scatterers and blind CA-CFAR",
+      "seed": 6681,
+      "nodes": [
+        {
+          "id": "bits",
+          "kind": "bits.source",
+          "position": [40, 40],
+          "params": {
+            "count": 32768
+          },
+          "group": "Transmitter"
+        },
+        {
+          "id": "map",
+          "kind": "mod.qam",
+          "position": [290, 40],
+          "params": {
+            "order": 4
+          },
+          "group": "Transmitter"
+        },
+        {
+          "id": "grid",
+          "kind": "ofdm.grid",
+          "position": [540, 40],
+          "params": {
+            "nfft": 128,
+            "fs": 64000000,
+            "fc": 77000000000
+          },
+          "group": "Transmitter"
+        },
+        {
+          "id": "ifft",
+          "kind": "ofdm.modulate",
+          "position": [790, 40],
+          "params": {},
+          "group": "Transmitter"
+        },
+        {
+          "id": "prefix",
+          "kind": "ofdm.prefix",
+          "position": [1040, 40],
+          "params": {
+            "cp": 32
+          },
+          "group": "Transmitter"
+        },
+        {
+          "id": "truth",
+          "kind": "radar.targets",
+          "position": [40, 285],
+          "params": {
+            "targets": [
+              {
+                "range_m": 28.1,
+                "velocity_m_s": 12.2,
+                "rcs_m2": 1
+              },
+              {
+                "range_m": 56.2,
+                "velocity_m_s": -18.2,
+                "rcs_m2": 4,
+                "phase_rad": 0.3
+              }
+            ]
+          },
+          "group": "Channel"
+        },
+        {
+          "id": "echo",
+          "kind": "radar.echo",
+          "position": [290, 285],
+          "params": {},
+          "group": "Channel"
+        },
+        {
+          "id": "noise",
+          "kind": "noise.power",
+          "position": [540, 285],
+          "params": {
+            "variance": 1e-14
+          },
+          "group": "Channel"
+        },
+        {
+          "id": "fft",
+          "kind": "ofdm.demodulate",
+          "position": [790, 285],
+          "params": {},
+          "group": "Receiver"
+        },
+        {
+          "id": "rd",
+          "kind": "radar.range_doppler",
+          "position": [1040, 285],
+          "params": {
+            "window": "boxcar"
+          },
+          "group": "Receiver"
+        },
+        {
+          "id": "search",
+          "kind": "radar.cfar",
+          "position": [540, 530],
+          "params": {
+            "pfa": 0.00001
+          },
+          "group": "Receiver"
+        },
+        {
+          "id": "peaks",
+          "kind": "radar.estimate",
+          "position": [790, 530],
+          "params": {},
+          "group": "Receiver"
+        },
+        {
+          "id": "match",
+          "kind": "radar.match",
+          "position": [1040, 530],
+          "params": {
+            "range_gate_m": 2.4,
+            "velocity_gate_m_s": 6.1
+          }
+        }
+      ],
+      "edges": [
+        { "source": "bits.bits", "target": "map.bits" },
+        { "source": "map.symbols", "target": "grid.symbols" },
+        { "source": "grid.grid", "target": "ifft.grid" },
+        { "source": "ifft.blocks", "target": "prefix.blocks" },
+        { "source": "prefix.waveform", "target": "echo.waveform" },
+        { "source": "truth.targets", "target": "echo.targets" },
+        { "source": "echo.waveform", "target": "noise.waveform" },
+        { "source": "noise.waveform", "target": "fft.waveform" },
+        { "source": "fft.grid", "target": "rd.observed" },
+        { "source": "grid.grid", "target": "rd.transmitted" },
+        { "source": "rd.cube", "target": "search.cube" },
+        { "source": "search.mask", "target": "peaks.mask" },
+        { "source": "rd.cube", "target": "peaks.cube" },
+        { "source": "truth.targets", "target": "match.targets" },
+        { "source": "peaks.detections", "target": "match.detections" }
+      ],
+      "bindings": {}
+    }
+  ],
+  "groups": [
+    {
+      "id": "noise",
+      "name": "Echo detection versus receiver noise",
+      "experimentId": "main",
+      "method": "grid",
+      "variables": {
+        "noise.variance": [
+          1e-14,
+          1e-13,
+          1e-12,
+          1e-11
+        ]
+      },
+      "metric": "match.metrics",
+      "index": 2,
+      "goal": "min",
+      "budget": 16,
+      "repeats": 4
+    }
+  ]
+}

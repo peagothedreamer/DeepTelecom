@@ -1,0 +1,97 @@
+.graph-canvas .graph-wires {
+  stroke-width: var(--wire-width);
+}
+.graph-wires [data-wire-to] {
+  pointer-events: stroke;
+  cursor: pointer;
+}
+.graph-wires .graph-wire-hit {
+  stroke-width: var(--wire-hit);
+}
+.graph-canvas .graph-wires path[data-selected='true'],
+.graph-wires [data-wire-to]:hover [data-source] {
+  stroke-width: calc(var(--wire-width) * 1.65);
+}
+.graph-canvas .graph-frame button {
+  max-width: calc(100% - 24px);
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* At overview scale use two text rows. Keep the port buttons on the same
+   card edges as their wire endpoints, outside the title's drag target. */
+.graph-node[data-compact='true'] .graph-node-title {
+  height: 54%;
+  padding: 0 7% 0 calc(7% - 4px);
+  font: 650 var(--title-size) / 1 var(--mono);
+  justify-content: center;
+}
+.graph-node[data-compact='true'] .graph-node-title i {
+  position: absolute;
+  right: 4px;
+  top: 4px;
+}
+.graph-node[data-compact='true'] > code {
+  height: 46%;
+  padding-inline: 8%;
+  text-align: center;
+  font-size: var(--id-size);
+  line-height: var(--id-line);
+}
+.graph-node[data-compact='true'] > small,
+.graph-node[data-compact='true'] .graph-sockets span {
+  display: none;
+}
+.graph-node[data-compact='true'] .graph-ports {
+  position: absolute;
+  inset: var(--port-top) 0 auto;
+  pointer-events: none;
+}
+.graph-node[data-compact='true'] .graph-sockets button {
+  pointer-events: auto;
+  width: 24%;
+  height: var(--port-step);
+  padding: 0;
+}
+.graph-node[data-compact='true'] .graph-sockets.source button {
+  margin-left: auto;
+}
+.graph-node[data-compact='true'] .graph-sockets button i {
+  width: var(--pin);
+  height: var(--pin);
+  top: 50%;
+  margin-top: calc(var(--pin) / -2);
+  left: calc(var(--pin) / -2);
+}
+.graph-node[data-compact='true'] .graph-sockets.source button i {
+  left: auto;
+  right: calc(var(--pin) / -2);
+}
+.graph-canvas .graph-view {
+  max-width: calc(100% - 20px);
+}
+.graph-canvas .graph-view button {
+  flex-shrink: 0;
+}
+.graph-readout {
+  position: absolute;
+  bottom: 10px;
+  left: 12px;
+  max-width: calc(100% - 220px);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 30px;
+  font-size: 12px;
+  pointer-events: none;
+}
+.graph-readout > * {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.graph-readout code {
+  color: var(--muted);
+}

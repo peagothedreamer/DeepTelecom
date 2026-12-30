@@ -1,0 +1,272 @@
+{
+  "algorithms": [],
+  "datasets": [],
+  "experiments": [
+    {
+      "bindings": {},
+      "budget": {
+        "device": "cpu",
+        "disk_bytes": 1073741824,
+        "memory_bytes": 268435456,
+        "seconds": 120.0
+      },
+      "clocks": {
+        "channel": null,
+        "geometry": null,
+        "network": null,
+        "sample": null,
+        "sensor": null,
+        "symbol": null
+      },
+      "edges": [
+        {
+          "delay": 0,
+          "source": "bits.bits",
+          "target": "mapper.bits"
+        },
+        {
+          "delay": 0,
+          "source": "mapper.symbols",
+          "target": "grid.symbols"
+        },
+        {
+          "delay": 0,
+          "source": "grid.grid",
+          "target": "ifft.grid"
+        },
+        {
+          "delay": 0,
+          "source": "ifft.blocks",
+          "target": "prefix.blocks"
+        },
+        {
+          "delay": 0,
+          "source": "prefix.waveform",
+          "target": "noise.waveform"
+        },
+        {
+          "delay": 0,
+          "source": "noise.waveform",
+          "target": "fft.waveform"
+        },
+        {
+          "delay": 0,
+          "source": "fft.grid",
+          "target": "data.grid"
+        },
+        {
+          "delay": 0,
+          "source": "data.symbols",
+          "target": "decide.symbols"
+        },
+        {
+          "delay": 0,
+          "source": "decide.bits",
+          "target": "ber.estimate"
+        },
+        {
+          "delay": 0,
+          "source": "bits.bits",
+          "target": "ber.reference"
+        },
+        {
+          "delay": 0,
+          "source": "mapper.symbols",
+          "target": "evm.reference"
+        },
+        {
+          "delay": 0,
+          "source": "data.symbols",
+          "target": "evm.estimate"
+        }
+      ],
+      "id": "main",
+      "name": "OFDM · QPSK",
+      "nodes": [
+        {
+          "clock": null,
+          "group": null,
+          "id": "bits",
+          "kind": "bits.source",
+          "origins": {},
+          "params": {
+            "count": 1024
+          },
+          "position": [
+            36.0,
+            48.0
+          ],
+          "seed": null,
+          "version": 1
+        },
+        {
+          "clock": null,
+          "group": null,
+          "id": "mapper",
+          "kind": "mod.qam",
+          "origins": {},
+          "params": {
+            "order": 4
+          },
+          "position": [
+            272.0,
+            48.0
+          ],
+          "seed": null,
+          "version": 1
+        },
+        {
+          "clock": null,
+          "group": null,
+          "id": "grid",
+          "kind": "ofdm.grid",
+          "origins": {},
+          "params": {
+            "fc": 3500000000.0,
+            "fs": 960000.0,
+            "nfft": 64
+          },
+          "position": [
+            508.0,
+            48.0
+          ],
+          "seed": null,
+          "version": 1
+        },
+        {
+          "clock": null,
+          "group": null,
+          "id": "ifft",
+          "kind": "ofdm.modulate",
+          "origins": {},
+          "params": {},
+          "position": [
+            744.0,
+            48.0
+          ],
+          "seed": null,
+          "version": 1
+        },
+        {
+          "clock": null,
+          "group": null,
+          "id": "prefix",
+          "kind": "ofdm.prefix",
+          "origins": {},
+          "params": {
+            "cp": 16
+          },
+          "position": [
+            980.0,
+            48.0
+          ],
+          "seed": null,
+          "version": 1
+        },
+        {
+          "clock": null,
+          "group": null,
+          "id": "noise",
+          "kind": "noise.awgn",
+          "origins": {},
+          "params": {
+            "snr_db": 12.0
+          },
+          "position": [
+            36.0,
+            292.0
+          ],
+          "seed": null,
+          "version": 1
+        },
+        {
+          "clock": null,
+          "group": null,
+          "id": "fft",
+          "kind": "ofdm.demodulate",
+          "origins": {},
+          "params": {},
+          "position": [
+            272.0,
+            292.0
+          ],
+          "seed": null,
+          "version": 1
+        },
+        {
+          "clock": null,
+          "group": null,
+          "id": "data",
+          "kind": "ofdm.extract",
+          "origins": {},
+          "params": {},
+          "position": [
+            508.0,
+            292.0
+          ],
+          "seed": null,
+          "version": 1
+        },
+        {
+          "clock": null,
+          "group": null,
+          "id": "decide",
+          "kind": "mod.decision",
+          "origins": {},
+          "params": {
+            "order": 4
+          },
+          "position": [
+            744.0,
+            292.0
+          ],
+          "seed": null,
+          "version": 1
+        },
+        {
+          "clock": null,
+          "group": null,
+          "id": "ber",
+          "kind": "metrics.ber",
+          "origins": {},
+          "params": {},
+          "position": [
+            980.0,
+            292.0
+          ],
+          "seed": null,
+          "version": 1
+        },
+        {
+          "clock": null,
+          "group": null,
+          "id": "evm",
+          "kind": "metrics.evm",
+          "origins": {},
+          "params": {},
+          "position": [
+            744.0,
+            534.0
+          ],
+          "seed": null,
+          "version": 1
+        }
+      ],
+      "scene": null,
+      "schedule": {
+        "events": {},
+        "interval_s": 0.001,
+        "mode": "batch",
+        "steps": 1
+      },
+      "seed": 42,
+      "version": 1
+    }
+  ],
+  "groups": [],
+  "id": "main",
+  "models": [],
+  "name": "OFDM",
+  "scenes": [],
+  "version": 1
+}

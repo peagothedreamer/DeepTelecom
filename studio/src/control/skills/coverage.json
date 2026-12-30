@@ -1,0 +1,28 @@
+{
+  "id": "coverage",
+  "version": 1,
+  "label": "Coverage recovery",
+  "when": "Read an existing grid, or explicitly authorize completing a missing grid from the same input.",
+  "inputs": "Pinned trajectory-only run, power threshold in dBm and explicit authorization to compute missing coverage.",
+  "constraints": "Preserve geometry, backend, device and channel inputs. Only change the request for a coverage product.",
+  "verification": "Read once, verify the parent, compute the missing product at most once, compare the link digest, then read the published grid.",
+  "recovery": "Retain the first failure and parent receipt. Stop on changed inputs, denial, budget exhaustion or mismatched channel.",
+  "limitations": "Only sampled valid probes are covered. A grid is not a field survey.",
+  "operators": [
+    "analysis_get_coverage",
+    "experiment_inspect",
+    "experiment_verify",
+    "experiment_complete_coverage",
+    "analysis_get_summary",
+    "experiment_report"
+  ],
+  "zh": {
+    "label": "覆盖与链路恢复",
+    "when": "覆盖达标率或授权补算缺失网格",
+    "inputs": "已核验链路实验、dBm 门限与补算授权",
+    "constraints": "固定几何、求解器、设备和链路输入，只增加覆盖产物。",
+    "verification": "先读取，再核验父实验。至多补算一次，核对链路摘要后重读。",
+    "recovery": "保留首次失败及父回执，授权、额度、来源或版本异常即停止。",
+    "limitations": "统计只针对标明分母的探针。仿真网格无法代表实测覆盖。"
+  }
+}

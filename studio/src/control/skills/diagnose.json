@@ -1,0 +1,39 @@
+{
+  "id": "diagnose",
+  "version": 1,
+  "label": "SINR evidence",
+  "when": "A weak frame, interval or an interference question.",
+  "inputs": "One valid run and zero-based frame or inclusive interval.",
+  "constraints": "Compare serving power and interference plus noise in linear units at identical frames. Do not add levels in dBm.",
+  "verification": "Compare to a specified reference or neighboring detected frame. Verify the SINR balance and inspect path counts and delays.",
+  "recovery": "Request an explicit archived run if the draft is stale. Report unavailable measurements without interpolating.",
+  "limitations": "A consistent power budget is evidence of a numerical change. It does not identify obstruction or reflection as the physical cause.",
+  "operators": [
+    "analysis_get_summary",
+    "analysis_find_extrema",
+    "analysis_inspect_frame",
+    "analysis_get_sinr",
+    "analysis_get_power",
+    "analysis_get_paths",
+    "analysis_get_cir",
+    "analysis_get_cfr",
+    "analysis_get_doppler",
+    "analysis_get_coverage",
+    "analysis_export",
+    "timeline_set_frame",
+    "viewport_focus",
+    "viewport_highlight_region",
+    "viewport_highlight_objects",
+    "experiment_verify",
+    "research_get_result"
+  ],
+  "zh": {
+    "label": "SINR 诊断",
+    "when": "单帧、区间及弱信号问题",
+    "inputs": "有效实验与零基帧号或闭区间",
+    "constraints": "在同一帧用线性功率合并干扰与噪声。",
+    "verification": "分解服务功率与分母变化，检查 SINR 残差和路径。",
+    "recovery": "草稿变化后要求明确引用存档。缺测不插值。",
+    "limitations": "数值平衡不能单独证明遮挡或反射成因。"
+  }
+}

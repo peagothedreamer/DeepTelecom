@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "id":"handover",
+  "name":"Cross-cell traffic",
+  "scenes":[{
+    "id":"road","name":"Two cells and a moving terminal","format":"components-v1",
+    "data":{
+      "duration":2.0, "bandwidthMHz":20.0, "frequencyGHz":3.5,
+      "objects":[
+        {"id":"west","transform":{"position":[-45,0,10]},"transmitter":{"powerDbm":24}},
+        {"id":"east","transform":{"position":[45,0,10]},"transmitter":{"powerDbm":24}},
+        {"id":"car","transform":{"position":[-40,10,1.5]},"motion":{"waypoints":[[40,10,1.5]]},"receiver":true},
+        {"id":"shop","transform":{"position":[-32,3,1.5]},"receiver":true},
+        {"id":"office","transform":{"position":[30,12,1.5]},"receiver":true}
+      ]
+    }
+  }],
+  "experiments":[{
+    "id":"main", "name":"Handover and queue conservation", "scene":"road",
+    "clocks":{"geometry":0.01,"channel":0.01,"network":0.02},
+    "schedule":{"mode":"stream","steps":201,"interval_s":0.01},
+    "nodes":[
+      {"id":"radio","kind":"scene.observe","clock":"channel","params":{"tones":33,"path_slots":1},"position":[64,144]},
+      {"id":"attach","kind":"network.associate","clock":"channel","params":{"margin_db":3,"ttt_s":0.08},"position":[344,60]},
+      {"id":"service","kind":"network.schedule","clock":"network","params":{"policy":"round_robin","offered_bps":35000000},"position":[644,144]}
+    ],
+    "edges":[
+      {"source":"radio.power","target":"attach.power"},
+      {"source":"radio.sinr","target":"service.sinr"},
+      {"source":"attach.cell","target":"service.cell"}
+    ]
+  }],
+  "groups":[{
+    "id":"policies","name":"Time to trigger and scheduling","experimentId":"main",
+    "variables":{"attach.ttt_s":[0,0.08,0.16],"service.policy":["round_robin","proportional_fair","max_rate"]},
+    "goal":"max","metric":"service.sent","region":[3,303],"method":"grid","budget":9
+  }]
+}

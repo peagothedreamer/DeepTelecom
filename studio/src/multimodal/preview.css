@@ -1,0 +1,175 @@
+.mm-capture {
+  container-type: inline-size;
+  padding: 8px 14px 12px;
+  background: #12151a;
+  border-bottom: 1px solid var(--edge);
+  font-size: 12px;
+  color: var(--muted);
+  min-width: 0;
+}
+.mm-capture a,
+.mm-capture label,
+.mm-clock button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.mm-capture a {
+  color: var(--blue-text);
+}
+.mm-capture a:hover {
+  text-decoration: underline;
+}
+.mm-capture strong,
+.mm-position b,
+.mm-capture code {
+  color: var(--ink);
+  font-weight: 500;
+}
+.mm-row,
+.mm-clock,
+.mm-position,
+.mm-capture figcaption,
+.mm-trace > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+}
+.mm-row {
+  padding: 8px 0;
+  overflow-wrap: anywhere;
+}
+.mm-row select {
+  width: auto;
+  max-width: 112px;
+  border: 1px solid var(--edge);
+  background: var(--field);
+  color: var(--ink);
+  padding: 3px 6px;
+}
+.mm-capture input {
+  accent-color: var(--blue);
+  margin: 0;
+}
+.mm-views,
+.mm-powers {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 184px), 1fr));
+}
+.mm-materials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-size: 11px;
+  padding: 0 0 8px;
+  overflow-wrap: anywhere;
+}
+.mm-axis {
+  float: right;
+  color: var(--muted);
+  font: 10px var(--mono);
+  line-height: 18px;
+}
+.mm-capture figure {
+  min-width: 0;
+  margin: 0;
+}
+.mm-tile {
+  background: var(--bg);
+  position: relative;
+}
+.mm-tile canvas,
+.mm-tile svg {
+  display: block;
+  width: 100%;
+}
+.mm-tile svg,
+.mm-tile span {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+}
+.mm-tile span {
+  width: fit-content;
+  height: fit-content;
+}
+.mm-capture figcaption {
+  font-size: 11px;
+  padding: 5px 0;
+}
+.mm-clock {
+  flex-wrap: nowrap;
+  padding: 6px 0 9px;
+  font: 11px var(--mono);
+  color: var(--ink);
+  gap: 4px;
+  white-space: nowrap;
+}
+.mm-clock time {
+  color: var(--cyan);
+}
+.mm-clock button {
+  justify-content: center;
+  background: var(--field);
+  min-width: 23px;
+  height: 23px;
+  border-radius: 3px;
+}
+.mm-clock button:hover {
+  background: var(--over);
+}
+.mm-clock input {
+  flex: 1;
+  min-width: 38px;
+  margin: 0 6px;
+}
+.mm-position {
+  border-block: 1px solid var(--edge);
+  padding: 8px 0;
+}
+.mm-position b,
+.mm-capture code,
+.mm-trace b {
+  font: 11px var(--mono);
+}
+.mm-powers {
+  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+}
+.mm-trace {
+  color: var(--cyan);
+}
+.mm-powers > :last-child .mm-trace {
+  color: var(--amber);
+}
+.mm-trace button {
+  display: block;
+  width: 100%;
+  margin: 4px 0;
+  background: var(--bg);
+  cursor: crosshair;
+  color: inherit;
+}
+.mm-trace svg {
+  display: block;
+  width: 100%;
+  height: 43px;
+}
+.mm-capture p {
+  font-size: 11px;
+  margin: 10px 0 0;
+  line-height: 1.6;
+}
+@container (max-width: 345px) {
+  .mm-clock {
+    flex-wrap: wrap;
+  }
+  .mm-clock input {
+    order: 1;
+    flex-basis: 100%;
+    margin-top: 6px;
+  }
+}

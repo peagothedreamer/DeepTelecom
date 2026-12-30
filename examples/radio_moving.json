@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "id": "main",
+  "name": "Moving receiver with causal channel updates",
+  "experiments": [
+    {
+      "id": "main",
+      "name": "Moving receiver with causal channel updates",
+      "seed": 192,
+      "nodes": [
+        {
+          "id": "bits",
+          "kind": "bits.source",
+          "position": [40, 40],
+          "params": {
+            "count": 4096
+          }
+        },
+        {
+          "id": "map",
+          "kind": "mod.qam",
+          "position": [290, 40]
+        },
+        {
+          "id": "grid",
+          "kind": "ofdm.grid",
+          "position": [540, 40],
+          "params": {
+            "guard": 4,
+            "null_dc": true
+          }
+        },
+        {
+          "id": "train",
+          "kind": "ofdm.pilots",
+          "position": [790, 40]
+        },
+        {
+          "id": "ifft",
+          "kind": "ofdm.modulate",
+          "position": [1040, 40]
+        },
+        {
+          "id": "prefix",
+          "kind": "ofdm.prefix",
+          "position": [1290, 40]
+        },
+        {
+          "id": "link",
+          "kind": "scene.channel",
+          "position": [40, 285],
+          "params": {
+            "frames": 81,
+            "tones": 129,
+            "path_slots": 1,
+            "chunk": 8
+          }
+        },
+        {
+          "id": "propagate",
+          "kind": "channel.track",
+          "position": [290, 285],
+          "params": {
+            "tail_samples": 16
+          }
+        },
+        {
+          "id": "noise",
+          "kind": "noise.power",
+          "position": [540, 285],
+          "params": {
+            "variance": 1e-13
+          }
+        },
+        {
+          "id": "sync",
+          "kind": "ofdm.sync",
+          "position": [790, 285]
+        },
+        {
+          "id": "fft",
+          "kind": "ofdm.demodulate",
+          "position": [1040, 285]
+        },
+        {
+          "id": "ls",
+          "kind": "ofdm.estimate",
+          "position": [1290, 285]
+        },
+        {
+          "id": "eq",
+          "kind": "ofdm.equalize",
+          "position": [40, 530]
+        },
+        {
+          "id": "data",
+          "kind": "ofdm.extract",
+          "position": [290, 530]
+        },
+        {
+          "id": "detect",
+          "kind": "mod.decision",
+          "position": [540, 530]
+        },
+        {
+          "id": "ber",
+          "kind": "metrics.ber",
+          "position": [790, 530]
+        },
+        {
+          "id": "evm",
+          "kind": "metrics.evm",
+          "position": [1040, 530]
+        }
+      ],
+      "edges": [
+        { "source": "bits.bits", "target": "map.bits" },
+        { "source": "map.symbols", "target": "grid.symbols" },
+        { "source": "grid.grid", "target": "train.grid" },
+        { "source": "train.grid", "target": "ifft.grid" },
+        { "source": "ifft.blocks", "target": "prefix.blocks" },
+        { "source": "prefix.waveform", "target": "propagate.waveform" },
+        { "source": "link.paths", "target": "propagate.paths" },
+        { "source": "propagate.waveform", "target": "noise.waveform" },
+        { "source": "noise.waveform", "target": "sync.waveform" },
+        { "source": "train.pilots", "target": "sync.pilots" },
+        { "source": "sync.waveform", "target": "fft.waveform" },
+        { "source": "fft.grid", "target": "ls.grid" },
+        { "source": "train.pilots", "target": "ls.pilots" },
+        { "source": "fft.grid", "target": "eq.grid" },
+        { "source": "ls.cfr", "target": "eq.cfr" },
+        { "source": "eq.grid", "target": "data.grid" },
+        { "source": "data.symbols", "target": "detect.symbols" },
+        { "source": "bits.bits", "target": "ber.reference" },
+        { "source": "detect.bits", "target": "ber.estimate" },
+        { "source": "map.symbols", "target": "evm.reference" },
+        { "source": "data.symbols", "target": "evm.estimate" }
+      ],
+      "bindings": {},
+      "clocks": {
+        "geometry": 0.0001,
+        "channel": 0.00005,
+        "sample": 0.0000010416666666666667,
+        "symbol": 0.00008333333333333333
+      },
+      "scene": "road"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "road",
+      "name": "Straight road",
+      "format": "components-v1",
+      "data": {
+        "duration": 0.004,
+        "bandwidthMHz": 0.96,
+        "frequencyGHz": 3.5,
+        "objects": [
+          {
+            "id": "base",
+            "transform": {
+              "position": [
+                0,
+                0,
+                2
+              ]
+            },
+            "transmitter": {
+              "powerDbm": 0
+            }
+          },
+          {
+            "id": "car",
+            "transform": {
+              "position": [
+                40,
+                0,
+                2
+              ]
+            },
+            "motion": {
+              "waypoints": [
+                [
+                  40.08,
+                  0,
+                  2
+                ]
+              ]
+            },
+            "receiver": true,
+            "radar": {
+              "rcs_m2": 1
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

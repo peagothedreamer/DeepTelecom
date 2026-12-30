@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "id": "main",
+  "name": "CRC detection over noisy QPSK-OFDM",
+  "experiments": [
+    {
+      "id": "main",
+      "name": "CRC detection over noisy QPSK-OFDM",
+      "seed": 704,
+      "nodes": [
+        {
+          "id": "raw",
+          "kind": "bits.source",
+          "position": [40, 40],
+          "params": {
+            "count": 26624
+          }
+        },
+        {
+          "id": "attach",
+          "kind": "crc.attach",
+          "position": [290, 40],
+          "params": {
+            "payload_bits": 104,
+            "polynomial": "CRC24A"
+          }
+        },
+        {
+          "id": "qam",
+          "kind": "mod.qam",
+          "position": [540, 40]
+        },
+        {
+          "id": "grid",
+          "kind": "ofdm.grid",
+          "position": [790, 40]
+        },
+        {
+          "id": "ifft",
+          "kind": "ofdm.modulate",
+          "position": [1040, 40]
+        },
+        {
+          "id": "prefix",
+          "kind": "ofdm.prefix",
+          "position": [1290, 40]
+        },
+        {
+          "id": "noise",
+          "kind": "noise.awgn",
+          "position": [1290, 285],
+          "params": {
+            "snr_db": 8
+          }
+        },
+        {
+          "id": "fft",
+          "kind": "ofdm.demodulate",
+          "position": [1040, 285]
+        },
+        {
+          "id": "extract",
+          "kind": "ofdm.extract",
+          "position": [790, 285]
+        },
+        {
+          "id": "decision",
+          "kind": "mod.decision",
+          "position": [540, 285]
+        },
+        {
+          "id": "check",
+          "kind": "crc.check",
+          "position": [290, 285],
+          "params": {
+            "payload_bits": 104,
+            "polynomial": "CRC24A"
+          }
+        },
+        {
+          "id": "ber",
+          "kind": "metrics.ber",
+          "position": [40, 285]
+        }
+      ],
+      "edges": [
+        { "source": "raw.bits", "target": "attach.bits" },
+        { "source": "attach.bits", "target": "qam.bits" },
+        { "source": "qam.symbols", "target": "grid.symbols" },
+        { "source": "grid.grid", "target": "ifft.grid" },
+        { "source": "ifft.blocks", "target": "prefix.blocks" },
+        { "source": "prefix.waveform", "target": "noise.waveform" },
+        { "source": "noise.waveform", "target": "fft.waveform" },
+        { "source": "fft.grid", "target": "extract.grid" },
+        { "source": "extract.symbols", "target": "decision.symbols" },
+        { "source": "decision.bits", "target": "check.bits" },
+        { "source": "check.bits", "target": "ber.estimate" },
+        { "source": "raw.bits", "target": "ber.reference" }
+      ],
+      "bindings": {
+        "check.payload_bits": "attach.payload_bits",
+        "check.polynomial": "attach.polynomial"
+      }
+    }
+  ]
+}

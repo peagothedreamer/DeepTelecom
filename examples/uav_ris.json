@@ -1,0 +1,144 @@
+{
+  "algorithms": [],
+  "datasets": [],
+  "experiments": [
+    {
+      "bindings": {},
+      "budget": {
+        "device": "cpu",
+        "disk_bytes": 1073741824,
+        "memory_bytes": 268435456,
+        "seconds": 120.0
+      },
+      "clocks": {
+        "channel": 0.05
+      },
+      "edges": [
+        {
+          "delay": 0,
+          "source": "link.paths",
+          "target": "cir.paths"
+        }
+      ],
+      "id": "main",
+      "name": "Quantized panel and moving UAV",
+      "nodes": [
+        {
+          "id": "link",
+          "kind": "scene.channel",
+          "origins": {},
+          "params": {
+            "frames": 81,
+            "path_slots": 2,
+            "tones": 97
+          },
+          "position": [
+            28.0,
+            64.0
+          ],
+          "version": 1
+        },
+        {
+          "id": "cir",
+          "kind": "scene.taps",
+          "origins": {},
+          "params": {
+            "frame": 40,
+            "fs": 1920000
+          },
+          "position": [
+            332.0,
+            64.0
+          ],
+          "version": 1
+        }
+      ],
+      "scene": "flight",
+      "schedule": {
+        "events": {},
+        "interval_s": 0.001,
+        "mode": "batch",
+        "steps": 1
+      },
+      "seed": 7,
+      "version": 1
+    }
+  ],
+  "groups": [],
+  "id": "uavris",
+  "models": [],
+  "name": "UAV and RIS",
+  "scenes": [
+    {
+      "data": {
+        "bandwidthMHz": 20.0,
+        "duration": 4.0,
+        "frequencyGHz": 3.5,
+        "objects": [
+          {
+            "id": "station",
+            "transform": {
+              "position": [
+                14,
+                -22,
+                6
+              ]
+            },
+            "transmitter": {
+              "powerDbm": 24
+            },
+            "visual": "bs"
+          },
+          {
+            "id": "drone",
+            "motion": {
+              "waypoints": [
+                [
+                  10,
+                  24,
+                  18
+                ],
+                [
+                  24,
+                  32,
+                  14
+                ]
+              ]
+            },
+            "receiver": true,
+            "transform": {
+              "position": [
+                20,
+                12,
+                12
+              ]
+            },
+            "visual": "uav"
+          },
+          {
+            "id": "panel",
+            "ris": {
+              "bits": 2,
+              "columns": 8,
+              "enabled": true,
+              "rows": 8,
+              "yaw": 0.0
+            },
+            "transform": {
+              "position": [
+                0,
+                0,
+                7
+              ]
+            },
+            "visual": "generic"
+          }
+        ]
+      },
+      "format": "components-v1",
+      "id": "flight",
+      "name": "UAV route"
+    }
+  ],
+  "version": 1
+}

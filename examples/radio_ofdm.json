@@ -1,0 +1,220 @@
+{
+  "version": 1,
+  "id": "main",
+  "name": "OFDM over delayed paths with timing and carrier acquisition",
+  "experiments": [
+    {
+      "id": "main",
+      "name": "OFDM over delayed paths with timing and carrier acquisition",
+      "seed": 192,
+      "nodes": [
+        {
+          "id": "bits",
+          "kind": "bits.source",
+          "position": [40, 40],
+          "params": {
+            "count": 4096
+          },
+          "group": "Transmitter"
+        },
+        {
+          "id": "map",
+          "kind": "mod.qam",
+          "position": [290, 40],
+          "params": {
+            "order": 4
+          },
+          "group": "Transmitter"
+        },
+        {
+          "id": "grid",
+          "kind": "ofdm.grid",
+          "position": [540, 40],
+          "params": {
+            "nfft": 64,
+            "guard": 4,
+            "null_dc": true,
+            "fs": 960000,
+            "fc": 3500000000
+          },
+          "group": "Transmitter"
+        },
+        {
+          "id": "train",
+          "kind": "ofdm.pilots",
+          "position": [790, 40],
+          "params": {
+            "count": 2
+          },
+          "group": "Transmitter"
+        },
+        {
+          "id": "ifft",
+          "kind": "ofdm.modulate",
+          "position": [1040, 40],
+          "params": {},
+          "group": "Transmitter"
+        },
+        {
+          "id": "prefix",
+          "kind": "ofdm.prefix",
+          "position": [1290, 40],
+          "params": {
+            "cp": 16
+          },
+          "group": "Transmitter"
+        },
+        {
+          "id": "paths",
+          "kind": "channel.taps",
+          "position": [40, 285],
+          "params": {
+            "paths": [
+              {
+                "delay_s": 0.000003125,
+                "gain_real": 1
+              },
+              {
+                "delay_s": 0.000009635416666666666,
+                "gain_real": -0.35,
+                "gain_imag": 0.15
+              }
+            ]
+          },
+          "group": "Channel"
+        },
+        {
+          "id": "propagate",
+          "kind": "channel.apply",
+          "position": [290, 285],
+          "params": {
+            "tail_samples": 16
+          },
+          "group": "Channel"
+        },
+        {
+          "id": "shift",
+          "kind": "waveform.doppler",
+          "position": [540, 285],
+          "params": {
+            "shift_hz": 1150
+          },
+          "group": "Channel"
+        },
+        {
+          "id": "noise",
+          "kind": "noise.awgn",
+          "position": [790, 285],
+          "params": {
+            "snr_db": 27
+          },
+          "group": "Channel"
+        },
+        {
+          "id": "sync",
+          "kind": "ofdm.sync",
+          "position": [1040, 285],
+          "params": {
+            "search": 16
+          },
+          "group": "Receiver"
+        },
+        {
+          "id": "fft",
+          "kind": "ofdm.demodulate",
+          "position": [1290, 285],
+          "params": {},
+          "group": "Receiver"
+        },
+        {
+          "id": "ls",
+          "kind": "ofdm.estimate",
+          "position": [40, 530],
+          "params": {},
+          "group": "Receiver"
+        },
+        {
+          "id": "eq",
+          "kind": "ofdm.equalize",
+          "position": [290, 530],
+          "params": {},
+          "group": "Receiver"
+        },
+        {
+          "id": "data",
+          "kind": "ofdm.extract",
+          "position": [540, 530],
+          "params": {},
+          "group": "Receiver"
+        },
+        {
+          "id": "detect",
+          "kind": "mod.decision",
+          "position": [790, 530],
+          "params": {},
+          "group": "Receiver"
+        },
+        {
+          "id": "ber",
+          "kind": "metrics.ber",
+          "position": [1040, 530]
+        },
+        {
+          "id": "evm",
+          "kind": "metrics.evm",
+          "position": [1290, 530]
+        }
+      ],
+      "edges": [
+        { "source": "bits.bits", "target": "map.bits" },
+        { "source": "map.symbols", "target": "grid.symbols" },
+        { "source": "grid.grid", "target": "train.grid" },
+        { "source": "train.grid", "target": "ifft.grid" },
+        { "source": "ifft.blocks", "target": "prefix.blocks" },
+        { "source": "prefix.waveform", "target": "propagate.waveform" },
+        { "source": "paths.cir", "target": "propagate.cir" },
+        { "source": "propagate.waveform", "target": "shift.waveform" },
+        { "source": "shift.waveform", "target": "noise.waveform" },
+        { "source": "noise.waveform", "target": "sync.waveform" },
+        { "source": "train.pilots", "target": "sync.pilots" },
+        { "source": "sync.waveform", "target": "fft.waveform" },
+        { "source": "fft.grid", "target": "ls.grid" },
+        { "source": "train.pilots", "target": "ls.pilots" },
+        { "source": "fft.grid", "target": "eq.grid" },
+        { "source": "ls.cfr", "target": "eq.cfr" },
+        { "source": "eq.grid", "target": "data.grid" },
+        { "source": "data.symbols", "target": "detect.symbols" },
+        { "source": "bits.bits", "target": "ber.reference" },
+        { "source": "detect.bits", "target": "ber.estimate" },
+        { "source": "map.symbols", "target": "evm.reference" },
+        { "source": "data.symbols", "target": "evm.estimate" }
+      ],
+      "bindings": {
+        "paths.fs": "grid.fs",
+        "paths.fc": "grid.fc",
+        "detect.order": "map.order"
+      }
+    }
+  ],
+  "groups": [
+    {
+      "id": "prefix",
+      "name": "Prefix versus ISI",
+      "experimentId": "main",
+      "method": "grid",
+      "variables": {
+        "prefix.cp": [
+          0,
+          2,
+          4,
+          8,
+          16
+        ]
+      },
+      "metric": "evm.metrics",
+      "index": 0,
+      "goal": "min",
+      "budget": 5
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "id": "link",
+  "version": 1,
+  "label": "Trajectory channel",
+  "when": "A time series, a new link solve or the weakest detected point.",
+  "inputs": "Explicit serving BS, receiver, position or track, duration, frames, radio configuration and device.",
+  "constraints": "Use the serving station even if a different object is selected. Request only the link unless a coverage map is needed. Preserve carrier, sampling and axes.",
+  "verification": "Check link identity and frame count. Exclude undetected samples from finite extrema, count them separately and report frame, time and ENU position.",
+  "recovery": "Recheck the pinned archive on a transient read error. Stop for missing samples or a failed solver preflight.",
+  "limitations": "A detected-frame minimum cannot be interpreted as the minimum across outages.",
+  "operators": [
+    "scene_describe",
+    "simulation_preflight",
+    "simulation_plan",
+    "simulation_run",
+    "simulation_status",
+    "simulation_force_recompute",
+    "analysis_get_power",
+    "analysis_get_summary",
+    "analysis_find_extrema",
+    "analysis_inspect_frame",
+    "analysis_get_cir",
+    "analysis_get_cfr",
+    "analysis_get_paths",
+    "analysis_get_doppler",
+    "analysis_get_sinr",
+    "viewport_focus",
+    "viewport_highlight_region",
+    "viewport_highlight_objects",
+    "timeline_set_frame",
+    "experiment_verify",
+    "experiment_report"
+  ],
+  "zh": {
+    "label": "轨迹链路",
+    "when": "轨迹信道、极值或时间序列",
+    "inputs": "明确服务站、接收端、轨迹和采样时基",
+    "constraints": "选中对象与活动链路独立。除非明确请求覆盖，只计算链路。",
+    "verification": "核对链路、帧数和位置，单列未检出帧。",
+    "recovery": "瞬态读取失败时核验原实验，预检失败则停止。",
+    "limitations": "检出帧的最低点不能代表断链区间。"
+  }
+}

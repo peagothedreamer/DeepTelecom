@@ -1,0 +1,48 @@
+{
+  "id": "learning",
+  "name": "Held-out I/Q recovery over a simulated flat channel",
+  "version": 1,
+  "experiments": [
+    {
+      "id": "main",
+      "name": "QPSK OFDM · chronological holdout",
+      "seed": 735,
+      "nodes": [
+        {"id":"bits","kind":"bits.source","params":{"count":8192},"position":[20,20]},
+        {"id":"map","kind":"mod.qam","params":{"order":4},"position":[260,20]},
+        {"id":"grid","kind":"ofdm.grid","params":{"nfft":64,"fs":960000.0,"fc":3500000000.0},"position":[500,20]},
+        {"id":"ifft","kind":"ofdm.modulate","position":[740,20]},
+        {"id":"signal","kind":"ofdm.prefix","params":{"cp":0},"position":[980,20]},
+        {"id":"path","kind":"channel.taps","params":{"paths":[{"gain_real":0.35,"gain_imag":0.65}]},"position":[20,260]},
+        {"id":"rx","kind":"channel.apply","position":[260,260]},
+        {"id":"noise","kind":"noise.power","params":{"variance":0.005},"position":[500,260]},
+        {"id":"observed","kind":"learning.iq_features","position":[740,260]},
+        {"id":"reference","kind":"learning.iq_targets","position":[980,260]},
+        {"id":"split","kind":"learning.split","params":{"test_rows":1024,"group_rows":64},"position":[20,540]},
+        {"id":"fit","kind":"learning.ridge","params":{"penalty":0.0001},"position":[260,540]},
+        {"id":"infer","kind":"learning.predict","position":[500,540]},
+        {"id":"score","kind":"learning.score","position":[740,540]}
+      ],
+      "edges": [
+        {"source":"bits.bits","target":"map.bits"},
+        {"source":"map.symbols","target":"grid.symbols"},
+        {"source":"grid.grid","target":"ifft.grid"},
+        {"source":"ifft.blocks","target":"signal.blocks"},
+        {"source":"signal.waveform","target":"rx.waveform"},
+        {"source":"path.cir","target":"rx.cir"},
+        {"source":"rx.waveform","target":"noise.waveform"},
+        {"source":"noise.waveform","target":"observed.waveform"},
+        {"source":"signal.waveform","target":"reference.waveform"},
+        {"source":"observed.data","target":"split.features"},
+        {"source":"reference.data","target":"split.truth"},
+        {"source":"split.train_x","target":"fit.features"},
+        {"source":"split.train_y","target":"fit.labels"},
+        {"source":"fit.model","target":"infer.model"},
+        {"source":"split.test_x","target":"infer.features"},
+        {"source":"infer.prediction","target":"score.prediction"},
+        {"source":"split.test_y","target":"score.labels"}
+      ],
+      "bindings": {"path.fs":"grid.fs","path.fc":"grid.fc","split.group_rows":"grid.nfft"}
+    }
+  ]
+}

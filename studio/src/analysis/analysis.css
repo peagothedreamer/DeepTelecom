@@ -1,0 +1,396 @@
+.dta-panel {
+  container-type: inline-size;
+  --dta-mono: 'JetBrains Mono Variable', 'JetBrains Mono', Consolas, monospace;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: 100%;
+  min-width: 0;
+  color: #e6eaf0;
+  background: var(--panel);
+  font:
+    12px/1.4 'Inter Variable',
+    Inter,
+    'Noto Sans SC',
+    sans-serif;
+  overflow: hidden;
+}
+.dta-panel.timeline-only {
+  grid-template-rows: 1fr;
+}
+.dta-panel.timeline-only .dta-transport {
+  border-top: 0;
+}
+.dta-panel * {
+  box-sizing: border-box;
+}
+.dta-head,
+.dta-tabs,
+.dta-actions,
+.dta-legend,
+.dta-key,
+.dta-transport {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  min-width: 0;
+}
+.dta-head {
+  min-height: 37px;
+  border-bottom: 1px solid var(--edge);
+  padding: 0 8px;
+  gap: 12px;
+}
+.dta-tabs {
+  flex-shrink: 0;
+}
+.dta-panel button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #acb5c4;
+  background: transparent;
+  font: inherit;
+  border: none;
+  border-radius: 4px;
+  height: 27px;
+  min-width: 27px;
+  padding: 0 6px;
+  gap: 6px;
+  cursor: pointer;
+}
+.dta-panel button:disabled {
+  cursor: default;
+  opacity: 0.4;
+}
+.dta-panel button:hover:enabled {
+  background-color: #282e38;
+  color: #f4f7fa;
+}
+.dta-panel button[aria-pressed='true'] {
+  color: #87baff;
+  background-color: #233452;
+}
+.dta-panel :focus-visible {
+  outline: 2px solid #60a2ff;
+  outline-offset: -2px;
+}
+.dta-tabs button {
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 0;
+  font-size: 12.5px;
+  font-weight: 500;
+}
+.dta-tabs button[aria-selected='true'] {
+  color: #f3f6fb;
+  box-shadow: inset 0 -2px #438bff;
+}
+.dta-legend {
+  flex: 1;
+  justify-content: flex-end;
+  gap: 16px;
+  color: #9faaba;
+}
+.dta-key {
+  gap: 7px;
+}
+.dta-key > i {
+  width: 19px;
+  flex: none;
+  height: 0;
+  border-width: 2px 0 0;
+}
+.dta-key > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 18ch;
+}
+.dta-key strong,
+.dta-key small {
+  font: 500 12px/1 var(--dta-mono);
+}
+.dta-key small {
+  font-size: 11px;
+}
+.dta-stale {
+  color: #ffb547;
+}
+.dta-actions {
+  gap: 2px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+.dta-actions::before {
+  content: '';
+  height: 17px;
+  border-left: 1px solid #303640;
+  margin-right: 5px;
+}
+.dta-body,
+.dta-plot {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  background: #14171d;
+}
+.dta-plot svg {
+  display: block;
+  cursor: crosshair;
+  user-select: none;
+}
+.dta-empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  color: #9da8ba;
+  pointer-events: none;
+}
+.dta-log {
+  height: 100%;
+  overflow: auto;
+  padding: 7px 15px;
+  margin: 0;
+  font: 12px/1.65 var(--dta-mono);
+}
+.dta-log li[data-level] {
+  display: grid;
+  grid-template-columns: auto 7ch 1fr;
+  gap: 12px;
+  overflow-wrap: anywhere;
+}
+.dta-log time {
+  color: #929baa;
+}
+.dta-log b {
+  color: #75aaff;
+  font-weight: 500;
+}
+.dta-log [data-level='warning'] b {
+  color: #ffb547;
+}
+.dta-log [data-level='error'] b {
+  color: #ff8585;
+}
+.dta-log [data-level='success'] b {
+  color: #74d8ae;
+}
+
+.dta-transport {
+  border-top: 1px solid var(--edge);
+  padding: 0 14px 0 9px;
+  min-height: 42px;
+  gap: 3px;
+  color: #9da8ba;
+  user-select: none;
+}
+.dta-transport .dta-play {
+  color: #fff;
+  background: #3379e6;
+}
+.dta-transport .dta-play:hover:enabled {
+  background: #438bff;
+}
+.dta-speed {
+  position: relative;
+  margin: 0 10px 0 5px;
+}
+.dta-speed select {
+  appearance: none;
+  cursor: pointer;
+  font: 12px var(--dta-mono);
+  padding: 4px 18px 4px 7px;
+  border: 1px solid #343b47;
+  border-radius: 4px;
+  background: #242830;
+  color: #e6eaf0;
+}
+.dta-speed svg {
+  position: absolute;
+  top: 7px;
+  right: 5px;
+  pointer-events: none;
+}
+.dta-clock,
+.dta-count {
+  font: 12px var(--dta-mono);
+}
+.dta-clock {
+  color: #edf1f5;
+}
+.dta-clock span {
+  color: #969faf;
+}
+.dta-ruler {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  margin: 0 12px;
+  height: 28px;
+}
+.dta-ticks {
+  position: absolute;
+  inset: 0 6px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.dta-ticks i {
+  height: 7px;
+  border-left: 1px solid #424955;
+}
+.dta-ticks i:nth-child(5n + 1) {
+  height: 12px;
+  border-color: #596474;
+}
+.dta-track {
+  position: absolute;
+  inset: 13px 6px auto;
+  height: 3px;
+  background: #424955;
+  border-radius: 2px;
+}
+.dta-track div {
+  height: 100%;
+  background: #438bff;
+  border-radius: inherit;
+}
+.dta-ruler input {
+  display: block;
+  position: relative;
+  appearance: none;
+  background: none;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  border: none;
+}
+.dta-ruler input::-webkit-slider-thumb {
+  appearance: none;
+  background: #d8e9ff;
+  border: 2px solid #438bff;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+.dta-ruler input::-moz-range-thumb {
+  background: #d8e9ff;
+  border: 2px solid #438bff;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+.dta-ruler input:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+@container (max-width: 1010px) {
+  .dta-actions button span,
+  .dta-key small {
+    display: none;
+  }
+  .dta-tabs button {
+    padding: 0 8px;
+  }
+  .dta-legend {
+    gap: 10px;
+  }
+  .dta-key > span {
+    max-width: 11ch;
+  }
+}
+@container (max-width: 830px) {
+  .dta-head {
+    gap: 5px;
+  }
+  .dta-legend:has(.dta-key + .dta-key) .dta-key > span {
+    display: none;
+  }
+  .dta-key > i {
+    width: 12px;
+  }
+  .dta-actions::before {
+    display: none;
+  }
+  .dta-count {
+    display: none;
+  }
+}
+@container (max-width: 715px) {
+  .dta-head {
+    flex-wrap: wrap;
+    gap: 0;
+  }
+  .dta-legend {
+    order: 3;
+    flex: 1 0 100%;
+    height: 23px;
+    justify-content: flex-start;
+    padding: 0 5px 3px;
+  }
+  .dta-legend:has(.dta-key + .dta-key) .dta-key > span {
+    display: inline;
+  }
+  .dta-tabs button {
+    height: 32px;
+  }
+  .dta-clock span {
+    display: none;
+  }
+  .dta-ruler {
+    margin: 0 3px 0 8px;
+  }
+}
+@container (max-width: 475px) {
+  .dta-tabs button {
+    font-size: 11.5px;
+    padding: 0 5px;
+  }
+  .dta-tabs svg,
+  .dta-ticks i:not(:nth-child(5n + 1)) {
+    display: none;
+  }
+  .dta-actions {
+    gap: 0;
+  }
+  .dta-actions button {
+    padding: 0 4px;
+    min-width: 23px;
+  }
+  .dta-head {
+    padding: 0 3px;
+  }
+  .dta-transport {
+    padding: 0 5px;
+    gap: 0;
+  }
+  .dta-speed {
+    margin: 0 5px 0 2px;
+  }
+  .dta-key strong,
+  .dta-clock {
+    font-size: 11px;
+  }
+}
+@container (max-width: 345px) {
+  .dta-speed select {
+    padding: 4px;
+  }
+  .dta-speed svg {
+    display: none;
+  }
+  .dta-tabs button {
+    padding: 0 3px;
+  }
+  .dta-legend:has(.dta-key + .dta-key) .dta-key > span {
+    display: none;
+  }
+  .dta-tabs button {
+    font-size: 11px;
+  }
+}

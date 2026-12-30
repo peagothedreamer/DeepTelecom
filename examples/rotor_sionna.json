@@ -1,0 +1,82 @@
+{
+  "id": "rotor",
+  "name": "Rotor line spacing in a controlled LOS flight",
+  "version": 1,
+  "experiments": [
+    {
+      "id": "main",
+      "name": "Sionna RT with a blade-tip control and a paired rain branch",
+      "seed": 42,
+      "budget": {"seconds": 1200},
+      "nodes": [
+        {
+          "id": "flight",
+          "kind": "uav.sionna",
+          "position": [20, 80],
+          "seed": 42,
+          "params": {
+            "frequency_hz": 28000000000,
+            "rotor_rpm": 1500,
+            "blades": 2,
+            "points_per_blade": 3,
+            "blade_radius_m": 0.02,
+            "pitch_deg": 30,
+            "arm_m": 0.08,
+            "body_weight": 1.0,
+            "blade_weight": 0.18,
+            "trajectory": {
+              "kind": "bezier",
+              "points_m": [[500,90,50],[500.3333333333333,90,50],[500.6666666666667,90,50],[501,90,50]]
+            },
+            "station_m": [0,0,30],
+            "samples": 512,
+            "sample_rate_hz": 5120,
+            "group_frames": 2,
+            "window": 48,
+            "overlap": 36,
+            "nfft": 512
+          },
+          "origins": {
+            "frequency_hz": "paper",
+            "rotor_rpm": "derived",
+            "blades": "paper",
+            "points_per_blade": "paper",
+            "blade_radius_m": "paper",
+            "pitch_deg": "paper",
+            "arm_m": "assumption",
+            "body_weight": "assumption",
+            "blade_weight": "assumption",
+            "trajectory": "assumption",
+            "station_m": "assumption",
+            "samples": "assumption",
+            "sample_rate_hz": "assumption",
+            "group_frames": "assumption",
+            "window": "assumption",
+            "overlap": "assumption",
+            "nfft": "assumption"
+          }
+        },
+        {"id":"echo","kind":"uav.echo","position":[370,10]},
+        {"id":"tip","kind":"uav.echo","position":[370,280],"params":{"point_index":3},"origins":{"point_index":"derived"}},
+        {
+          "id":"rain","kind":"uav.weather","position":[370,540],
+          "params":{"gas_enabled":false,"fog_enabled":false,"rain_rate_mm_h":25,"elevation_mode":"auto"},
+          "origins":{"gas_enabled":"assumption","fog_enabled":"assumption","rain_rate_mm_h":"assumption","elevation_mode":"assumption"}
+        },
+        {"id":"wet","kind":"uav.echo","position":[720,390]},
+        {"id":"wet_tip","kind":"uav.echo","position":[720,650],"params":{"point_index":3},"origins":{"point_index":"derived"}}
+      ],
+      "edges": [
+        {"source":"flight.one_way","target":"echo.one_way"},
+        {"source":"flight.weight","target":"echo.weight"},
+        {"source":"flight.one_way","target":"tip.one_way"},
+        {"source":"flight.weight","target":"tip.weight"},
+        {"source":"flight.paths","target":"rain.paths"},
+        {"source":"rain.one_way","target":"wet.one_way"},
+        {"source":"flight.weight","target":"wet.weight"},
+        {"source":"rain.one_way","target":"wet_tip.one_way"},
+        {"source":"flight.weight","target":"wet_tip.weight"}
+      ]
+    }
+  ]
+}

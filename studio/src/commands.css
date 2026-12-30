@@ -1,0 +1,223 @@
+.workspace-deck {
+  display: flex;
+  min-height: 0;
+  min-width: 0;
+  position: relative;
+}
+.workspace-deck > .workspace {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.research-field-wrap {
+  display: contents;
+}
+.cmd-dialog {
+  padding: 0;
+  margin: min(12dvh, 120px) auto auto;
+  width: min(570px, calc(100vw - 24px));
+  max-width: calc(100vw - 24px);
+  max-height: min(74dvh, 670px);
+  border: 1px solid #475364;
+  border-radius: 8px;
+  background: #1a1f27;
+  box-shadow: 0 20px 48px #060a1288;
+  color: var(--ink);
+  overflow: hidden;
+}
+.cmd-dialog::backdrop {
+  background: #05081177;
+}
+.cmd-dialog > section {
+  display: flex;
+  flex-direction: column;
+  max-height: min(calc(74dvh - 4px), 666px);
+}
+.cmd-dialog header,
+.cmd-dialog footer {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 12px;
+  font-size: 12px;
+}
+.cmd-dialog header {
+  border-bottom: 1px solid var(--edge);
+  color: #bfcbda;
+}
+.cmd-dialog header input,
+.cmd-dialog header strong {
+  flex: 1;
+  font-size: 14px;
+  font-weight: 520;
+}
+.cmd-dialog header code {
+  max-width: 48%;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.cmd-dialog header input {
+  background: transparent;
+  padding: 5px 1px;
+  border: none;
+  width: 100%;
+}
+.cmd-dialog footer {
+  border-top: 1px solid var(--edge);
+  padding-block: 6px;
+  color: var(--muted);
+}
+.cmd-dialog footer button:not(.primary) {
+  font-size: 12px;
+  padding: 4px 8px;
+  color: #c6d0de;
+  background: var(--field);
+}
+.cmd-dialog footer button[aria-pressed='true'] {
+  color: #9cc7fd;
+  background: #293e59;
+}
+.cmd-dialog [role='listbox'],
+.cmd-detail-body {
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 5px;
+}
+.cmd-dialog [role='listbox'] > p {
+  padding: 18px;
+  color: #9eabbb;
+}
+.cmd-dialog [role='option'] {
+  display: flex;
+  width: 100%;
+  padding: 7px 9px;
+  margin-bottom: 1px;
+  gap: 8px;
+  align-items: center;
+  color: #d6deeb;
+}
+.cmd-dialog [role='option'][aria-selected='true'] {
+  background: #2b4260;
+  color: white;
+}
+.cmd-dialog [role='option'] > span {
+  display: flex;
+  flex: 1;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  overflow-wrap: anywhere;
+}
+.cmd-dialog [role='option'] b {
+  font-weight: 500;
+}
+.cmd-dialog [role='option'] code,
+.cmd-dialog [role='option'] svg {
+  color: #91a2b9;
+}
+.cmd-dialog [role='option'][aria-selected='true'] code {
+  color: #c1dbff;
+}
+.cmd-dialog [role='option'] small {
+  width: 100%;
+  color: #dfb77f;
+}
+.cmd-dialog [role='option'][data-unavailable='true'] b {
+  color: #aeb6c1;
+}
+.cmd-detail-body {
+  padding: 12px 16px 16px;
+  display: grid;
+  gap: 10px;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.cmd-detail-body fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  display: grid;
+  gap: 10px;
+}
+.cmd-scope {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  color: var(--blue-text);
+  font-size: 11px;
+}
+.cmd-scope span + span:before {
+  content: '·';
+  margin-right: 5px;
+}
+.cmd-doc summary {
+  color: #a9b5c7;
+  cursor: pointer;
+}
+.cmd-doc p {
+  margin-top: 4px;
+}
+.cmd-fields {
+  display: grid;
+  gap: 7px;
+}
+.cmd-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+}
+.cmd-field label {
+  font-family: var(--mono);
+}
+.cmd-field small {
+  display: block;
+  font-size: 10px;
+  font-family: var(--font);
+  color: #a9b5c7;
+}
+.cmd-field button {
+  margin: 0;
+}
+.cmd-json {
+  display: grid;
+  gap: 4px;
+  font-size: 11px;
+  color: #a9b5c7;
+}
+.cmd-json textarea,
+.cmd-detail-body pre {
+  display: block;
+  width: 100%;
+  max-height: 30dvh;
+  background: #11151a;
+  color: #d1dded;
+  font-family: var(--mono);
+  font-size: 12px;
+  padding: 8px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  overflow: auto;
+  resize: vertical;
+}
+.cmd-approve {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+@media (max-width: 540px) {
+  .cmd-dialog header strong {
+    font-size: 12px;
+  }
+  .cmd-dialog header code {
+    font-size: 10px;
+  }
+  .cmd-dialog [role='option'] span {
+    flex-direction: column;
+  }
+  .cmd-dialog [role='option'] {
+    padding: 7px;
+  }
+}

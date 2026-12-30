@@ -1,0 +1,97 @@
+{
+  "id": "feedback",
+  "name": "Power control under motion",
+  "experiments": [
+    {
+      "name": "Power control under motion",
+      "seed": 82,
+      "nodes": [
+        {
+          "id": "link",
+          "kind": "link.mobile",
+          "position": [
+            60.0,
+            85.0
+          ],
+          "clock": "channel"
+        },
+        {
+          "id": "power",
+          "kind": "control.power",
+          "position": [
+            356.0,
+            85.0
+          ],
+          "clock": "sensor"
+        },
+        {
+          "id": "queue",
+          "kind": "network.queue",
+          "params": {"offered_bps": 54000000},
+          "position": [
+            356.0,
+            375.0
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "source": "link.snr",
+          "target": "power.snr"
+        },
+        {
+          "source": "power.action",
+          "target": "link.command",
+          "delay": 1
+        },
+        {
+          "source": "link.snr",
+          "target": "queue.snr"
+        }
+      ],
+      "clocks": {
+        "channel": 0.01,
+        "sensor": 0.03
+      },
+      "schedule": {
+        "mode": "event",
+        "steps": 201,
+        "interval_s": 0.01,
+        "events": {
+          "queue": [
+            0.0,
+            0.05,
+            0.12,
+            0.5,
+            0.8,
+            1.1,
+            1.6,
+            2.0
+          ]
+        }
+      }
+    }
+  ],
+  "groups": [
+    {
+      "id": "tracking",
+      "name": "Paired load test",
+      "experimentId": "main",
+      "variables": {
+        "power.gain": [
+          0.25,
+          0.5,
+          0.75,
+          1.0
+        ]
+      },
+      "repeats": 4,
+      "metric": "queue.sent",
+      "goal": "max",
+      "region": [
+        1,
+        8
+      ]
+    }
+  ]
+}

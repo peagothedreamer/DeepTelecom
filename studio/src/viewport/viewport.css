@@ -1,0 +1,248 @@
+.dt-viewport {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+  background: #323940;
+  user-select: none;
+}
+.dt-viewport > canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  outline-offset: -2px;
+  touch-action: none;
+}
+.dt-viewport > canvas:focus-visible {
+  outline: 1px solid #35d5e8;
+}
+.dt-drawing {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  stroke-width: 1.65px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.dt-drawing text {
+  font:
+    600 11px 'Inter Variable',
+    system-ui,
+    sans-serif;
+  text-anchor: middle;
+  stroke: #111821;
+  stroke-width: 2px;
+  paint-order: stroke fill;
+}
+.dt-draft-hint {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: 28px;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100% - 114px);
+  padding: 5px 10px;
+  background: #141a20ed;
+  border: 1px solid #647481;
+  border-radius: 3px;
+  font-size: 12px;
+  color: #e0f4ff;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  pointer-events: none;
+}
+.dt-viewport[data-gesture='height'] .dt-draft-hint {
+  border-color: #52dfed;
+}
+.dt-viewport[data-tool='pan'] > canvas {
+  cursor: grab;
+}
+.dt-viewport[data-tool='pan'] > canvas:active {
+  cursor: grabbing;
+}
+.dt-viewport:not([data-tool='select'], [data-tool='pan']) > canvas {
+  cursor: crosshair;
+}
+.dt-view-labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.dt-view-labels [data-highlight] {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 22px;
+  height: 22px;
+  box-sizing: border-box;
+  border: 2px solid #ffb547;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 1px #352918,
+    0 0 10px #ffad2899;
+}
+.dt-view-labels [data-region] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  stroke: #ffb547;
+  stroke-width: 2;
+  fill: #ffad282e;
+}
+
+.dt-view-labels > span,
+.dt-geo-name,
+.dt-move-status {
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: #ebebeb;
+  font:
+    450 11px/1.25 'Inter Variable',
+    Inter,
+    system-ui,
+    sans-serif;
+  -webkit-text-stroke: 1.25px #111;
+  paint-order: stroke fill;
+  text-shadow: 0 1px 1px #000a;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translate(-250px, -200px);
+}
+.dt-view-labels [data-origin],
+.dt-geo-origin {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ff942d;
+  box-shadow: 0 0 0 0.9px #2d2119;
+  pointer-events: none;
+}
+.dt-viewport [hidden],
+.dt-geoview [hidden] {
+  display: none;
+}
+.dt-viewport .dt-move-status {
+  top: auto;
+  left: 50%;
+  bottom: 13px;
+  transform: translateX(-50%);
+  max-width: 75%;
+  text-align: center;
+  white-space: normal;
+  font-size: 12px;
+}
+.dt-gizmo {
+  position: absolute;
+  top: 52px;
+  right: 12px;
+  width: 78px;
+  height: 78px;
+  overflow: visible;
+  font:
+    650 10.5px/1 'Inter Variable',
+    Inter,
+    system-ui,
+    sans-serif;
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+}
+.dt-gizmo:active {
+  cursor: grabbing;
+}
+.dt-gizmo .dt-rotation-area {
+  fill: transparent;
+}
+.dt-gizmo:hover .dt-rotation-area {
+  fill: #22252b66;
+}
+.dt-gizmo [data-side] {
+  cursor: pointer;
+  outline: none;
+}
+.dt-gizmo [data-axis='X'] {
+  color: #f36174;
+}
+.dt-gizmo [data-axis='Y'] {
+  color: #a8db42;
+}
+.dt-gizmo [data-axis='Z'] {
+  color: #69a6fa;
+}
+.dt-gizmo :is(:focus-visible, :hover) > g > .dt-axis-tip {
+  stroke: #fff;
+}
+.dt-gizmo text {
+  pointer-events: none;
+}
+.dt-viewport[data-projection='plan'] .dt-gizmo {
+  display: none;
+}
+.dt-view-notice {
+  display: none;
+  position: absolute;
+  top: 54px;
+  left: 50%;
+  max-width: 65%;
+  transform: translateX(-50%);
+  color: #f7d393;
+  font-size: 11px;
+  text-shadow: 0 1px 2px #151515;
+  pointer-events: none;
+}
+.dt-viewport[data-projection='plan'] .dt-view-plan,
+.dt-viewport[data-projection='lost'] .dt-view-lost {
+  display: block;
+}
+.dt-map-notice {
+  display: none;
+}
+.dt-viewport:is([data-map-state='loading'], [data-map-state='error'], [data-projection='lost'])
+  > :is(canvas, .dt-view-labels, .dt-gizmo, .dt-move-status, .dt-drawing, .dt-draft-hint) {
+  visibility: hidden;
+  pointer-events: none;
+}
+.dt-viewport[data-map-state] .dt-view-plan {
+  display: none;
+}
+.dt-viewport:is([data-map-state='loading'], [data-map-state='error']) .dt-map-notice {
+  display: flex;
+  position: absolute;
+  inset: 18% 13%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #d8e0e5;
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+}
+.dt-viewport[data-map-state='error'] .dt-map-notice {
+  color: #f4ca90;
+}
+.dt-map-notice button {
+  padding: 4px 12px;
+  border: 1px solid #64686c;
+  border-radius: 3px;
+  color: #f0f2f4;
+  background: #3d4247;
+  cursor: pointer;
+}
+.dt-map-notice button:hover {
+  background: #545a61;
+}
+@media (max-width: 720px) {
+  .dt-gizmo {
+    width: 60px;
+    height: 60px;
+    right: 8px;
+  }
+}

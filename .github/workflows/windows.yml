@@ -1,0 +1,35 @@
+name: Verify Windows EXE
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: windows-2025
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.15'
+          architecture: x64
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          architecture: x64
+          cache: npm
+          cache-dependency-path: studio/package-lock.json
+      # Use the managed interpreter release pinned in registry/rights_manifest.yaml.
+      - run: python -m pip install uv==0.13.1
+      - run: uv python install 3.12.15
+      - shell: pwsh
+        run: |
+          $runtime = uv python find --system --managed-python 3.12.15
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & $runtime -m venv .venv
+      - run: .\.venv\Scripts\python.exe -m pip install -r requirements.txt -r requirements-mcp.txt Pillow
+      - run: .\.venv\Scripts\python.exe -m scripts.check_repository
+      - run: .\.venv\Scripts\python.exe -m studio.release.build_desktop --out dist/desktop
+      - run: .\.venv\Scripts\python.exe -m scripts.verify_claims --desktop-exe dist/desktop/DeepTelecom-Studio.exe --out outputs/desktop-claims.json
+      - run: .\.venv\Scripts\python.exe -m studio.verify_experiments --exe dist/desktop/DeepTelecom-Studio.exe --out outputs/desktop-check

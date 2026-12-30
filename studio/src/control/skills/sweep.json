@@ -1,0 +1,27 @@
+{
+  "id": "sweep",
+  "version": 1,
+  "label": "Controlled radio sweep",
+  "when": "Compare power, carrier, rainfall or noise figure on one frozen scene.",
+  "inputs": "One field and distinct ordered values in its units. Supply id only to target a station for powerDbm. For other fields omit id. An optional label only names the study.",
+  "constraints": "Recompute frequency-dependent channels. Preserve the active link, temporal samples and other inputs.",
+  "verification": "Use the first arm as a reference. Verify input diffs and per-arm manifests. Compare only like-for-like metrics.",
+  "recovery": "Reject ambiguous station IDs or units. Never silently switch material models, backend or device.",
+  "limitations": "Report values over detected samples. A different physical configuration is not a repeat of the same experiment.",
+  "operators": [
+    "experiment_sweep",
+    "analysis_compare_runs",
+    "experiment_verify",
+    "experiment_diff",
+    "experiment_report"
+  ],
+  "zh": {
+    "label": "单变量射频对照",
+    "when": "发射功率、频率、雨强或噪声系数对照",
+    "inputs": "一项参数与有单位的不同取值。仅发射功率可通过 id 指定基站，其他参数作用于全场景。实验组名称用 label。",
+    "constraints": "载频变化时重新计算频率相关信道。固定链路与其余输入。",
+    "verification": "首组为基线，复核各组输入差异、归档和单位。",
+    "recovery": "站点或单位不明确时请用户补充。不得自动更换材料、求解器或设备。",
+    "limitations": "只报告给定参数组合的检出帧统计。"
+  }
+}

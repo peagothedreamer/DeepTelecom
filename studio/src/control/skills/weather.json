@@ -1,0 +1,27 @@
+{
+  "id": "weather",
+  "version": 1,
+  "label": "Paired rain study",
+  "when": "Compare rain rates on the same trajectory with other inputs fixed.",
+  "inputs": "Rain rates in mm/h including the dry reference when requested. Rain is scene-wide. Omit id. Use label only for an optional study name.",
+  "constraints": "Vary rainRate only. Fix geometry, antenna positions, phase, carrier, frame times and solver. Retain fractional rainfall.",
+  "verification": "Verify declared input differences and matching shapes. Compare mean detected level in dBm and minimum SINR.",
+  "recovery": "Reject invalid rates before solving. Retain verified arms if a later arm fails.",
+  "limitations": "Multipath interference can make local levels nonmonotone. Simulated rain is not calibrated field data.",
+  "operators": [
+    "experiment_sweep",
+    "analysis_compare_runs",
+    "experiment_diff",
+    "experiment_verify",
+    "experiment_report"
+  ],
+  "zh": {
+    "label": "配对降雨实验",
+    "when": "配对天气对照",
+    "inputs": "降雨率列表，单位 mm/h。雨强作用于整个场景，省略 id。需要命名时使用 label。",
+    "constraints": "只改雨强，固定几何、射频、站位、时基和求解器。",
+    "verification": "检查输入差异、帧数、检出帧均值和最低 SINR。",
+    "recovery": "非法雨强在计算前拒绝。后续失败时保留已核验实验。",
+    "limitations": "多径下单点可能不单调。仿真不能替代实地校准。"
+  }
+}

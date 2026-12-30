@@ -1,0 +1,238 @@
+{
+  "version": 1,
+  "id": "main",
+  "name": "Point echoes · one moving screen, two receivers",
+  "experiments": [
+    {
+      "id": "main",
+      "name": "Point echoes · one moving screen, two receivers",
+      "seed": 734,
+      "nodes": [
+        {
+          "id": "bits",
+          "kind": "bits.source",
+          "position": [40, 40],
+          "params": {
+            "count": 4096
+          }
+        },
+        {
+          "id": "map",
+          "kind": "mod.qam",
+          "position": [290, 40]
+        },
+        {
+          "id": "grid",
+          "kind": "ofdm.grid",
+          "position": [540, 40],
+          "params": {
+            "guard": 4,
+            "null_dc": true
+          }
+        },
+        {
+          "id": "train",
+          "kind": "ofdm.pilots",
+          "position": [790, 40]
+        },
+        {
+          "id": "ifft",
+          "kind": "ofdm.modulate",
+          "position": [1040, 40]
+        },
+        {
+          "id": "prefix",
+          "kind": "ofdm.prefix",
+          "position": [1290, 40]
+        },
+        {
+          "id": "mono",
+          "kind": "scene.echo",
+          "position": [40, 285],
+          "params": {
+            "frames": 81
+          }
+        },
+        {
+          "id": "bi",
+          "kind": "scene.echo",
+          "position": [290, 285],
+          "params": {
+            "mode": "bistatic",
+            "direct": "reference",
+            "frames": 81
+          }
+        },
+        {
+          "id": "active",
+          "kind": "channel.track",
+          "position": [790, 285],
+          "params": {
+            "tail_samples": 16
+          }
+        },
+        {
+          "id": "passive",
+          "kind": "channel.track",
+          "position": [1040, 285],
+          "params": {
+            "tail_samples": 16
+          }
+        },
+        {
+          "id": "direct",
+          "kind": "channel.track",
+          "position": [1290, 285],
+          "params": {
+            "tail_samples": 16,
+            "receiver": 1
+          }
+        }
+      ],
+      "edges": [
+        { "source": "bits.bits", "target": "map.bits" },
+        { "source": "map.symbols", "target": "grid.symbols" },
+        { "source": "grid.grid", "target": "train.grid" },
+        { "source": "train.grid", "target": "ifft.grid" },
+        { "source": "ifft.blocks", "target": "prefix.blocks" },
+        { "source": "prefix.waveform", "target": "active.waveform" },
+        { "source": "mono.paths", "target": "active.paths" },
+        { "source": "prefix.waveform", "target": "passive.waveform" },
+        { "source": "bi.paths", "target": "passive.paths" },
+        { "source": "prefix.waveform", "target": "direct.waveform" },
+        { "source": "bi.paths", "target": "direct.paths" }
+      ],
+      "bindings": {
+        "bi.frames": "mono.frames"
+      },
+      "clocks": {
+        "geometry": 0.0001,
+        "channel": 0.00005,
+        "sample": 0.0000010416666666666667,
+        "symbol": 0.00008333333333333333
+      },
+      "scene": "screen"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "screen",
+      "name": "Moving point and thin RF screen",
+      "format": "components-v1",
+      "data": {
+        "duration": 0.004,
+        "frequencyGHz": 3.5,
+        "bandwidthMHz": 0.96,
+        "objects": [
+          {
+            "id": "base",
+            "visual": "bs",
+            "transform": {
+              "position": [
+                0,
+                0,
+                2
+              ]
+            },
+            "transmitter": {
+              "powerDbm": 20
+            }
+          },
+          {
+            "id": "listener",
+            "visual": "ue",
+            "transform": {
+              "position": [
+                0,
+                20,
+                2
+              ]
+            },
+            "receiver": true
+          },
+          {
+            "id": "rover",
+            "visual": "robot",
+            "transform": {
+              "position": [
+                16,
+                0,
+                2
+              ]
+            },
+            "motion": {
+              "waypoints": [
+                [
+                  16.04,
+                  0,
+                  2
+                ]
+              ]
+            },
+            "radar": {
+              "rcs_m2": 3
+            },
+            "geometry": {
+              "size": [
+                1,
+                1,
+                1
+              ],
+              "offset": [
+                0,
+                0,
+                -0.5
+              ],
+              "rf": true
+            }
+          },
+          {
+            "id": "panel",
+            "transform": {
+              "position": [
+                8,
+                -0.1,
+                0
+              ]
+            },
+            "motion": {
+              "waypoints": [
+                [
+                  8,
+                  0.1,
+                  0
+                ]
+              ]
+            },
+            "geometry": {
+              "size": [
+                0.01,
+                0.1,
+                3
+              ],
+              "rf": true
+            }
+          },
+          {
+            "id": "visual",
+            "transform": {
+              "position": [
+                4,
+                0,
+                0
+              ]
+            },
+            "geometry": {
+              "size": [
+                1,
+                2,
+                4
+              ],
+              "rf": false
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

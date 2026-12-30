@@ -1,0 +1,70 @@
+.algorithm-review {
+  gap: 10px;
+}
+.algorithm-review code,
+.algorithm-review pre {
+  display: block;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+.algorithm-review pre {
+  white-space: pre-wrap;
+  tab-size: 4;
+  padding: 10px;
+  color: #c9f1e8;
+  background: #12161c;
+  border: 1px solid #383f4b;
+  border-radius: 4px;
+  margin: 4px 0 0;
+}
+.algorithm-review .review-row,
+.review-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.algorithm-review .review-row :first-child {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.algorithm-review div > select {
+  margin: 4px 0;
+}
+.algorithm-review [data-testid='algorithm-command'] {
+  color: var(--blue-text);
+}
+.algorithm-review [role='status'] {
+  color: #8ae7c5;
+}
+.contract-ports > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 14px;
+  align-items: baseline;
+  padding: 6px 0;
+}
+.contract-ports b {
+  color: var(--amber);
+}
+.algorithm-review summary {
+  cursor: pointer;
+  color: var(--blue-text);
+}
+.review-actions {
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+.review-actions button {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  padding: 6px 10px;
+  border-radius: 4px;
+  background: var(--field);
+}
+.review-actions button:last-child {
+  background: #335c82;
+}
+.review-actions button:not(:disabled):hover {
+  background: #416c94;
+}

@@ -1,0 +1,151 @@
+{
+  "version": 1,
+  "id": "main",
+  "name": "Soft QPSK decoding and CRC over AWGN",
+  "experiments": [
+    {
+      "id": "main",
+      "name": "Soft QPSK decoding and CRC over AWGN",
+      "seed": 901,
+      "nodes": [
+        {
+          "id": "raw",
+          "kind": "bits.source",
+          "position": [40, 40],
+          "params": {
+            "count": 13312
+          }
+        },
+        {
+          "id": "attach",
+          "kind": "crc.attach",
+          "position": [290, 40],
+          "params": {
+            "payload_bits": 104
+          }
+        },
+        {
+          "id": "encode",
+          "kind": "ldpc.encode",
+          "position": [540, 40]
+        },
+        {
+          "id": "qam",
+          "kind": "mod.qam",
+          "position": [790, 40]
+        },
+        {
+          "id": "grid",
+          "kind": "ofdm.grid",
+          "position": [1040, 40]
+        },
+        {
+          "id": "ifft",
+          "kind": "ofdm.modulate",
+          "position": [1290, 40]
+        },
+        {
+          "id": "prefix",
+          "kind": "ofdm.prefix",
+          "position": [1540, 40],
+          "params": {
+            "cp": 0
+          }
+        },
+        {
+          "id": "noise",
+          "kind": "noise.power",
+          "position": [1540, 285],
+          "params": {
+            "variance": 0.32
+          }
+        },
+        {
+          "id": "fft",
+          "kind": "ofdm.demodulate",
+          "position": [1290, 285]
+        },
+        {
+          "id": "extract",
+          "kind": "ofdm.extract",
+          "position": [1040, 285]
+        },
+        {
+          "id": "soft",
+          "kind": "mod.llr",
+          "position": [790, 285],
+          "params": {
+            "variance": 0.32
+          }
+        },
+        {
+          "id": "decode",
+          "kind": "ldpc.decode",
+          "position": [540, 285],
+          "params": {
+            "iterations": 24
+          }
+        },
+        {
+          "id": "check",
+          "kind": "crc.check",
+          "position": [290, 285],
+          "params": {
+            "payload_bits": 104
+          }
+        },
+        {
+          "id": "ber",
+          "kind": "metrics.ber",
+          "position": [40, 285]
+        },
+        {
+          "id": "code",
+          "kind": "ldpc.design",
+          "position": [290, 530],
+          "params": {
+            "information_bits": 128
+          }
+        },
+        {
+          "id": "hard",
+          "kind": "mod.decision",
+          "position": [1040, 530]
+        },
+        {
+          "id": "raw_ber",
+          "kind": "metrics.ber",
+          "position": [790, 530]
+        }
+      ],
+      "edges": [
+        { "source": "raw.bits", "target": "attach.bits" },
+        { "source": "attach.bits", "target": "encode.bits" },
+        { "source": "code.code", "target": "encode.code" },
+        { "source": "encode.bits", "target": "qam.bits" },
+        { "source": "qam.symbols", "target": "grid.symbols" },
+        { "source": "grid.grid", "target": "ifft.grid" },
+        { "source": "ifft.blocks", "target": "prefix.blocks" },
+        { "source": "prefix.waveform", "target": "noise.waveform" },
+        { "source": "noise.waveform", "target": "fft.waveform" },
+        { "source": "fft.grid", "target": "extract.grid" },
+        { "source": "extract.symbols", "target": "soft.symbols" },
+        { "source": "soft.llr", "target": "decode.llr" },
+        { "source": "code.code", "target": "decode.code" },
+        { "source": "decode.bits", "target": "check.bits" },
+        { "source": "check.bits", "target": "ber.estimate" },
+        { "source": "raw.bits", "target": "ber.reference" },
+        { "source": "extract.symbols", "target": "hard.symbols" },
+        { "source": "hard.bits", "target": "raw_ber.estimate" },
+        { "source": "encode.bits", "target": "raw_ber.reference" }
+      ],
+      "bindings": {
+        "check.payload_bits": "attach.payload_bits",
+        "check.polynomial": "attach.polynomial",
+        "soft.variance": "noise.variance",
+        "hard.order": "qam.order",
+        "soft.order": "qam.order"
+      }
+    }
+  ]
+}

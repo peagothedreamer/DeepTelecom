@@ -1,0 +1,39 @@
+{
+  "id": "ris",
+  "version": 1,
+  "label": "RIS control study",
+  "when": "Evaluate an existing or proposed panel on a fixed link.",
+  "inputs": "One panel ID or reviewed proposed position, yaw and list of quantization bits.",
+  "constraints": "Hold placement and all other panels fixed. First disable the tested panel, then vary phase resolution.",
+  "verification": "Require a valid baseline, pinned inputs, detected counts and actual mean link levels per arm. Compare to OFF.",
+  "recovery": "Review the proposed placement and total cost. Stop on a failed or unavailable panel model.",
+  "limitations": "Only evaluated feasible settings are compared. A specular or analytical panel calculation does not validate a real device.",
+  "operators": [
+    "scene_describe",
+    "scene_add_station",
+    "scene_add_uav",
+    "scene_set_active_link",
+    "trajectory_set",
+    "simulation_run",
+    "analysis_get_sinr",
+    "analysis_find_extrema",
+    "analysis_inspect_frame",
+    "viewport_highlight_region",
+    "viewport_focus",
+    "timeline_set_frame",
+    "experiment_ris_study",
+    "analysis_compare_runs",
+    "experiment_diff",
+    "experiment_verify",
+    "experiment_report"
+  ],
+  "zh": {
+    "label": "RIS 开关和量化",
+    "when": "固定链路上的 RIS 启停与相位量化",
+    "inputs": "一块既有面板或待确认的新位置、朝向、量化位数",
+    "constraints": "保持位置和其他面板不变，先关再开，只改测试面板。",
+    "verification": "检查基线、输入、检出数以及相对关闭组的实际功率。",
+    "recovery": "预览位置与成本。缺少面板模型或预检失败即停止。",
+    "limitations": "仅对已评估可行配置排序，不能外推至实物。"
+  }
+}

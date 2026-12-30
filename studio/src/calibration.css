@@ -1,0 +1,196 @@
+.cal-switch {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--edge);
+  border-radius: 5px;
+  background: var(--bg);
+  margin: 5px 0 8px;
+}
+.cal-switch button {
+  flex: 1;
+  padding: 6px 3px;
+  font-size: 11.5px;
+  color: #a6b4c7;
+}
+.cal-switch button[aria-pressed='true'] {
+  background: #293951;
+  color: #c1d9ff;
+  font-weight: 550;
+}
+.cal-controls,
+.cal-anchors {
+  min-width: 0;
+  font-size: 12px;
+  color: #bfcbda;
+  margin-block: 8px;
+}
+.cal-controls strong {
+  color: var(--ink);
+  font-weight: 550;
+}
+.cal-variable {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 4px 0;
+  padding: 6px;
+  background: #222831;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.cal-variable input {
+  accent-color: var(--blue);
+}
+.cal-variable span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.cal-variable small,
+.cal-anchors code {
+  display: block;
+  font: 10.5px/1.5 var(--mono);
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.cal-anchors code {
+  margin-top: 8px;
+}
+.cal-anchors b {
+  font: 12px var(--mono);
+  color: var(--cyan);
+}
+.fit-result {
+  min-width: 0;
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  padding: 14px 16px;
+  color: #bdc6d3;
+  font-size: 12px;
+  line-height: 1.55;
+  border-radius: 5px;
+  margin: 10px 0;
+}
+.fit-heading,
+.fit-diagnostics {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+}
+.fit-heading svg {
+  color: var(--blue-text);
+}
+.fit-heading span {
+  margin-left: auto;
+  color: var(--amber);
+}
+.fit-diagnostics {
+  margin-top: 9px;
+  font-size: 11.5px;
+}
+.fit-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr));
+  gap: 14px;
+  padding: 10px 0;
+  border-block: 1px solid var(--edge);
+  margin-top: 10px;
+}
+.fit-grid > div {
+  display: flex;
+  flex-flow: column;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.fit-grid span,
+.fit-grid small,
+.fit-heading small,
+.fit-result p {
+  color: #a2adbd;
+  font-size: 11.5px;
+}
+.fit-grid span {
+  margin-bottom: 5px;
+}
+.fit-grid small {
+  margin-top: 4px;
+}
+.fit-result b {
+  color: var(--ink);
+  font-weight: 540;
+}
+.fit-grid code {
+  font: 12px/1.7 var(--mono);
+}
+.fit-grid strong {
+  font-weight: 500;
+  color: var(--cyan);
+}
+.fit-grid .fit-regressed {
+  color: var(--amber);
+}
+.fit-result .fit-action {
+  font-size: 12px;
+  color: #bcd7fc;
+  background: #24364d;
+  border-color: #355477;
+  padding: 7px 10px;
+}
+.fit-result .fit-action:disabled {
+  color: var(--muted);
+  background: var(--field);
+  border-color: var(--edge);
+}
+.fit-gradients {
+  margin-top: 12px;
+  padding-top: 8px;
+  border-top: 1px solid var(--edge);
+}
+.fit-gradients summary {
+  color: var(--blue-text);
+  cursor: pointer;
+}
+.fit-gradients > div {
+  max-width: 100%;
+  overflow: auto;
+  margin: 6px 0;
+}
+.fit-gradients table {
+  border-collapse: collapse;
+  font: 11px/1.6 var(--mono);
+  white-space: nowrap;
+  width: 100%;
+}
+.fit-gradients th,
+.fit-gradients td {
+  border-bottom: 1px solid var(--edge);
+  text-align: right;
+  padding: 4px 6px;
+}
+.fit-gradients th:first-child {
+  text-align: left;
+}
+.fit-gradients th {
+  color: var(--muted);
+  font-weight: 500;
+  font-family: var(--font);
+}
+.fit-gradients td:last-child {
+  color: var(--cyan);
+}
+.fit-gradients td.fit-regressed {
+  color: var(--amber);
+}
+.cal-sites {
+  background: #14181e;
+  padding: 8px;
+  margin: 5px 0;
+}
+.cal-sites p {
+  font-size: 11px;
+  line-height: 1.55;
+}
+.cal-sites button {
+  width: 100%;
+}

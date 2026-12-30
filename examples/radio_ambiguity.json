@@ -1,0 +1,259 @@
+{
+  "version": 1,
+  "id": "main",
+  "name": "Coherent sensing · range and bistatic excess path",
+  "experiments": [
+    {
+      "id": "main",
+      "name": "Coherent sensing · range and bistatic excess path",
+      "seed": 137,
+      "nodes": [
+        {
+          "id": "bits",
+          "kind": "bits.source",
+          "position": [40, 40],
+          "params": {
+            "count": 32768
+          }
+        },
+        {
+          "id": "qam",
+          "kind": "mod.qam",
+          "position": [290, 40]
+        },
+        {
+          "id": "grid",
+          "kind": "ofdm.grid",
+          "position": [540, 40],
+          "params": {
+            "fc": 30000000000,
+            "fs": 20000000
+          }
+        },
+        {
+          "id": "ifft",
+          "kind": "ofdm.modulate",
+          "position": [790, 40]
+        },
+        {
+          "id": "prefix",
+          "kind": "ofdm.prefix",
+          "position": [1040, 40],
+          "params": {
+            "cp": 0
+          }
+        },
+        {
+          "id": "direct",
+          "kind": "channel.track",
+          "position": [290, 1020],
+          "params": {
+            "receiver": 1
+          }
+        },
+        {
+          "id": "mono",
+          "kind": "scene.echo",
+          "position": [40, 285],
+          "params": {
+            "mode": "monostatic",
+            "direct": "omit",
+            "frames": 65
+          }
+        },
+        {
+          "id": "mono_rx",
+          "kind": "channel.track",
+          "position": [290, 285]
+        },
+        {
+          "id": "mono_caf",
+          "kind": "radar.ambiguity",
+          "position": [540, 285],
+          "params": {
+            "mode": "monostatic",
+            "nfft": 16384
+          }
+        },
+        {
+          "id": "mono_cfar",
+          "kind": "radar.cfar",
+          "position": [790, 285],
+          "params": {
+            "pfa": 0.000001
+          }
+        },
+        {
+          "id": "mono_peaks",
+          "kind": "radar.estimate",
+          "position": [1040, 285]
+        },
+        {
+          "id": "mono_labels",
+          "kind": "radar.labels",
+          "position": [1040, 530]
+        },
+        {
+          "id": "mono_match",
+          "kind": "radar.match",
+          "position": [1290, 285],
+          "params": {
+            "range_gate_m": 8,
+            "velocity_gate_m_s": 4
+          }
+        },
+        {
+          "id": "bi",
+          "kind": "scene.echo",
+          "position": [40, 775],
+          "params": {
+            "mode": "bistatic",
+            "direct": "reference",
+            "frames": 65
+          }
+        },
+        {
+          "id": "bi_rx",
+          "kind": "channel.track",
+          "position": [290, 775]
+        },
+        {
+          "id": "bi_caf",
+          "kind": "radar.ambiguity",
+          "position": [540, 775],
+          "params": {
+            "mode": "bistatic",
+            "nfft": 16384
+          }
+        },
+        {
+          "id": "bi_cfar",
+          "kind": "radar.cfar",
+          "position": [790, 775],
+          "params": {
+            "pfa": 0.000001
+          }
+        },
+        {
+          "id": "bi_peaks",
+          "kind": "radar.estimate",
+          "position": [1040, 775]
+        },
+        {
+          "id": "bi_labels",
+          "kind": "radar.labels",
+          "position": [1040, 1020]
+        },
+        {
+          "id": "bi_match",
+          "kind": "radar.match",
+          "position": [1290, 775],
+          "params": {
+            "range_gate_m": 8,
+            "velocity_gate_m_s": 4
+          }
+        }
+      ],
+      "edges": [
+        { "source": "bits.bits", "target": "qam.bits" },
+        { "source": "qam.symbols", "target": "grid.symbols" },
+        { "source": "grid.grid", "target": "ifft.grid" },
+        { "source": "ifft.blocks", "target": "prefix.blocks" },
+        { "source": "prefix.waveform", "target": "direct.waveform" },
+        { "source": "bi.paths", "target": "direct.paths" },
+        { "source": "prefix.waveform", "target": "mono_rx.waveform" },
+        { "source": "mono.paths", "target": "mono_rx.paths" },
+        { "source": "mono_rx.waveform", "target": "mono_caf.surveillance" },
+        { "source": "prefix.waveform", "target": "mono_caf.reference" },
+        { "source": "mono_caf.cube", "target": "mono_cfar.cube" },
+        { "source": "mono_caf.cube", "target": "mono_peaks.cube" },
+        { "source": "mono_cfar.mask", "target": "mono_peaks.mask" },
+        { "source": "mono.paths", "target": "mono_labels.paths" },
+        { "source": "mono_labels.targets", "target": "mono_match.targets" },
+        { "source": "mono_peaks.detections", "target": "mono_match.detections" },
+        { "source": "prefix.waveform", "target": "bi_rx.waveform" },
+        { "source": "bi.paths", "target": "bi_rx.paths" },
+        { "source": "bi_rx.waveform", "target": "bi_caf.surveillance" },
+        { "source": "direct.waveform", "target": "bi_caf.reference" },
+        { "source": "bi_caf.cube", "target": "bi_cfar.cube" },
+        { "source": "bi_caf.cube", "target": "bi_peaks.cube" },
+        { "source": "bi_cfar.mask", "target": "bi_peaks.mask" },
+        { "source": "bi.paths", "target": "bi_labels.paths" },
+        { "source": "bi_labels.targets", "target": "bi_match.targets" },
+        { "source": "bi_peaks.detections", "target": "bi_match.detections" }
+      ],
+      "bindings": {
+        "bi.frames": "mono.frames",
+        "bi_caf.nfft": "mono_caf.nfft",
+        "bi_caf.max_lag": "mono_caf.max_lag",
+        "bi_caf.side_bins": "mono_caf.side_bins",
+        "bi_cfar.pfa": "mono_cfar.pfa"
+      },
+      "clocks": {
+        "geometry": 0.000016,
+        "channel": 0.000016,
+        "sample": 5e-8,
+        "symbol": 0.0000032
+      },
+      "scene": "range"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "range",
+      "name": "Straight track and coherent direct reference",
+      "format": "components-v1",
+      "data": {
+        "duration": 0.001024,
+        "frequencyGHz": 30,
+        "bandwidthMHz": 20,
+        "objects": [
+          {
+            "id": "base",
+            "transform": {
+              "position": [
+                0,
+                0,
+                2
+              ]
+            },
+            "transmitter": {}
+          },
+          {
+            "id": "listener",
+            "transform": {
+              "position": [
+                119.9169832,
+                0,
+                2
+              ]
+            },
+            "receiver": true
+          },
+          {
+            "id": "target",
+            "transform": {
+              "position": [
+                299.792458,
+                0,
+                2
+              ]
+            },
+            "motion": {
+              "waypoints": [
+                [
+                  299.82993205725,
+                  0,
+                  2
+                ]
+              ]
+            },
+            "radar": {
+              "rcs_m2": 3
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

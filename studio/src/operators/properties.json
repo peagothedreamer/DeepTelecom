@@ -1,0 +1,277 @@
+{
+  "Simulation": {
+    "frequencyGHz": {
+      "maximum": 100,
+      "minimum": 1,
+      "type": "number"
+    },
+    "bandwidthMHz": {
+      "maximum": 1000,
+      "minimum": 0.001,
+      "type": "number"
+    },
+    "noiseFigureDb": {
+      "maximum": 100,
+      "minimum": 0,
+      "type": "number"
+    },
+    "duration": {
+      "exclusiveMinimum": 0,
+      "maximum": 86400,
+      "type": "number"
+    },
+    "frames": {
+      "maximum": 256,
+      "minimum": 2,
+      "type": "integer"
+    },
+    "gridSize": {
+      "maximum": 256,
+      "minimum": 8,
+      "type": "integer"
+    },
+    "coverageMode": {
+      "default": "direct",
+      "enum": ["direct", "sionna"],
+      "type": "string"
+    },
+    "backend": {
+      "enum": ["analytic", "sionna"],
+      "type": "string"
+    },
+    "device": {
+      "default": "cpu",
+      "enum": ["cpu", "gpu"],
+      "type": "string"
+    },
+    "quality": {
+      "default": "standard",
+      "enum": ["standard", "high"],
+      "type": "string"
+    },
+    "rainRate": {
+      "maximum": 200,
+      "minimum": 0,
+      "type": "number"
+    },
+    "reflectionOrder": {
+      "maximum": 4,
+      "minimum": 0,
+      "type": "integer"
+    }
+  },
+  "Station": {
+    "id": {
+      "maxLength": 80,
+      "minLength": 1,
+      "type": "string"
+    },
+    "position": {
+      "items": {
+        "maximum": 100000,
+        "minimum": -100000,
+        "type": "number"
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "type": "array"
+    },
+    "powerDbm": {
+      "maximum": 70,
+      "minimum": -100,
+      "type": "number"
+    }
+  },
+  "Panel": {
+    "id": {
+      "maxLength": 80,
+      "minLength": 1,
+      "type": "string"
+    },
+    "position": {
+      "items": {
+        "maximum": 100000,
+        "minimum": -100000,
+        "type": "number"
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "type": "array"
+    },
+    "yaw": {
+      "maximum": 3600,
+      "minimum": -3600,
+      "type": "number"
+    },
+    "rows": {
+      "maximum": 64,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "columns": {
+      "maximum": 64,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "bits": {
+      "maximum": 8,
+      "minimum": 0,
+      "type": "integer"
+    },
+    "enabled": {
+      "type": "boolean"
+    },
+    "phaseDeg": {
+      "default": 0.0,
+      "maximum": 360,
+      "minimum": -360,
+      "type": "number"
+    }
+  },
+  "Receiver": {
+    "id": {
+      "maxLength": 80,
+      "minLength": 1,
+      "type": "string"
+    },
+    "position": {
+      "items": {
+        "maximum": 100000,
+        "minimum": -100000,
+        "type": "number"
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "type": "array"
+    },
+    "kind": {
+      "enum": ["ue", "uav"],
+      "type": "string"
+    },
+    "waypoints": {
+      "items": {
+        "items": {
+          "maximum": 100000,
+          "minimum": -100000,
+          "type": "number"
+        },
+        "maxItems": 3,
+        "minItems": 3,
+        "type": "array"
+      },
+      "maxItems": 1024,
+      "type": "array"
+    },
+    "sampling": {
+      "anyOf": [
+        {
+          "const": "anchors",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "Map": {
+    "source": {
+      "maxLength": 120,
+      "minLength": 1,
+      "type": "string"
+    },
+    "sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "material": {
+      "enum": ["Original", "brick", "glass", "wood"],
+      "type": "string"
+    },
+    "center": {
+      "items": {
+        "type": "number"
+      },
+      "maxItems": 2,
+      "minItems": 2,
+      "type": "array"
+    },
+    "extent": {
+      "exclusiveMinimum": 0,
+      "maximum": 100000,
+      "type": "number"
+    },
+    "groundZ": {
+      "maximum": 99998.5,
+      "minimum": -100000,
+      "type": "number"
+    }
+  },
+  "Building": {
+    "id": {
+      "maxLength": 80,
+      "minLength": 1,
+      "type": "string"
+    },
+    "position": {
+      "items": {
+        "maximum": 100000,
+        "minimum": -100000,
+        "type": "number"
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "type": "array"
+    },
+    "size": {
+      "items": {
+        "maximum": 100000,
+        "minimum": -100000,
+        "type": "number"
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "type": "array"
+    }
+  },
+  "Scene": {
+    "name": {
+      "maxLength": 120,
+      "minLength": 1,
+      "type": "string"
+    },
+    "stations": {
+      "maxItems": 8,
+      "minItems": 1,
+      "type": "array"
+    },
+    "receivers": {
+      "maxItems": 64,
+      "minItems": 1,
+      "type": "array"
+    },
+    "panels": {
+      "maxItems": 8,
+      "type": "array"
+    },
+    "buildings": {
+      "maxItems": 256,
+      "type": "array"
+    },
+    "serving": {
+      "maxLength": 80,
+      "minLength": 1,
+      "type": "string"
+    },
+    "receiver": {
+      "maxLength": 80,
+      "minLength": 1,
+      "type": "string"
+    }
+  },
+  "rtGrid": {
+    "min": 16,
+    "max": 48
+  }
+}

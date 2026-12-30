@@ -1,0 +1,134 @@
+.studio-status .mcp-status {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  height: 100%;
+  border-left: 1px solid var(--edge);
+  border-radius: 0;
+  padding: 0 10px;
+  font-size: 11px;
+  gap: 5px;
+}
+.mcp-status i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--amber);
+}
+.mcp-status[data-status='ready'] i {
+  background: #6ed5a7;
+}
+.mcp-status:hover,
+.mcp-settings button:hover:not(:disabled) {
+  background: var(--over);
+}
+dialog.mcp-settings {
+  width: min(510px, 94vw);
+  max-height: 90vh;
+  padding: 0;
+  color: var(--ink);
+  border: 1px solid #39414d;
+  border-radius: 7px;
+  box-shadow: 0 16px 68px #0008;
+  background: var(--panel);
+  font: 13px/1.5 var(--font);
+  user-select: text;
+  white-space: normal;
+}
+.mcp-settings::backdrop {
+  background: #080a0e88;
+}
+.mcp-settings header,
+.mcp-settings .mcp-actions,
+.mcp-settings .mcp-clients {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.mcp-settings header {
+  padding: 10px 12px 10px 18px;
+  border-bottom: 1px solid var(--edge);
+  background: #20242c;
+}
+.mcp-settings h2 {
+  flex: 1;
+  margin: 0;
+  font-size: 14px;
+}
+.mcp-settings section {
+  padding: 17px 18px 18px;
+}
+.mcp-settings section p {
+  color: #b1bbc9;
+}
+.mcp-settings button {
+  min-height: 30px;
+  padding: 4px 10px;
+  font-size: 12px;
+  background: var(--field);
+}
+.mcp-settings header button,
+.mcp-settings button.mcp-folder {
+  background: transparent;
+  color: #bbc6d6;
+}
+.mcp-settings .mcp-clients {
+  gap: 3px;
+  padding: 3px;
+  margin: 16px 0 13px;
+  background: var(--bg);
+  border-radius: 5px;
+}
+.mcp-settings .mcp-clients button {
+  flex: 1;
+  white-space: nowrap;
+  background: transparent;
+  color: #adb8c8;
+}
+.mcp-settings .mcp-clients button[aria-pressed='true'] {
+  color: var(--ink);
+  background: #323b49;
+}
+.mcp-settings label {
+  color: #a8b4c6;
+  font-size: 12px;
+  display: block;
+  margin-bottom: 5px;
+}
+.mcp-settings textarea {
+  display: block;
+  width: 100%;
+  height: min(172px, 33vh);
+  font: 11.5px/1.65 var(--mono);
+  background: var(--bg);
+  color: #c9d9ec;
+  resize: none;
+  padding: 10px 12px;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+.mcp-settings [role='status'] {
+  display: block;
+  min-height: 26px;
+  padding-top: 5px;
+  color: var(--blue-text);
+}
+.mcp-settings .mcp-folder {
+  margin-right: auto;
+  padding-left: 2px;
+}
+.mcp-settings button.mcp-primary {
+  background: #2863b9;
+  color: white;
+}
+.mcp-settings button.mcp-primary:hover:not(:disabled) {
+  background: #3877d5;
+}
+@media (max-width: 720px) {
+  .mcp-status span {
+    display: none;
+  }
+  .mcp-settings .mcp-actions {
+    flex-wrap: wrap;
+  }
+}

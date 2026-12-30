@@ -1,0 +1,5 @@
+# The recorded run and source hashes refer to the original bytes, including EOL.
+* -text whitespace=cr-at-eol
+*.png binary
+*.jpg binary
+*.woff2 binary

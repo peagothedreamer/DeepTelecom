@@ -1,0 +1,183 @@
+{
+  "algorithms": [],
+  "datasets": [],
+  "experiments": [
+    {
+      "bindings": {},
+      "budget": {
+        "device": "cpu",
+        "disk_bytes": 1073741824,
+        "memory_bytes": 268435456,
+        "seconds": 120.0
+      },
+      "clocks": {
+        "channel": 0.01,
+        "geometry": 0.02,
+        "sensor": 0.05
+      },
+      "edges": [
+        {
+          "delay": 0,
+          "source": "link.paths",
+          "target": "snapshot.paths"
+        }
+      ],
+      "id": "main",
+      "name": "Multi-link crossing",
+      "nodes": [
+        {
+          "id": "link",
+          "kind": "scene.channel",
+          "origins": {},
+          "params": {
+            "frames": 321,
+            "path_slots": 1,
+            "tones": 129
+          },
+          "position": [
+            20.0,
+            30.0
+          ],
+          "version": 1
+        },
+        {
+          "id": "radar",
+          "kind": "scene.sensors",
+          "origins": {},
+          "params": {
+            "frames": 321
+          },
+          "position": [
+            20.0,
+            290.0
+          ],
+          "version": 1
+        },
+        {
+          "id": "snapshot",
+          "kind": "scene.taps",
+          "origins": {},
+          "params": {
+            "frame": 160,
+            "fs": 1920000,
+            "receiver": 0,
+            "station": 0
+          },
+          "position": [
+            330.0,
+            30.0
+          ],
+          "version": 1
+        }
+      ],
+      "scene": "crossing",
+      "schedule": {
+        "events": {},
+        "interval_s": 0.001,
+        "mode": "batch",
+        "steps": 1
+      },
+      "seed": 19,
+      "version": 1
+    }
+  ],
+  "groups": [],
+  "id": "traffic",
+  "models": [],
+  "name": "Traffic crossing · synchronized links and range",
+  "scenes": [
+    {
+      "data": {
+        "bandwidthMHz": 20.0,
+        "duration": 3.2,
+        "frequencyGHz": 3.5,
+        "objects": [
+          {
+            "id": "base",
+            "sensor": {
+              "range_m": 30
+            },
+            "transform": {
+              "position": [
+                -20,
+                0,
+                1.8
+              ]
+            },
+            "transmitter": {
+              "powerDbm": 20
+            },
+            "visual": "bs"
+          },
+          {
+            "id": "other",
+            "transform": {
+              "position": [
+                25,
+                20,
+                5
+              ]
+            },
+            "transmitter": {
+              "powerDbm": 14
+            },
+            "visual": "bs"
+          },
+          {
+            "id": "fixed",
+            "receiver": true,
+            "transform": {
+              "position": [
+                20,
+                0,
+                1.8
+              ]
+            },
+            "visual": "ue"
+          },
+          {
+            "geometry": {
+              "offset": [
+                0,
+                0,
+                -1.8
+              ],
+              "rf": true,
+              "size": [
+                2.0,
+                4.0,
+                2.4
+              ]
+            },
+            "id": "vehicle",
+            "motion": {
+              "waypoints": [
+                [
+                  0,
+                  16,
+                  1.8
+                ]
+              ]
+            },
+            "radar": {
+              "rcs_m2": 5.0
+            },
+            "receiver": true,
+            "transform": {
+              "position": [
+                0,
+                -16,
+                1.8
+              ]
+            },
+            "visual": "vehicle"
+          }
+        ]
+      },
+      "format": "components-v1",
+      "id": "crossing",
+      "name": "Crossing"
+    }
+  ],
+  "version": 1
+}

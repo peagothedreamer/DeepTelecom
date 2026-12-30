@@ -1,0 +1,187 @@
+{
+  "version": 1,
+  "id": "main",
+  "name": "3GPP Urban Micro NLOS with continuous OFDM on TDL-A",
+  "experiments": [
+    {
+      "id": "main",
+      "name": "3GPP Urban Micro NLOS with continuous OFDM on TDL-A",
+      "seed": 924,
+      "nodes": [
+        {
+          "id": "bits",
+          "kind": "bits.source",
+          "position": [40, 40],
+          "params": {
+            "count": 8192
+          }
+        },
+        {
+          "id": "map",
+          "kind": "mod.qam",
+          "position": [290, 40]
+        },
+        {
+          "id": "grid",
+          "kind": "ofdm.grid",
+          "position": [540, 40],
+          "params": {
+            "nfft": 256,
+            "fs": 3840000,
+            "fc": 3500000000,
+            "guard": 16
+          }
+        },
+        {
+          "id": "train",
+          "kind": "ofdm.pilots",
+          "position": [790, 40]
+        },
+        {
+          "id": "ifft",
+          "kind": "ofdm.modulate",
+          "position": [1040, 40]
+        },
+        {
+          "id": "prefix",
+          "kind": "ofdm.prefix",
+          "position": [1290, 40],
+          "params": {
+            "cp": 32
+          }
+        },
+        {
+          "id": "tdl",
+          "kind": "channel.tdl",
+          "position": [40, 285],
+          "params": {
+            "profile": "TDL-A",
+            "delay_spread_ns": 300,
+            "speed_m_s": 2,
+            "oscillators": 32,
+            "kernel": "sinc",
+            "half_width": 8
+          }
+        },
+        {
+          "id": "urban",
+          "kind": "channel.3gpp",
+          "position": [40, 530],
+          "params": {
+            "scenario": "UMi",
+            "los": false,
+            "distance_m": 100
+          }
+        },
+        {
+          "id": "path",
+          "kind": "channel.large_scale",
+          "position": [290, 285]
+        },
+        {
+          "id": "rx",
+          "kind": "channel.apply",
+          "position": [540, 285]
+        },
+        {
+          "id": "noise",
+          "kind": "noise.power",
+          "position": [790, 285],
+          "params": {
+            "variance": 1e-15
+          }
+        },
+        {
+          "id": "fft",
+          "kind": "ofdm.demodulate",
+          "position": [1040, 285]
+        },
+        {
+          "id": "ls",
+          "kind": "ofdm.estimate",
+          "position": [1290, 285]
+        },
+        {
+          "id": "eq",
+          "kind": "ofdm.equalize",
+          "position": [290, 530]
+        },
+        {
+          "id": "data",
+          "kind": "ofdm.extract",
+          "position": [540, 530]
+        },
+        {
+          "id": "detect",
+          "kind": "mod.decision",
+          "position": [790, 530]
+        },
+        {
+          "id": "ber",
+          "kind": "metrics.ber",
+          "position": [1040, 530]
+        },
+        {
+          "id": "evm",
+          "kind": "metrics.evm",
+          "position": [1290, 530]
+        }
+      ],
+      "edges": [
+        { "source": "bits.bits", "target": "map.bits" },
+        { "source": "map.symbols", "target": "grid.symbols" },
+        { "source": "grid.grid", "target": "train.grid" },
+        { "source": "train.grid", "target": "ifft.grid" },
+        { "source": "ifft.blocks", "target": "prefix.blocks" },
+        { "source": "prefix.waveform", "target": "rx.waveform" },
+        { "source": "tdl.cir", "target": "path.cir" },
+        { "source": "urban.loss", "target": "path.loss" },
+        { "source": "path.cir", "target": "rx.cir" },
+        { "source": "rx.waveform", "target": "noise.waveform" },
+        { "source": "noise.waveform", "target": "fft.waveform" },
+        { "source": "fft.grid", "target": "ls.grid" },
+        { "source": "train.pilots", "target": "ls.pilots" },
+        { "source": "fft.grid", "target": "eq.grid" },
+        { "source": "ls.cfr", "target": "eq.cfr" },
+        { "source": "eq.grid", "target": "data.grid" },
+        { "source": "data.symbols", "target": "detect.symbols" },
+        { "source": "bits.bits", "target": "ber.reference" },
+        { "source": "detect.bits", "target": "ber.estimate" },
+        { "source": "map.symbols", "target": "evm.reference" },
+        { "source": "data.symbols", "target": "evm.estimate" }
+      ],
+      "bindings": {
+        "tdl.fs": "grid.fs",
+        "tdl.fc": "grid.fc",
+        "urban.fs": "grid.fs",
+        "urban.fc": "grid.fc"
+      }
+    }
+  ],
+  "groups": [
+    {
+      "id": "fading",
+      "name": "Doppler and insufficient prefix",
+      "experimentId": "main",
+      "method": "grid",
+      "variables": {
+        "prefix.cp": [
+          0,
+          4,
+          8,
+          16,
+          32
+        ],
+        "tdl.speed_m_s": [
+          0,
+          2,
+          20
+        ]
+      },
+      "metric": "evm.metrics",
+      "index": 0,
+      "goal": "min",
+      "budget": 15
+    }
+  ]
+}

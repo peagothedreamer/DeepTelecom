@@ -1,0 +1,31 @@
+.mm-signal {
+  border-top: 1px solid var(--edge);
+  margin-top: 10px;
+}
+.mm-scopes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(90px, 0.7fr);
+  gap: 8px;
+}
+.mm-scopes svg,
+.mm-gap {
+  display: block;
+  width: 100%;
+  height: 76px;
+  background: var(--bg);
+}
+.mm-gap {
+  display: grid;
+  place-items: center;
+}
+.mm-scopes figcaption {
+  gap: 3px;
+}
+.mm-signal small {
+  font-size: 11px;
+}
+@container (max-width: 565px) {
+  .mm-scopes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

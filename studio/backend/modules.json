@@ -1,0 +1,100 @@
+{
+  "city": {
+    "label": "Urban digital twin",
+    "zh": "城市数字孪生",
+    "engine": "Bridge XML / PLY · Sionna RT",
+    "description": "Trace multiple base stations against real geographic meshes and inspect their materials.",
+    "info": "导入真实地理网格，检查材质并求解多基站多径。",
+    "shared_description": "Serving coverage, paths and all station powers along the active track.",
+    "shared_info": "计算服务站覆盖、传播路径和各基站沿当前轨迹的接收功率。",
+    "coverage": true
+  },
+  "ris": {
+    "label": "RIS design",
+    "zh": "RIS 设计",
+    "engine": "RIS · CSI",
+    "description": "Quantize phases, optimize beams and test synthetic CSI on held-out phase commands.",
+    "info": "优化量化相位、码本和波束，检查覆盖变化，用留出相位指令评估仿真 CSI。",
+    "shared_description": "Compare the enabled panels with the same link without RIS. Coverage excludes panels.",
+    "shared_info": "比较已启用 RIS 和无 RIS 时的链路。覆盖图只计算服务站，不含 RIS。",
+    "example_in_browser": true
+  },
+  "uav": {
+    "label": "UAV flight",
+    "zh": "无人机飞行",
+    "engine": "Motion · Radar",
+    "description": "Solve a moving link and inspect the flight path, radar echo and Doppler spectrum.",
+    "info": "计算飞行轨迹、动态信道、雷达回波和短时傅里叶谱。",
+    "shared_description": "Choose a UAV receiver. Compute its track, reciprocal echo and Doppler spectrum.",
+    "shared_info": "选择无人机接收端，计算轨迹、互易回波和多普勒时频谱。",
+    "example_in_browser": true
+  },
+  "isac": {
+    "label": "Joint sensing",
+    "zh": "通感一体化",
+    "engine": "ISAC · Multistatic",
+    "description": "Generate synchronized channel and sensing tensors with the multi-station solver.",
+    "info": "联合求解通信和多站感知，生成同步多模态张量。",
+    "shared_description": "Combine communications with reciprocal mono- and bistatic point-target echoes.",
+    "shared_info": "在同一条轨迹上联合计算通信链路和点目标单站、双站互易回波。",
+    "example_in_browser": true
+  },
+  "weather": {
+    "label": "Weather",
+    "zh": "气象传播",
+    "engine": "Atmosphere · ITU",
+    "description": "Compare received power with a fixed geometry and a dry reference.",
+    "info": "固定几何和射线，比较无气象损耗基线和指定气象条件下的接收功率。",
+    "shared_description": "Inspect rain attenuation along the actual direct and reflected paths.",
+    "shared_info": "按当前雨强和真实路径各段的长度、仰角分析雨衰。",
+    "scene_handler": true
+  },
+  "signal": {
+    "label": "Signal processing",
+    "zh": "信号处理",
+    "engine": "MATLAB LTE · IQ",
+    "description": "Munich · Send two MATLAB LTE waveforms through Sionna RT to two receivers. Inspect constellations and beamforming.",
+    "info": "慕尼黑双发双收，MATLAB LTE 波形经过 Sionna RT 信道，查看星座、IQ 和接收波束赋形。",
+    "shared_description": "Transmit two waveforms over the first frame. Select two receivers to compare spatial combining.",
+    "shared_info": "两座基站在首帧信道上发送独立波形。选择两个接收端可比较接收波束赋形。"
+  },
+  "antenna": {
+    "label": "Antenna arrays",
+    "zh": "天线阵列",
+    "engine": "MIMO · Patterns",
+    "description": "Set the array geometry and element pattern, then solve the multiport channel.",
+    "info": "配置阵列几何与方向图，求解多端口信道。",
+    "shared_description": "Steer a transmit array along the serving station's actual departure directions.",
+    "shared_info": "按服务站各路径的真实出射角计算阵列方向图和接收功率。"
+  },
+  "calibration": {
+    "label": "Calibration",
+    "zh": "物理校准",
+    "engine": "Measured PL · Power",
+    "description": "Fit propagation and power models, then evaluate on spatially held-out measurements.",
+    "info": "拟合传播和功率模型，用空间留出实测读数评估。",
+    "shared_description": "Supply at least three distinct frame,dBm pairs. Hold the final third out for evaluation.",
+    "shared_info": "每行输入帧序号和实测 dBm，用逗号分隔，至少三组。末三分之一留作评估。",
+    "group": "research"
+  },
+  "dataset": {
+    "label": "Datasets",
+    "zh": "数据集管理",
+    "engine": "Corpus · Integrity",
+    "description": "Generate a local corpus, validate its samples and read the exported features.",
+    "info": "生成本地数据集，检查样本和文件完整性并回读特征。",
+    "shared_description": "Export the time-indexed link samples, then verify and inspect a frame.",
+    "shared_info": "导出按时间排列的链路样本，校验文件并检查指定帧。",
+    "group": "research"
+  },
+  "reproduce": {
+    "label": "Reproducibility",
+    "zh": "科研复现",
+    "engine": "Batch · Benchmark",
+    "description": "Run a batch, score a benchmark and replay the experiment from its manifest.",
+    "info": "批量运行实验，核对清单，完成基准评分、重放和报告。",
+    "shared_description": "Reconstruct the frequency response from the taps and replay three transmit-power budgets.",
+    "shared_info": "用归档的信道抽头重建频率响应，重放三档发射功率的链路预算。",
+    "group": "research"
+  }
+}

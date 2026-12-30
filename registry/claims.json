@@ -1,0 +1,98 @@
+{
+  "schema_id": "deeptelecom-claims-v1",
+  "platform": {
+    "name": "DeepTelecom Studio",
+    "version": "0.5.1",
+    "status": "development",
+    "released": false,
+    "physical_validation": "unvalidated",
+    "config": "deeptelecom-config-v1",
+    "code_license": "MIT",
+    "adapted_code_license": "Apache-2.0",
+    "third_party_review": "pending",
+    "external_user_reproduction": "pending"
+  },
+  "code": {"package": "deeptelecom", "version": "0.5.1"},
+  "contracts": {"project": 1, "experiment": 1, "tensor": 1},
+  "pages": {
+    "entry": "?generate",
+    "catalog": "experiments.json",
+    "scope": "web_kinds",
+    "execution": "local-browser",
+    "batch_only": true,
+    "procedural_scenes": true,
+    "remote_compute": false,
+    "code_upload": false,
+    "deployment_verified": false
+  },
+  "dataset": {
+    "name": "DTUAV-V1 Partial Release",
+    "version": "v1.0.0",
+    "hf_revision": "de7fc35cb41af3d9c5b2f52dab5483e3ceb623b3",
+    "manifest_sha256": "4abd2c95f974f81175fe6d10b5976567ab5b6abb43621f2a1e37db0b2b271206",
+    "samples": 44988,
+    "shards": 140,
+    "tar_members": 134964,
+    "members": ["npz", "png", "json"],
+    "image": "micro-Doppler spectrogram",
+    "simulation": "monostatic point-scatterer approximation",
+    "sidecar": "deeptelecom.sample-sidecar.v1",
+    "sidecar_sha256_lf": "8b44372f9c9f204e367c10561a8a76bd236215eb4a9758ff1dc15afbf4747236",
+    "contracts": {
+      "dtuav-etoile-32key-v1": {"scene": "etoile", "keys": 32, "samples": 44948, "website_profile": "current-32-key"},
+      "dtuav-floor-wall-24key-v1": {"scene": "floor_wall", "keys": 24, "samples": 40, "website_profile": "legacy-24-key"}
+    },
+    "classes": {
+      "level_v0": 11249,
+      "pitch30_v10": 11236,
+      "pitch45_v10": 11219,
+      "single_blade_v0": 11284
+    },
+    "official_split": null,
+    "payload_license": null,
+    "redistribution_authorized": false,
+    "sources": {
+      "website": "https://kygoyuan2004.github.io/DeepTelecom_Partial/",
+      "repository": "https://github.com/kygoyuan2004/DeepTelecom_Partial",
+      "data_card": "https://huggingface.co/datasets/KYGOYUAN/DeepTelecom_Partial",
+      "frozen": "https://huggingface.co/datasets/KYGOYUAN/DeepTelecom_Partial/tree/de7fc35cb41af3d9c5b2f52dab5483e3ceb623b3"
+    }
+  },
+  "papers": {
+    "framework": {
+      "source": "https://arxiv.org/abs/2508.14507v1",
+      "scope": "Channel and scene generation framework"
+    },
+    "extension": {
+      "source": "https://arxiv.org/html/2610.14545v1",
+      "reported_samples": 50000,
+      "reported_scenes": 10,
+      "reported_outputs": ["channel", "coverage", "video", "multi-view images", "weather renderings"],
+      "mapping_to_partial": null,
+      "main_result_reproduced": false,
+      "figure_6": {
+        "section": "IX-B",
+        "scope": "Controlled simulation of the blade-passage frequency relation",
+        "nominal_rotor_hz": 25,
+        "nominal_line_spacing_hz": 50,
+        "controlled_project": "examples/rotor_sionna.json",
+        "original_figure_reproduced": false,
+        "missing": ["original geometry and sites", "exact trajectory and window", "sample IDs", "phase and jitter draws", "scattering weights"]
+      },
+      "table_II": {
+        "split_counts": [24, 12, 12],
+        "held_out_mae_db": [3.429, 0.343],
+        "missing": ["anchor positions and split", "retained paths", "marble target and optimizer settings"]
+      },
+      "figure_10": {
+        "pdf": "https://arxiv.org/pdf/2610.14545v1",
+        "pdf_sha256": "4e22a6fed9b74eef3f969d398c398e739815e2d2b8cb7867b32800d49c6433da",
+        "samples": 6620,
+        "split_counts": [5296, 662, 662],
+        "median_m": [6.96, 0.72],
+        "p90_m": [31.05, 2.43],
+        "missing": ["source IDs and split", "synchronized echo, camera, path-loss and labels", "training code and preprocessing"]
+      }
+    }
+  }
+}
