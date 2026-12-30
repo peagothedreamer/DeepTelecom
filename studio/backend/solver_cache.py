@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from contextlib import contextmanager
 from pathlib import Path
-from tempfile import TemporaryDirectory
+from tempfile import TemporaryDirectory, gettempdir
 
 import numpy as np
 
@@ -19,10 +19,18 @@ def load_arrays(folder):
 
 
 @contextmanager
+def scene_directory(prefix: str):
+    # Windows can report TEMP using an 8.3 alias. Resolve only the parent before
+    # creating the directory so cache checks still reject links in the snapshot.
+    parent = Path(gettempdir()).resolve(strict=True)
+    with TemporaryDirectory(prefix=prefix, dir=parent) as tmp:
+        yield Path(tmp)
+
+
+@contextmanager
 def snapshot(entry):
     """Publish only complete layer snapshots, and only into this job's private staging area."""
-    with TemporaryDirectory(prefix="dt-scene-") as tmp:
-        folder = Path(tmp)
+    with scene_directory("dt-scene-") as folder:
         yield folder
         entry.store(folder)
 

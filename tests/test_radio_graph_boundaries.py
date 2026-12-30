@@ -121,6 +121,23 @@ def test_fractional_geometry_channel_and_iq_ticks(tmp_path):
         ws.prepare(p, "main")
 
 
+def test_missing_rt_dependency_rejected_before_solving(monkeypatch):
+    from deeptelecom.experiments import registry
+
+    version = registry.version
+
+    def without_rt(package):
+        if package == "sionna-rt":
+            raise registry.PackageNotFoundError(package)
+        return version(package)
+
+    monkeypatch.setattr(registry, "version", without_rt)
+    pair = Project.load((_EXAMPLES / "radio_lte_sionna.json").read_bytes()).experiment()
+    with pytest.raises(ValueError, match="rt: missing dependencies .*sionna-rt"):
+        compile_graph(pair)
+
+
+@pytest.mark.rt
 @pytest.mark.parametrize("tx,rx,tones", [(1, 3, 1), (3, 2, 137), (2, 2, 1024)])
 def test_static_matrix_can_outgrow_two_stream_adapter(tx, rx, tones):
     import deeptelecom as dt
@@ -151,6 +168,7 @@ def test_static_matrix_can_outgrow_two_stream_adapter(tx, rx, tones):
             compile_graph(pair)
 
 
+@pytest.mark.rt
 @pytest.mark.parametrize(
     "params,msg",
     [

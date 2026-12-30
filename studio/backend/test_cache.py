@@ -1,8 +1,12 @@
 from __future__ import annotations
 
+import os
+import tempfile
+from pathlib import Path
+
 import pytest
 
-from . import cache, catalog, job, server
+from . import cache, catalog, job, server, solver_cache
 
 REQUEST = {"module": "scene", "name": "Fixture", "params": {}}
 
@@ -31,6 +35,22 @@ def staged(tmp_path):
 def finish(entry):
     entry.job.finish({"fixture": True})
     return entry.job.path
+
+
+def test_snapshot_uses_canonical_temp_parent(tmp_path, monkeypatch):
+    # Windows runners may supply a short TEMP name. Exercise an alias on POSIX too.
+    if os.name != "nt":
+        actual = tmp_path / "temp"
+        actual.mkdir()
+        alias = tmp_path / "alias"
+        alias.symlink_to(actual, target_is_directory=True)
+        monkeypatch.setattr(tempfile, "tempdir", str(alias))
+    entry = layer()
+    with solver_cache.snapshot(entry) as folder:
+        assert folder.parent == Path(tempfile.gettempdir()).resolve(strict=True)
+        (folder / "data.bin").write_bytes(b"snapshot")
+    assert not folder.exists()
+    assert (entry.job.path / entry.rel / "data.bin").read_bytes() == b"snapshot"
 
 
 def test_hit_and_provenance_do_not_change_prior_source(tmp_path):

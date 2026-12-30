@@ -6,8 +6,6 @@ import os
 from concurrent.futures import ProcessPoolExecutor
 from contextlib import contextmanager
 from multiprocessing import get_context
-from pathlib import Path
-from tempfile import TemporaryDirectory
 from threading import Lock
 
 import numpy as np
@@ -16,7 +14,7 @@ import deeptelecom as dt
 from deeptelecom.scenes import inspect_xml
 
 from . import materials_rt, solver_adapter
-from .solver_cache import load_arrays, save_arrays
+from .solver_cache import load_arrays, save_arrays, scene_directory
 from .solver_geometry import Ray
 
 _RT_LOCK = Lock()
@@ -33,8 +31,7 @@ def _geometry(bounds, folder):
 
 def preload_mesh(bounds):
     """Hold immutable CPU mesh bytes, with no link state and no native device objects."""
-    with TemporaryDirectory(prefix="dt-preset-") as tmp:
-        folder = Path(tmp)
+    with scene_directory("dt-preset-") as folder:
         local, count = _geometry(bounds, folder)
         _PRELOADED[bounds.layers.geometry] = (
             local.digest,
@@ -59,8 +56,7 @@ def prepare(bounds):
         layers.mesh_verified = True
         yield
     else:
-        with TemporaryDirectory(prefix="dt-studio-") as tmp:
-            folder = Path(tmp)
+        with scene_directory("dt-studio-") as folder:
             prepared = _PRELOADED.get(layers.geometry) if not layers.force else None
             if layers.materials:
                 local, count = materials_rt.geometry(bounds, folder, layers.materials)
