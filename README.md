@@ -2,6 +2,23 @@
 
 在同一个工程里布置无线场景、编排信号处理和感知算法，比较每次运行的曲线、张量与统计结果。也可以从一段 IQ 或一个数据集开始。支持 Python、命令行和外部 MCP 客户端无窗口运行。
 
+## 产品演示
+
+**v0.5.1 · 2 分 14 秒**　[中文原片 · 1080p60](https://github.com/peagothedreamer/DeepTelecom/releases/download/v0.5.1/DeepTelecom-Studio-v0.5.1-ZH-1080p60.mp4) · [English · 1080p60](https://github.com/peagothedreamer/DeepTelecom/releases/download/v0.5.1/DeepTelecom-Studio-v0.5.1-EN-1080p60.mp4) · [双语离线包（含播放器）](https://github.com/peagothedreamer/DeepTelecom/releases/download/v0.5.1/DeepTelecom-Studio-v0.5.1-ZH-EN-1080p60.zip)
+
+https://github.com/user-attachments/assets/e51235e8-a46b-44e0-90a6-fbce5e2cdfc1
+
+<details>
+<summary>Watch in English · 2:14</summary>
+
+https://github.com/user-attachments/assets/5a43b734-3064-4cac-b528-9865a85de151
+
+</details>
+
+`00:17` 紫金港校区建模 · `00:59` 无人机信道回放 · `01:14` MCP 智能体选址 · `01:41` OFDM 节点编辑器 · `01:48` 波束赋形
+
+## 工作台
+
 ![3.5 GHz 合成街区的传播路径、覆盖和轨迹 SINR](docs/studio.png)
 
 热力图给出直达功率估计，底部显示移动终端沿轨迹的 SINR。仿真结果未经实测验证。
