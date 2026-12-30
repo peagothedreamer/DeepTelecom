@@ -9,6 +9,7 @@ from deeptelecom.experiments import (
     Experiment,
     Project,
     Workspace,
+    builtin_registry,
     compile_graph,
     execute,
     run,
@@ -151,20 +152,26 @@ def test_static_matrix_can_outgrow_two_stream_adapter(tx, rx, tones):
     cfg.radio.subcarriers = tones
     if tones == 137:
         cfg.radio.offsets_hz = np.r_[0, np.linspace(-934567.0, 903456.0, 136)].tolist()
+    delay_limit = 16
     rec = Experiment().add(
-        "solve", "channel.sionna", config=cfg.model_dump(mode="json"), delay_limit=16
+        "solve", "channel.sionna", config=cfg.model_dump(mode="json"), delay_limit=delay_limit
     )
     rec.add("pick", "channel.link", tx=tx - 1, rx=rx - 1).connect("solve.matrix", "pick.matrix")
-    compile_graph(rec)
+    outputs = compile_graph(rec).steps[0].outputs
+    assert outputs["matrix"].shape == (rx, 1, tx, 1, delay_limit + 1)
+    assert outputs["cfr"].shape == (rx, 1, tx, 1, tones)
     rec.node("pick").params.update(rx=rx)
     with pytest.raises(ValueError, match="antenna port"):
         compile_graph(rec)
     pair = Project.load((_EXAMPLES / "radio_lte_sionna.json").read_bytes()).experiment()
     pair.node("rt").params.update(config=cfg.model_dump(mode="json"))
-    if (tx, rx) == (2, 2):
+    if (tx, rx) != (2, 2):
+        with pytest.raises(ValueError, match="two-link"):
+            compile_graph(pair)
+    elif builtin_registry().describe("matlab.lte")["available"]:
         compile_graph(pair)
     else:
-        with pytest.raises(ValueError, match="two-link"):
+        with pytest.raises(ValueError, match=r"^lte: preflight failed: .*MATLAB"):
             compile_graph(pair)
 
 
